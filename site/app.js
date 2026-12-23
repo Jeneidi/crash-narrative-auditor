@@ -8,12 +8,12 @@
   const highlight = (narrative, evidence) => {
     const spans = [...new Set(evidence.filter(Boolean))].sort((a, b) => b.length - a.length);
     if (!spans.length) return escapeHtml(narrative);
-    const pattern = new RegExp(`(${spans.map((span) => span.replace(/[.*+?^${}()|[\\]\\]/g, "\\\\$&")).join("|")})`, "g");
+    const pattern = new RegExp(`(${spans.map((span) => escapeHtml(span).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
     return escapeHtml(narrative).replace(pattern, "<mark>$1</mark>");
   };
   const renderRun = (run) => {
     const evidence = run.fields.map((field) => field.evidence);
-    runResult.innerHTML = `<div class="run-meta">${escapeHtml(run.reporting_entity)} / ${escapeHtml(run.report_id)} / ${escapeHtml(run.submission_date)}</div><div class="narrative-box">${highlight(run.narrative, evidence)}</div><div class="field-list">${run.fields.map((field) => `<div class="field-row"><div class="field-head"><span class="field-label">${escapeHtml(field.label)}</span><span class="chip ${field.agree ? "chip-good" : ""}">${field.agree ? "matches filing" : "differs from filing"}</span></div><div class="field-values"><strong>${escapeHtml(field.predicted)}</strong><span class="filed-value">Company filed: ${escapeHtml(field.filed)}</span></div><div class="evidence">${field.evidence ? `“${escapeHtml(field.evidence)}”` : "No quote found, so the AI said “not stated”"}</div></div>`).join("")}</div>`;
+    runResult.innerHTML = `<div class="run-story"><p class="label">${escapeHtml(run.reporting_entity)} / ${escapeHtml(run.report_id)} / ${escapeHtml(run.submission_date)}</p><p>${highlight(run.narrative, evidence)}</p></div><div class="run-answers">${run.fields.map((field) => `<div class="answer"><div class="answer-head"><b>${escapeHtml(field.label)}</b><span class="stamp ${field.agree ? "open" : ""}">${field.agree ? "Matches filing" : "Differs from filing"}</span></div><p class="${field.evidence ? "ticked" : "unticked"}">${escapeHtml(field.predicted)}</p><p>Company filed: ${escapeHtml(field.filed)}</p><p>${field.evidence ? `<mark>“${escapeHtml(field.evidence)}”</mark>` : "No quote found, so the AI said “not stated”"}</p></div>`).join("")}</div>`;
     copyExample.dataset.copy = run.narrative;
   };
   const renderMetrics = (metrics) => {
@@ -22,7 +22,7 @@
     $("#recording-note").textContent = `${metrics.model_rows} reports set aside for testing: the newest 30% of reports plus every report from the smallest company. Answers recorded with ${metrics.recorded_with}. Cost per 1,000 reports: $${metrics.cash_cost_per_1000.toFixed(2)}, since it ran on an existing Claude subscription.`;
   };
   const renderReview = (disagreements) => {
-    $("#review-list").innerHTML = disagreements.top_pairs.map((pair) => `<article class="review-item"><div class="review-head"><div><p class="mono">${escapeHtml(pair.label)}</p><h3 class="h3">Company filed “${escapeHtml(pair.filed)}”, AI read “${escapeHtml(pair.model)}”</h3></div><span class="chip">${pair.count} flagged</span></div><p class="prose">Example report ${escapeHtml(pair.example.report_id)}: “${escapeHtml(pair.example.narrative)}”</p>${pair.example.evidence ? `<p class="evidence">Quote the AI used as proof: “${escapeHtml(pair.example.evidence)}”</p>` : ""}</article>`).join("");
+    $("#review-list").innerHTML = disagreements.top_pairs.map((pair) => `<article class="review-item"><h3>${escapeHtml(pair.label)}</h3><div><div class="review-pair"><p class="ticked"><small>Company filed</small>${escapeHtml(pair.filed)}</p><p class="ticked"><small>AI read</small>${escapeHtml(pair.model)}</p></div><details><summary>Example report ${escapeHtml(pair.example.report_id)}</summary><p>“${escapeHtml(pair.example.narrative)}”</p></details>${pair.example.evidence ? `<p>Quote the AI used as proof: <mark>“${escapeHtml(pair.example.evidence)}”</mark></p>` : ""}</div><span class="stamp">${pair.count} flagged</span></article>`).join("");
     $("#review-note").textContent = `${disagreements.disagreement_slots} mismatches are flagged for a person to review, in ${disagreements.pair_count} different combinations of filed answer and AI answer. Each one shown here has one real example.`;
   };
   const load = async () => {
