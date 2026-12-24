@@ -5115,8 +5115,10 @@
       "injury_severity": "Unknown",
       "injury_severity_evidence": "with unknown injuries"
     },
-    "valid": true,
-    "errors": []
+    "valid": false,
+    "errors": [
+      "roadway_type: answer requires nonblank evidence"
+    ]
   },
   {
     "id": "4b65709704bb",
@@ -5130,8 +5132,10 @@
       "injury_severity": "Property Damage. No Injured Reported",
       "injury_severity_evidence": "The Waymo AV sustained damage."
     },
-    "valid": true,
-    "errors": []
+    "valid": false,
+    "errors": [
+      "roadway_type: answer requires nonblank evidence"
+    ]
   },
   {
     "id": "884a5c347e7e",
@@ -5175,8 +5179,10 @@
       "injury_severity": "Property Damage. No Injured Reported",
       "injury_severity_evidence": "Both vehicles sustained damage."
     },
-    "valid": true,
-    "errors": []
+    "valid": false,
+    "errors": [
+      "roadway_type: answer requires nonblank evidence"
+    ]
   },
   {
     "id": "22d45b331992",
@@ -5250,8 +5256,10 @@
       "injury_severity": "Property Damage. No Injured Reported",
       "injury_severity_evidence": "Both vehicles sustained damage."
     },
-    "valid": true,
-    "errors": []
+    "valid": false,
+    "errors": [
+      "roadway_type: answer requires nonblank evidence"
+    ]
   },
   {
     "id": "45b3d8f3a369",
@@ -5340,8 +5348,10 @@
       "injury_severity": "Property Damage. No Injured Reported",
       "injury_severity_evidence": "The Waymo AV sustained damage."
     },
-    "valid": true,
-    "errors": []
+    "valid": false,
+    "errors": [
+      "roadway_type: answer requires nonblank evidence"
+    ]
   },
   {
     "id": "96d6843c3ce7",
@@ -5370,8 +5380,10 @@
       "injury_severity": "Property Damage. No Injured Reported",
       "injury_severity_evidence": "Both vehicles sustained damage."
     },
-    "valid": true,
-    "errors": []
+    "valid": false,
+    "errors": [
+      "roadway_type: answer requires nonblank evidence"
+    ]
   },
   {
     "id": "9d89e64b1f93",

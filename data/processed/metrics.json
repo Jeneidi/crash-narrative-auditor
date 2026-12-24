@@ -4,52 +4,52 @@
   "fields": {
     "crash_partner": {
       "majority_value": "Passenger Car",
-      "answered_slots": 439,
+      "answered_slots": 438,
       "coverage": {
-        "model": 0.9887387387387387,
+        "model": 0.9864864864864865,
         "majority": 1.0,
         "keyword": 0.8738738738738738
       },
       "answered_slot_accuracy": {
-        "model": 0.9635535307517085,
-        "majority": 0.2984054669703872,
-        "keyword": 0.7517084282460137
+        "model": 0.9634703196347032,
+        "majority": 0.2990867579908676,
+        "keyword": 0.7511415525114156
       },
       "all_rows_accuracy": {
-        "model": 0.9527027027027027,
+        "model": 0.9504504504504504,
         "majority": 0.29954954954954954,
         "keyword": 0.7432432432432432
       },
-      "model_accuracy": 0.9527027027027027,
+      "model_accuracy": 0.9504504504504504,
       "baseline_accuracy": 0.7432432432432432,
       "ci95": [
         0.9301801801801802,
-        0.9707207207207207
+        0.9684684684684685
       ]
     },
     "roadway_type": {
       "majority_value": "Street",
-      "answered_slots": 255,
+      "answered_slots": 249,
       "coverage": {
-        "model": 0.5743243243243243,
+        "model": 0.5608108108108109,
         "majority": 1.0,
         "keyword": 0.6216216216216216
       },
       "answered_slot_accuracy": {
-        "model": 0.6392156862745098,
-        "majority": 0.592156862745098,
-        "keyword": 0.3803921568627451
+        "model": 0.6506024096385542,
+        "majority": 0.5863453815261044,
+        "keyword": 0.3895582329317269
       },
       "all_rows_accuracy": {
-        "model": 0.36711711711711714,
+        "model": 0.36486486486486486,
         "majority": 0.7342342342342343,
         "keyword": 0.22297297297297297
       },
-      "model_accuracy": 0.36711711711711714,
+      "model_accuracy": 0.36486486486486486,
       "baseline_accuracy": 0.22297297297297297,
       "ci95": [
-        0.32207207207207206,
-        0.41216216216216217
+        0.31981981981981983,
+        0.4099099099099099
       ]
     },
     "other_party_movement": {
@@ -66,58 +66,59 @@
         "keyword": 0.16164383561643836
       },
       "all_rows_accuracy": {
-        "model": 0.6644144144144144,
+        "model": 0.6238738738738738,
         "majority": 0.28378378378378377,
-        "keyword": 0.1554054054054054
+        "keyword": 0.13513513513513514
       },
-      "model_accuracy": 0.6644144144144144,
-      "baseline_accuracy": 0.1554054054054054,
+      "model_accuracy": 0.6238738738738738,
+      "baseline_accuracy": 0.13513513513513514,
       "ci95": [
-        0.6216216216216216,
-        0.7072072072072072
+        0.5788288288288288,
+        0.668918918918919
       ]
     },
     "injury_severity": {
       "majority_value": "Property Damage. No Injured Reported",
-      "answered_slots": 137,
+      "answered_slots": 136,
       "coverage": {
-        "model": 0.30855855855855857,
+        "model": 0.3063063063063063,
         "majority": 1.0,
         "keyword": 0.15990990990990991
       },
       "answered_slot_accuracy": {
-        "model": 0.7883211678832117,
-        "majority": 0.7883211678832117,
-        "keyword": 0.11678832116788321
+        "model": 0.7867647058823529,
+        "majority": 0.7941176470588235,
+        "keyword": 0.11764705882352941
       },
       "all_rows_accuracy": {
-        "model": 0.24324324324324326,
+        "model": 0.240990990990991,
         "majority": 0.8558558558558559,
         "keyword": 0.04279279279279279
       },
-      "model_accuracy": 0.24324324324324326,
+      "model_accuracy": 0.240990990990991,
       "baseline_accuracy": 0.04279279279279279,
       "ci95": [
         0.20270270270270271,
-        0.28378378378378377
+        0.28153153153153154
       ]
     }
   },
-  "evidence_exact_rate": 0.9988738738738738,
+  "evidence_exact_rate": 0.9933110367892977,
   "abstention_rate": 0.32657657657657657,
-  "coverage": 0.6734234234234234,
-  "non_abstained_accuracy": 0.8118729096989966,
+  "coverage": 0.668918918918919,
+  "non_abstained_accuracy": 0.8148148148148148,
   "answered_slot_accuracy": {
-    "model": 0.8118729096989966,
-    "majority": 0.40635451505016723,
-    "keyword": 0.4197324414715719
+    "model": 0.8148148148148148,
+    "majority": 0.4048821548821549,
+    "keyword": 0.4217171717171717
   },
-  "answered_slot_count": 1196,
+  "answered_slot_count": 1188,
   "answered_slot_total": 1776,
-  "macro_accuracy": 0.5568693693693694,
-  "keyword_macro_accuracy": 0.2911036036036036,
+  "macro_accuracy": 0.545045045045045,
+  "keyword_macro_accuracy": 0.286036036036036,
   "majority_macro_accuracy": 0.5433558558558559,
-  "baseline_macro_accuracy": 0.2911036036036036,
-  "valid_output_rate": 0.9954954954954955,
-  "cash_cost_per_1000": 0.0
+  "baseline_macro_accuracy": 0.286036036036036,
+  "attempts": 1196,
+  "exact_quotes": 1188,
+  "valid_output_rate": 0.9819819819819819
 }

@@ -72,3 +72,20 @@ def test_majority_baseline_and_answered_slot_coverage_math():
     assert len(answered_indexes) / len(rows) == 2 / 3
     assert accuracy([model_predictions[index] for index in answered_indexes], [rows[index]["roadway_type"] for index in answered_indexes]) == 1.0
     assert accuracy([majority["roadway_type"] for index in answered_indexes], [rows[index]["roadway_type"] for index in answered_indexes]) == 0.5
+
+
+def test_answer_requires_quote():
+    for quote in ("", " ", "SUV"):
+        prediction = Extraction(crash_partner="SUV", crash_partner_evidence=quote,
+                                roadway_type="Street", roadway_type_evidence="street",
+                                other_party_movement="not stated", injury_severity="not stated")
+        report = validate_extraction(prediction, "A street.", LABELS)
+        assert not report.valid
+        assert report.checked["crash_partner"] == "not stated"
+        assert report.checked["roadway_type"] == "Street"
+
+
+def test_abstentions_miss_even_on_blank_filings():
+    predictions = ["not stated", "Street"]
+    assert accuracy(predictions, predictions) == 0.5
+    assert bootstrap_ci(["not stated"], ["not stated"]) == (0, 0)

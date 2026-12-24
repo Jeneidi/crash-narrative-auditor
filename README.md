@@ -1,65 +1,60 @@
 # Crash Narrative Auditor
 
-An evidence-backed extraction benchmark that turns autonomous driving logs into four structured crash fields with verbatim quotes, then scores the result against NHTSA's filed columns.
+A crash report can describe an intersection while the filing says “street.” This tool uses Claude to extract four fields, checks each quote against the narrative and flags differences for review.
+In one recorded run, it matched **81.5%** of filed values on the **66.9%** of fields it accepted. Guessing the most common value from earlier filings matched **40.5%** on those same fields.
+Across all fields, the gap was just three matches, **968 vs 965** (54.5% vs 54.3%). Waymo filed 365 of 444 rows.
 
-Live demo: https://crash-narrative-auditor.mjeneidi.com
+[Explore 20 saved examples](https://crash-narrative-auditor.mjeneidi.com)
 
-## The problem
+## What counted
 
-Autonomous-vehicle teams triage free-text crash narratives for anomaly detection, root cause analysis, perception failures and long-tail scenarios. A useful extraction tool must answer `not stated` when a narrative is silent, preserve the exact evidence span, and make its evaluation visible. The same schema can support battery incident review and IoT telematics without hiding label noise behind a polished interface.
+The model attempted 1,196 of 1,776 fields and left 580 as `not stated`. Six answers had no quote. Two quotes were absent from the narrative. The other 1,188 attempts (99.3%) had exact quotes and allowed labels. A matching quote can still support the wrong interpretation.
 
-## The result
+All three methods use the same 1,188 accepted fields in the first comparison. The model chooses which fields to attempt. The all-fields comparison counts abstentions and rejected answers as misses, even when the filed value is blank. The keyword rule searches for labels and synonyms.
 
-On the 1,196 field values the narratives actually state, the extractor matches the filed value 81.2% versus 40.6% for majority guessing on the same values, abstains on the rest, and every evidence quote is checked (99.9% exact).
-
-The favorable majority baseline is computed from the most common filed value in these same test rows. Keyword and majority results below are evaluated on the same answered slots as the model, with all-row accuracy retained for transparency.
-
-| Field | Coverage | Model answered | Majority answered | Keyword answered | Model all rows | Majority all rows | Keyword all rows |
+| Field | Accepted | Model, accepted | Majority, accepted | Keywords, accepted | Model, all | Majority, all | Keywords, all |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Crash partner | 98.9% | 96.4% | 29.8% | 75.2% | 95.3% | 30.0% | 74.3% |
-| Roadway type | 57.4% | 63.9% | 59.2% | 38.0% | 36.7% | 73.4% | 22.3% |
-| Other party movement | 82.2% | 75.9% | 26.3% | 16.2% | 66.4% | 28.4% | 15.5% |
-| Injury severity | 30.9% | 78.8% | 78.8% | 11.7% | 24.3% | 85.6% | 4.3% |
+| Crash partner | 98.6% | 96.3% | 29.9% | 75.1% | 95.0% | 30.0% | 74.3% |
+| Roadway type | 56.1% | 65.1% | 58.6% | 39.0% | 36.5% | 73.4% | 22.3% |
+| Other party movement | 82.2% | 75.9% | 26.3% | 16.2% | 62.4% | 28.4% | 13.5% |
+| Injury severity | 30.6% | 78.7% | 79.4% | 11.8% | 24.1% | 85.6% | 4.3% |
 
-Roadway type and injury severity barely beat or tie majority on answered slots because one filed category dominates each field, and narratives rarely state property damage. Measured runtime was 3.78 seconds per report. Cash cost per 1,000 reports was $0.00 through the Claude Code subscription CLI.
+The largest gain was identifying the crash partner. For injury severity, the majority guess won even on accepted fields. The [review queue](site/data/disagreements.json) lists the first 50 rows with disagreements and the most common pairs. Nobody adjudicated the 220 differences. The scores measure agreement with filings, not which account was correct.
 
-## How it works
+## Data and limits
 
-1. Load the public NHTSA Standing General Order ADS CSV with pandas.
-2. Split by report submission month: newest 30%, plus every report from the smallest reporting entity.
-3. Ask Claude Haiku 5.5 for four enumerated fields and a verbatim evidence span for each.
-4. Validate with Pydantic, exact substring checks and a deterministic keyword baseline.
-5. Compare answered-slot and all-row accuracy with bootstrap 95% confidence intervals, then queue disagreements for human review.
+- The [NHTSA ADS incident CSV](https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv) contained 1,478 rows with narratives in the October 2026 snapshot. The four reference values come directly from filed columns. The split takes the newest 30% by submission month, breaking ties by report ID, plus all rows from the smallest reporting entity. Its one row was already included.
+- The [444 evaluation rows](data/processed/eval_rows.json) span 440 report IDs and 12 reporting entities. Multiple versions count separately. Each majority guess is the most frequent value in [1,010 earlier rows](data/processed/majority.csv). Those rows exclude the cutoff month and any shared report or incident IDs.
+- The [saved answers](data/processed/model_results.json) come from one Claude Haiku 5.5 run on 2026-10-12. The prompt supplied IDs and narratives without individual filed answers. The [choice list](data/processed/labels.json) used by the model and keyword rule came from the evaluation rows. This limits what the scores say about unseen categories. New runs build choices from earlier rows.
+- [Metrics](data/processed/metrics.json) include per-field 95% bootstrap intervals for all-row model scores. They resample rows, including repeat versions. Run-to-run variation, cash cost and end-to-end latency were not measured here.
 
-## Data and license
+## Replay offline
 
-The source is the [NHTSA Standing General Order ADS incident CSV](https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv), a US government public-domain dataset. The build fetched 2,581,860 bytes and parsed 1,478 narrative rows on 2026-10-12. Raw data is ignored locally and can be restored with `scripts/download_data.py`.
-
-## Evaluation method
-
-The structured columns are a useful built-in answer key, not perfect truth. The headline metric is exact accuracy over the 1,196 field slots where the model answered. The majority baseline is the most common filed value per field computed on the test rows, which makes it a favorable comparison. Keyword and majority accuracy on answered slots use the same rows as the model. The model output is recorded from Claude Haiku 5.5 via Claude Code on 2026-10-12, cached in batches, and never calls `api.openai.com`. A queue of 50 model versus filed disagreements plus the most common filed/model pairs is included for human review. It is not presented as a completed hand check.
-
-## How to run
+With Python 3.11 and the packages in `requirements.txt` installed, these commands use the saved data without a provider key or model call.
 
 ```bash
-uv venv .venv --python 3.11
-uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/python scripts/download_data.py
-.venv/bin/python scripts/prepare_data.py
-.venv/bin/python scripts/run_baseline.py
-.venv/bin/python scripts/run_llm_eval.py
-.venv/bin/python scripts/evaluate.py
-.venv/bin/python scripts/build_site_data.py
-.venv/bin/pytest -q
-cd site && python3 -m http.server 8000 --bind 127.0.0.1
+python -m pytest -q
+python scripts/run_baseline.py
+python scripts/evaluate.py
+python scripts/build_site_data.py
+python -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-The test gate is `.venv/bin/pytest -q`. The site is plain HTML, CSS and JavaScript with no build step. A BYOK mode stores a provider key only in `sessionStorage` and sends it only to the selected provider.
+Open http://127.0.0.1:8000. The optional live box sends your text and tab-stored key to the selected provider. It displays unchecked output and does not affect scores.
 
-## Limitations
+## Run a new extraction
 
-Waymo is the majority of the source rows, so the result may not generalize across manufacturers. Filed structured fields can be wrong or incomplete, especially when the narrative uses `Other, see Narrative` or leaves a field blank. The 50 disagreement records are queued for a human hand check, but no hand check was claimed or completed during this build. The live BYOK mode is not used for the recorded metrics. The static demo shows 20 recorded held-out reports.
+Use a separate copy. The public CSV changes and these commands overwrite the saved data. The model step requires an authenticated Claude CLI and may incur charges. Published results above describe only the saved snapshot.
+
+```bash
+python scripts/download_data.py
+python scripts/prepare_data.py
+python scripts/run_baseline.py
+python scripts/run_llm_eval.py
+python scripts/evaluate.py
+python scripts/build_site_data.py
+```
 
 ## Credits
 
-NHTSA for the public data, the Project Site Kit for the static site foundation, and Claude Haiku 5.5 through Claude Code for the recorded extraction run.
+NHTSA for the public data and the Project Site Kit for the static site foundation.

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 import math
 import sys
@@ -62,7 +63,15 @@ def main() -> None:
     test_rows = rows[:newest_count]
     test_ids = {stable_id(row) for row in test_rows}
     test_ids.update(stable_id(row) for row in rows if (row.get("Reporting Entity", "") or "Unknown entity") == smallest_entity)
-    test_rows = [compact_row(row) for row in rows if stable_id(row) in test_ids]
+    cutoff = parse_month(test_rows[-1])
+    held_out = [row for row in rows if stable_id(row) in test_ids]
+    reports = {row["Report ID"] for row in held_out}
+    incidents = {row["Same Incident ID"] for row in held_out if row["Same Incident ID"]}
+    earlier = [compact_row(row) for row in rows if parse_month(row) < cutoff
+               and row["Report ID"] not in reports and row["Same Incident ID"] not in incidents]
+    if not earlier:
+        raise ValueError("No earlier filings for the majority baseline")
+    test_rows = [compact_row(row) for row in held_out]
     test_rows.sort(key=lambda row: (row["submission_date"], row["report_id"]), reverse=True)
 
     demo = []
@@ -77,10 +86,14 @@ def main() -> None:
         demo.extend(row for row in test_rows if row not in demo)
         demo = demo[:20]
     labels = {
-        "allowed": {field: sorted({str(row[field]) for row in test_rows}) for field in FIELD_NAMES},
+        "allowed": {field: sorted({str(row[field]) for row in earlier}) for field in FIELD_NAMES},
         "smallest_entity": smallest_entity,
     }
     PROCESSED.mkdir(parents=True, exist_ok=True)
+    with (PROCESSED / "majority.csv").open("w", newline="") as output:
+        writer = csv.DictWriter(output, ["report_id", "submission_date", *FIELD_NAMES], extrasaction="ignore", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(earlier)
     (PROCESSED / "eval_rows.json").write_text(json.dumps(test_rows, indent=2, ensure_ascii=False) + "\n")
     (PROCESSED / "demo_rows.json").write_text(json.dumps(demo, indent=2, ensure_ascii=False) + "\n")
     (PROCESSED / "labels.json").write_text(json.dumps(labels, indent=2, ensure_ascii=False) + "\n")

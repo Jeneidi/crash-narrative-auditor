@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.core import FIELD_NAMES, keyword_baseline, validate_extraction
+from src.core import FIELD_NAMES, accuracy, keyword_baseline, validate_extraction
 
 
 def main() -> None:
@@ -16,12 +16,12 @@ def main() -> None:
     results = []
     for row in rows:
         prediction = keyword_baseline(row["narrative"], {field: set(values) for field, values in labels.items()})
-        validation = validate_extraction(prediction, row["narrative"], {field: set(values) for field, values in labels.items()})
+        validation = validate_extraction(prediction, row["narrative"], {field: set(values) for field, values in labels.items()}, require_evidence=False)
         results.append({"id": row["id"], "prediction": prediction.model_dump(), "valid": validation.valid, "errors": list(validation.errors)})
     (processed / "baseline_results.json").write_text(json.dumps(results, indent=2) + "\n")
     for field in FIELD_NAMES:
-        correct = sum(item["prediction"][field] == next(row[field] for row in rows if row["id"] == item["id"]) for item in results)
-        print(f"baseline_{field}={correct / len(results):.6f}")
+        score = accuracy((item["prediction"][field] for item in results), (row[field] for row in rows))
+        print(f"baseline_{field}={score:.6f}")
     print(f"baseline_rows={len(results)}")
 
 

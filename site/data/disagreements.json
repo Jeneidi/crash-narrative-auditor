@@ -1,8 +1,8 @@
 {
   "count_listed": 50,
   "pair_count": 68,
-  "disagreement_slots": 225,
-  "note": "These answered mismatches are queued for human review. Intentional not stated abstentions are counted in coverage, not as disagreements. No automated label was treated as a hand check.",
+  "disagreement_slots": 220,
+  "note": "Only accepted answers can disagree. The first 50 rows with disagreements are queued for review. No hand check was performed.",
   "top_pairs": [
     {
       "field": "roadway_type",
@@ -57,19 +57,6 @@
       }
     },
     {
-      "field": "roadway_type",
-      "label": "Roadway type",
-      "filed": "Street",
-      "model": "Unknown",
-      "count": 6,
-      "example": {
-        "id": "98ed6c6eed8d",
-        "report_id": "30270-15636",
-        "narrative": "On June [XXX], 2026 at 6:01 PM PT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in San Francisco, California was in a collision involving a passenger of the Waymo AV on [XXX] near [XXX]. \n\nThe Waymo AV was travelling westbound on [XXX]. While the Waymo AV was in motion, a passenger seated in the rear right of the Waymo AV removed their seatbelt and opened the right rear passenger side door. The Waymo AV detected the opened door and began to slow in-lane. While the Waymo AV was slowing, the passenger seated in the right rear passenger seat exited the vehicle through the open door, placed their feet on the ground, and the rear right tire of the Waymo AV made contact with the Waymo AV passenger, who fell to the ground as the Waymo AV came to a stop. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The passenger of the Waymo AV was transported from the scene to a hospital for medical treatment with unknown injuries. A passenger in the Waymo AV was not belted at the time of the collision as they were exiting the vehicle.\n\nWaymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because an individual involved was transported from the scene to a hospital for medical treatment. Waymo may supplement or correct its reporting with additional information as it may become available.",
-        "evidence": ""
-      }
-    },
-    {
       "field": "other_party_movement",
       "label": "Other party movement",
       "filed": "Other, see Narrative",
@@ -106,6 +93,19 @@
         "report_id": "30291-16243",
         "narrative": "On July [XXX], 2026 at approximately 940am CT in Houston, TX, a Nuro Prius in autonomous mode was stopped at a red light at the intersection of [XXX] and [XXX] when a third party vehicle rear-ended the Nuro Prius. No injuries were reported with both vehicles sustaining only minor damage. Air bags were not deployed and law enforcement was not involved.",
         "evidence": "a third party vehicle rear-ended the Nuro Prius"
+      }
+    },
+    {
+      "field": "injury_severity",
+      "label": "Injury severity",
+      "filed": "Property Damage. No Injured Reported",
+      "model": "Unknown",
+      "count": 3,
+      "example": {
+        "id": "56a8cdd78b61",
+        "report_id": "30270-15002",
+        "narrative": "On May [XXX], 2026 at 1:15 PM PT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Los Angeles, California was in a collision involving a domestic animal on [XXX] at [XXX]. \n\nThe Waymo AV was traveling southbound on [XXX] in the second from right lane and crossing the intersection with [XXX] when a domestic animal ran into the roadway from the west side of the curb and entered the Waymo AV's lane of travel. The Waymo AV slowed to yield to the domestic animal, and the front right side of the Waymo AV made contact with the domestic animal. At the time of impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The domestic animal sustained injuries. \n\nWaymo is reporting this crash under Request No. 2 of Standing General Order 2021-01. Waymo may supplement or correct its reporting with additional information as it may become available.",
+        "evidence": "The domestic animal sustained injuries."
       }
     }
   ],
@@ -347,7 +347,7 @@
         "crash_partner": "Passenger Car",
         "roadway_type": "Intersection",
         "other_party_movement": "not stated",
-        "injury_severity": "Moderate W/O Hospitalization"
+        "injury_severity": "not stated"
       }
     },
     {

@@ -40,6 +40,7 @@ class Extraction(BaseModel):
 class ValidationReport:
     valid: bool
     errors: tuple[str, ...]
+    checked: dict[str, str]
 
 
 def clean_value(value: object) -> str:
@@ -52,18 +53,25 @@ def stable_id(row: dict[str, object]) -> str:
     return sha256(source.encode("utf-8")).hexdigest()[:12]
 
 
-def validate_extraction(extraction: Extraction, narrative: str, allowed: dict[str, set[str]]) -> ValidationReport:
+def validate_extraction(extraction: Extraction, narrative: str, allowed: dict[str, set[str]], *, require_evidence: bool = True) -> ValidationReport:
     errors: list[str] = []
+    checked = extraction.model_dump()
     for field in FIELD_NAMES:
+        before = len(errors)
         value = getattr(extraction, field)
         evidence = getattr(extraction, f"{field}_evidence")
         if value not in allowed[field] and value != "not stated":
             errors.append(f"{field}: answer is outside the enumerated set")
+        if require_evidence and value != "not stated" and not evidence.strip():
+            errors.append(f"{field}: answer requires nonblank evidence")
         if evidence and evidence not in narrative:
             errors.append(f"{field}: evidence is not an exact narrative substring")
         if value == "not stated" and evidence:
             errors.append(f"{field}: not stated must have empty evidence")
-    return ValidationReport(not errors, tuple(errors))
+        if len(errors) != before:
+            checked[field] = "not stated"
+            checked[f"{field}_evidence"] = ""
+    return ValidationReport(not errors, tuple(errors), checked)
 
 
 def _contains(text: str, phrase: str) -> bool:
@@ -122,8 +130,8 @@ def keyword_baseline(narrative: str, allowed: dict[str, set[str]]) -> Extraction
 
 
 def accuracy(predictions: Iterable[str], gold: Iterable[str]) -> float:
-    pairs = list(zip(predictions, gold))
-    return sum(pred == actual for pred, actual in pairs) / len(pairs) if pairs else 0.0
+    pairs = list(zip(predictions, gold, strict=True))
+    return sum(pred != "not stated" and pred == actual for pred, actual in pairs) / len(pairs) if pairs else 0.0
 
 
 def bootstrap_ci(predictions: list[str], gold: list[str], seed: int = 42, rounds: int = 1000) -> tuple[float, float]:
@@ -133,10 +141,11 @@ def bootstrap_ci(predictions: list[str], gold: list[str], seed: int = 42, rounds
         return 0.0, 0.0
     rng = random.Random(seed)
     scores = []
-    indexes = range(len(predictions))
+    indexes = tuple(range(len(predictions)))
+    hits = [p != "not stated" and p == g for p, g in zip(predictions, gold, strict=True)]
     for _ in range(rounds):
-        sample = [rng.choice(tuple(indexes)) for _ in indexes]
-        scores.append(sum(predictions[i] == gold[i] for i in sample) / len(sample))
+        sample = [rng.choice(indexes) for _ in indexes]
+        scores.append(sum(hits[i] for i in sample) / len(sample))
     scores.sort()
     return scores[int(0.025 * rounds)], scores[int(0.975 * rounds) - 1]
 
