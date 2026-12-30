@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src import pipeline
-from src.data import load
+from src.data import latest, load
 
 COLUMNS = ("score", "key", "entity", "field", "filed", "should_be", "quote", "why", "defence", "narrative")
 
@@ -23,7 +23,8 @@ def main() -> None:
     parser.add_argument("review", type=Path)
     parser.add_argument("--month", help="only reports submitted in this month, such as DEC-2026")
     args = parser.parse_args()
-    rows = [row for row in load(args.reports) if not args.month or row["submitted"] == args.month.upper()]
+    # Drop older versions before the month filter, so a report corrected later is not checked in its old form.
+    rows = [row for row in latest(load(args.reports)) if not args.month or row["submitted"] == args.month.upper()]
     cache = ROOT / "data/cache"
     doubted, cost = pipeline.audit(rows, cache)
     source = {row["key"]: row for row in rows}

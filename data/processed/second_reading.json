@@ -1,5 +1,5 @@
 {
- "reader": "Claude Opus 5.6, blind to the source and the tool's answer. No person has checked these labels.",
+ "reader": "Claude Opus 5.6, the AI that built this tool, by rules it wrote. Blind to the source and the tool's answer. No person has checked these labels.",
  "claims": [
   {
    "key": "30270-13817v1",
@@ -359,7 +359,8 @@
     "tool list",
     "plain prompt list"
    ],
-   "label": "ruled_out"
+   "label": "arguable",
+   "first_label": "ruled_out"
   },
   {
    "key": "31101-14328v1",
@@ -641,7 +642,8 @@
     "tool list",
     "plain prompt list"
    ],
-   "label": "ruled_out"
+   "label": "arguable",
+   "first_label": "ruled_out"
   },
   {
    "key": "30270-11929v1",
@@ -1000,7 +1002,8 @@
     "tool list",
     "plain prompt list"
    ],
-   "label": "ruled_out"
+   "label": "arguable",
+   "first_label": "ruled_out"
   },
   {
    "key": "30270-14044v1",
@@ -1258,7 +1261,8 @@
    "sources": [
     "tool list"
    ],
-   "label": "ruled_out"
+   "label": "arguable",
+   "first_label": "ruled_out"
   },
   {
    "key": "30270-13320v1",

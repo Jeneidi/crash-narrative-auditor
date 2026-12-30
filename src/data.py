@@ -86,6 +86,15 @@ def read_rows(path: Path) -> list[dict]:
     return [json.loads(line) for line in gzip.decompress(path.read_bytes()).decode().splitlines()]
 
 
+def latest(rows: list[dict]) -> list[dict]:
+    """Only the last version of each report. An older version can hold answers the company has corrected since."""
+    last: dict[str, dict] = {}
+    for row in rows:
+        if row["report_id"] not in last or float(row["version"]) > float(last[row["report_id"]]["version"]):
+            last[row["report_id"]] = row
+    return list(last.values())
+
+
 def review_test(rows: list[dict]) -> list[dict]:
     """The reports that test the review list: received by March 2026, the last version of each, no crash shared with later rows.
 
@@ -93,9 +102,4 @@ def review_test(rows: list[dict]) -> list[dict]:
     """
     early = lambda row: row["split"] == "past" and month(row["submitted"]) < datetime(2026, 4, 1)
     later = {row["incident_id"] for row in rows if not early(row)}
-    last: dict[str, dict] = {}
-    for row in rows:
-        if early(row) and row["incident_id"] not in later:
-            if row["report_id"] not in last or float(row["version"]) > float(last[row["report_id"]]["version"]):
-                last[row["report_id"]] = row
-    return list(last.values())
+    return latest([row for row in rows if early(row) and row["incident_id"] not in later])

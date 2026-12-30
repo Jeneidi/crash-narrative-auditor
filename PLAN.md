@@ -90,3 +90,22 @@ Cap $20 for this round. $5.10 used before this test. The test should cost about 
 
 ## After the second test
 Added after the run. Both win rules were met. Average precision 0.892 against 0.722 for the plain prompt, gain 0.170 (0.081 to 0.265). 62 of 79 flags ruled out (78.5%), against 45 for the plain prompt at the same length, 17 more (9 to 26). Planted errors: the tool caught 137 of 210, the plain prompt's whole list 146, so there the plain prompt did better. No prompt, rule or cut-off changed after the plan was committed. Added after the test, for reporting only: the plain prompt's planted errors at the confidence that gives it 79 flags (125), and a repeat run on 60 reports (38 of 42 flags came back). Spend of this round: about $19.50 at list price.
+
+# Third round, the labels. Written before the new label calls were made
+
+## Why
+A third checker passed the method and found three faults in how it is reported.
+- The labels of the second test came from Claude Opus 5.6, the same AI that wrote the tool's prompts and the label rules. The README called it "another AI". The tool's prompt also spells out how to read the 30-second question about the driving system, and the plain prompt never got that rule.
+- Four labels break the rule fixed above. In 30270-13551, 30270-13397, 30410-11857 and 30270-13854 other events lie between the takeover and the contact, so "Not engaged" is arguable, not ruled out.
+- The checker's own fresh labels gave a smaller lead: 56 against 49 confirmed errors at 79 flags.
+
+## What changes
+Only labels and reporting. The tool, its prompts, the cut-off, the plain prompt, the saved answers and the 230 claims stay as they are.
+1. The four labels become arguable. The file keeps the first label next to each. This was decided after seeing the results, and it counts against the tool.
+2. `scripts/fresh_reading.py` labels the same 230 claims again. New Claude Opus 5.6 calls see the story, the filed answer, the text of NHTSA's data dictionary for that question and the three label names. They do not see the tool's rules, the label rules above, the sources or the first labels. The claims are shuffled again. It runs once.
+
+## How it is reported, fixed now
+Both sets are shown side by side, in the README and on the site, whatever the second one says. The short texts use the set with the smaller lead over the plain prompt. The bars of the second test are checked again on both sets, also when they are missed.
+
+## Spend
+Cap $4 for this round at list price.

@@ -1,3 +1,4 @@
+import csv
 import json
 import sys
 from pathlib import Path
@@ -8,9 +9,10 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.evaluate import average_precision, interval
+from scripts import audit_file, fresh_reading
 from scripts.prepare_data import split
 from src import claude_cli, first_version, judge, pipeline, predict, reader
-from src.data import clean_text, filed_value, review_test
+from src.data import COLUMNS, clean_text, filed_value, review_test
 
 STORY = "A passenger car changed lanes into the AV. No injuries were reported."
 
@@ -57,6 +59,33 @@ def test_review_test_reports_are_early_unique_and_apart():
     rows = [row("a", "1", "1", "JAN-2026"), row("a", "2", "1", "FEB-2026"), row("b", "1", "2", "MAR-2026"), row("c", "1", "2", "APR-2026"),
             row("d", "1", "3", "DEC-2026", "new"), row("e", "1", "4", "MAR-2026")]
     assert [(r["report_id"], r["version"]) for r in review_test(rows)] == [("a", "2"), ("e", "1")]
+
+
+def test_audit_file_checks_only_the_last_version_of_a_report(monkeypatch, tmp_path):
+    base = {"Same Incident ID": "", "Reporting Entity": "X", "Narrative": STORY, **{column: "" for column in COLUMNS.values()}}
+    with (tmp_path / "in.csv").open("w", newline="") as output:
+        writer = csv.DictWriter(output, ["Report ID", "Report Version", "Report Submission Date", *base])
+        writer.writeheader()
+        for report, version, month in (("a", "2", "DEC-2026"), ("a", "1", "NOV-2026"), ("a", "10", "DEC-2026"), ("b", "1", "NOV-2026")):
+            writer.writerow({"Report ID": report, "Report Version": version, "Report Submission Date": month, **base})
+    checked = []
+    monkeypatch.setattr(pipeline, "audit", lambda rows, cache: (checked.append([row["key"] for row in rows]), ([], 0.0))[1])
+    for extra in ([], ["--month", "nov-2026"]):
+        monkeypatch.setattr(sys, "argv", ["audit_file.py", str(tmp_path / "in.csv"), str(tmp_path / "out.csv"), *extra])
+        audit_file.main()
+    assert checked == [["av10", "bv1"], ["bv1"]]
+
+
+def test_fresh_labels_see_no_rule_or_answer_of_the_tool(monkeypatch):
+    sent = []
+    monkeypatch.setattr(fresh_reading, "ask_all", lambda jobs, system, *a: (sent.extend([system, *(text for text, _ in jobs)]), ([[{"n": 1, "reason": "x", "label": "fits"}]], 0.0))[1])
+    claim = {"key": "a", "field": "engagement", "filed": "Not engaged", "sources": ["tool list"], "label": "ruled_out", "should_be": "Engaged all along"}
+    out, _ = fresh_reading.read([claim], {"a": STORY}, Path("."))
+    assert out == [{"key": "a", "field": "engagement", "label": "fits", "reason": "x"}]
+    text = "\n".join(sent)
+    assert STORY in text and "Not engaged" in text
+    for hidden in (judge.RULES, reader.DEFINITIONS, "tool list", "Engaged all along"):
+        assert hidden not in text
 
 
 def test_judge_drops_verdicts_without_an_exact_quote(monkeypatch):

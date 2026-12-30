@@ -154,6 +154,13 @@ def review(rows: list[dict], doubted: list[dict], plain: list[dict], claims: lis
     return out
 
 
+def agreement(first: list[str], second: list[str]) -> dict:
+    """Share of claims with the same label twice, and Cohen's kappa, which takes out the agreement expected by chance."""
+    same = sum(a == b for a, b in zip(first, second, strict=True)) / len(first)
+    chance = sum(first.count(x) * second.count(x) for x in set(first)) / len(first) ** 2
+    return {"claims": len(first), "same": round(same, 6), "kappa": round((same - chance) / (1 - chance), 6)}
+
+
 def planted_errors(planted: list[dict], cut: float) -> dict:
     """cut is the plain prompt's confidence at which its list on the real reports is as long as the tool's."""
     caught = {"tool": [(p["tool_score"] or 0) >= LISTED for p in planted],
@@ -180,7 +187,12 @@ def main() -> None:
     load = lambda name: json.loads((DATA / name).read_text())
     plain = load("review_plain_prompt.json")
     if (DATA / "second_reading.json").exists():
-        metrics["review_list"] = review(review_test(rows), load("review_tool.json"), plain, load("second_reading.json")["claims"])
+        first = load("second_reading.json")["claims"]
+        metrics["review_list"] = review(review_test(rows), load("review_tool.json"), plain, first)
+        if (DATA / "fresh_reading.json").exists():
+            fresh = {(c["key"], c["field"]): c["label"] for c in load("fresh_reading.json")["claims"]}
+            metrics["review_list_fresh_labels"] = review(review_test(rows), load("review_tool.json"), plain, [{**c, "label": fresh[c["key"], c["field"]]} for c in first])
+            metrics["label_agreement"] = agreement([c["label"] for c in first], [fresh[c["key"], c["field"]] for c in first])
     metrics["planted_errors"] = planted_errors(load("planted.json"), plain_list(plain)[len(listed(load("review_tool.json"))) - 1]["confidence"])
     metrics["repeat_run"] = {k: v for k, v in load("repeat.json").items() if not k.startswith("only")}
     metrics["listed_cost_usd"] = json.loads((DATA / "costs.json").read_text())

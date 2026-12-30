@@ -1,0 +1,112 @@
+Copied from the NHTSA Standing General Order 2021-01 Data Dictionary, 15 December 2026. Only spacing and line breaks were changed.
+
+Field 22, Engagement Status
+The Reporting Entity’s report of the highest-level driving automation system engagement status at any time during the period 30 seconds immediately prior to the commencement of the crash through the conclusion of the crash.
+Drop-down values:
+- Verified Engaged
+- Alleged Engaged
+- Verified Not Engaged
+- Unknown, see Narrative
+
+Field 52, Roadway Type
+The type of road on which the subject vehicle was operating at the time of the incident, as reported by the Reporting Entity.
+Drop-down values:
+- Highway / Freeway: A divided arterial highway with full control of access.
+- Street: Local city or residential road not at an intersection; does not include unpaved or rural roads.
+- Intersection: An area where two or more roadways join or cross.
+- Parking Lot: Dedicated area intended for parking vehicles, including a publicly accessible road within a dedicated parking area and on-street parking.
+- Traffic Circle: A circular intersection, rotary, roundabout, or similar junction in which road traffic is permitted to flow in one direction.
+- Rural Road: Local road outside densely populated areas; does not include unpaved roads or a highway/freeway.
+- Parking Garage: A building, often of several stories, that provides parking space.
+- Unpaved Road: A roadway where the surface is not concrete or asphalt.
+- Unknown
+
+Field 72, Crash With
+The Reporting Entity’s categorical description of any vehicle, non-motorist, animal, or object with which the subject vehicle came into contact during the incident.
+Drop-down values:
+- Passenger Car
+- SUV
+- Van
+- Pickup Truck
+- Motorcycle
+- Bus
+- Heavy Truck
+- First Responder Vehicle
+- Non-Motorist: Pedestrian
+- Non-Motorist: Cyclist
+- Non-Motorist: Scooter – Skateboard
+- Non- Motorist: Other
+- Pole / Tree
+- Other Fixed Object
+- Animal
+- Other, see Narrative
+- Unknown
+
+Field 73, Highest Injury Severity Alleged
+The Reporting Entity’s report of the highest confirmed or alleged crash injury severity level resulting from the incident.
+Drop-down values:
+- Fatality: Confirmed or alleged incident where an involved party was fatally injured.
+- Serious With Hospitalization: Confirmed or alleged incident where an involved party sustained serious injuries that required hospitalization or emergency treatment.
+- Serious Without Hospitalization: Confirmed or alleged incident where an involved party sustained serious injuries excluding hospitalization or emergency treatment.
+- Moderate With Hospitalization: Confirmed or alleged incident where an involved party sustained injuries and sought medical treatment that required hospitalization or emergency treatment.
+- Moderate Without Hospitalization: Confirmed or alleged incident where an involved party sustained injuries excluding hospitalization or emergency treatment.
+- Minor With Hospitalization: Confirmed or alleged incident where an involved party sustained possible injuries and sought medical treatment that required hospitalization or emergency treatment.
+- Minor Without Hospitalization: Confirmed or alleged incident where an involved party sustained possible injuries excluding hospitalization or emergency treatment.
+- No Injuries Reported: No injuries were reported or alleged from the incident.
+- Property Damage, No Injury: The incident resulted in property damage only with no injuries.
+- Unknown
+
+Field 74, CP Pre-Crash Movement
+The Reporting Entity’s report of the pre-crash movement of any crash partner/other vehicle or non-motorist (NM) prior to the incident. Field 74 will be blank if the Reporting Entity does not report any crash partner, other vehicle, or non- motorist.
+Drop-down values:
+- Stopped: Vehicle was stopped and not moving.
+- Proceeding Straight: Vehicle was moving uniformly in one direction only.
+- Lane / Road Departure: Vehicle left the original lane of travel.
+- Making Right Turn: Vehicle was turning right. Making Left Turn: Vehicle was turning left.
+- Making U-Turn: Vehicle was making a U- Turn.
+- Backing: Vehicle was backing in reverse. Passing: Vehicle was passing another vehicle. Changing Lanes: Vehicle was in the process of changing lanes within the same direction of travel.
+- Parking Maneuver: Vehicle was parking into a space including forward, reverse, or parallel.
+- Entering Traffic: Vehicle was entering onto a roadway from a non-roadway – e.g., parking lot, driveway. Crossing into Opposing Lane: Vehicle traveled into the opposing lane intentionally to maneuver around a vehicle, object, or other obstruction.
+- Parked: Vehicle was parked at the time of the incident.
+- Merging: Vehicle was merging onto a roadway from another roadway.
+- Traveling Wrong Way: Vehicle was traveling on the roadway in the wrong direction of the intended traffic flow.
+- NM Crossing Roadway: Non-motorist moving across the roadway.
+- NM Waiting to Cross Roadway: Non-motorist waiting to attempt to cross the roadway.
+- NM Moving Alongside Roadway: Non- motorist walking or cycling along the side of a roadway (not on a sidewalk) with or against the flow of traffic.
+- NM Moving on Sidewalk: Non-motorist walking or cycling on a sidewalk alongside a roadway with or against the flow of traffic.
+- NM in Roadway - Other: Non-motorist moving in the roadway with or against the flow of traffic.
+- Other, see Narrative. Unknown
+
+Field 86, SV Pre-Crash Movement
+The Reporting Entity’s report of the pre- crash movement of the subject vehicle prior to the incident.
+Drop-down values:
+- Stopped: Vehicle was stopped and not moving.
+- Proceeding Straight: Vehicle was moving uniformly in one direction only.
+- Lane / Road Departure: Vehicle left the original lane of travel.
+- Making Right Turn: Vehicle was turning right.
+- Making Left Turn: Vehicle was turning left.
+- Making U-Turn: Vehicle was making a U- Turn.
+- Backing: Vehicle was backing in reverse.
+- Passing: Vehicle was passing another vehicle.
+- Changing Lanes: Vehicle was in the process of changing lanes within the same direction of travel.
+- Parking Maneuver: Vehicle was parking into a space including forward, reverse, or parallel.
+- Entering Traffic: Vehicle was entering onto a roadway from a non-roadway (e.g., parking lot, driveway, etc.).
+- Crossing into Opposing Lane: Vehicle traveled into the opposing lane intentionally to maneuver around a vehicle, object, or other obstruction.
+- Parked: Vehicle was parked at the time of the incident.
+- Merging: Vehicle was merging onto a roadway from another roadway.
+- Traveling Wrong Way: Vehicle was traveling on the roadway in the wrong direction of the intended traffic flow.
+- Other, see Narrative
+- Unknown
+
+Field 88, Was Vehicle Towed?
+The Reporting Entity’s report of whether the subject vehicle or crash partner were towed from the scene.
+Drop-down values:
+- Yes Subject Vehicle, No Crash Partner
+- Yes Subject Vehicle, Yes Crash Partner
+- Yes Subject Vehicle, Unknown Crash Partner
+- No Subject Vehicle, No Crash Partner
+- No Subject Vehicle, Unknown Crash Partner
+- Yes Crash Partner, No Subject Vehicle
+- Yes Crash Partner, Unknown Subject Vehicle
+- No Crash Partner, Unknown Subject Vehicle
+- Unknown

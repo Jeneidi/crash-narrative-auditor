@@ -17,6 +17,8 @@ from src.data import CORE, read_rows, review_test
 
 DATA = ROOT / "data/processed"
 LABELS = {"r": "ruled_out", "a": "arguable", "f": "fits"}
+# First labelled ruled_out against the plan's own rule: other events lie between the takeover and the contact. See PLAN.md, third round.
+CORRECTED = {"30270-13551v1", "30270-13397v1", "30410-11857v1", "30270-13854v1"}
 
 
 def plain_list(items: list[dict]) -> list[dict]:
@@ -60,8 +62,9 @@ def main() -> None:
     if len(labels) != len(claims) or set(labels) - set(LABELS):
         raise SystemExit(f"expected {len(claims)} labels from {sorted(LABELS)}, got {len(labels)}")
     (DATA / "second_reading.json").write_text(json.dumps({
-        "reader": "Claude Opus 5.6, blind to the source and the tool's answer. No person has checked these labels.",
-        "claims": [{**c, "label": LABELS[label]} for c, label in zip(claims, labels)]}, indent=1) + "\n")
+        "reader": "Claude Opus 5.6, the AI that built this tool, by rules it wrote. Blind to the source and the tool's answer. No person has checked these labels.",
+        "claims": [{**c, "label": "arguable", "first_label": LABELS[label]} if c["field"] == "engagement" and c["key"] in CORRECTED
+                   else {**c, "label": LABELS[label]} for c, label in zip(claims, labels)]}, indent=1) + "\n")
 
 
 if __name__ == "__main__":
