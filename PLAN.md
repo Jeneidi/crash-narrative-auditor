@@ -47,3 +47,43 @@ Cap $20 at list price. $6.70 used before the final test.
 
 ## After the test
 Added after the run. Both wins were met. Gain over the first version 31.8 points (29.7 to 33.9), over the most common answer 35.9 (33.7 to 38.2), over the words-only model 6.0 (4.4 to 7.7). 28 of 37 flags were ruled out (75.7%), 67.7 points more than the first version's list (51.8 to 81.9). No method, prompt or threshold changed after the plan was committed. Total model spend about $10.60 at list price.
+
+# Second round, for the review list. Written before its test was run
+
+## Why
+A second checker found two faults in the review list above.
+- The small reader decided what got checked. When it agreed with a wrong form, nobody looked again. The list caught 5 of 15 reports filed "Not engaged" whose story puts the driving system on just before the crash, and skipped 10 of the same kind.
+- The only rival for the list was the weak first version. One plain prompt to the same strong model, with the story and the whole form, found every confirmed error on our list and more.
+
+The 513 newer reports are now spent for the review list. They were used to work out the change below. The prediction results (85.0%) are not affected: nothing in that method changed.
+
+## The change
+- The strong model now checks every definite filed answer against the story. The small reader no longer takes part in the audit.
+- The rule for the driving system covers the whole 30 seconds before contact, as in NHTSA's dictionary, and says so in plain words.
+- A flag needs "contradicted" and a score of 55 or more. Score = confidence times the weakness of the best defence.
+
+On the 513 spent reports the list has 51 flags. 44 are ruled out by the story, all 44 that any method found. The plain prompt cut to 51 flags has 40.
+
+## Test
+849 reports, 848 crashes, received by NHTSA from June 2025 to March 2026, the last version of each (`review_test` in `src/data.py`). The audit's rules and cut-off came only from reports of April 2026 onward. These older reports trained the text model of the prediction feature, which plays no part in the audit. Only counts of their filed answers have been looked at. 125 come from companies other than Waymo.
+
+Rivals on the same reports: the plain prompt (`src/plain_prompt.py`, the checker's text word for word) with the same model, and the first version. The plain prompt's flags on answers filed "Unknown" or "Other" are taken out first, because the tool never asks about those. That helps the plain prompt. Parts taken out of the tool: the defence step, and the old rule that only differences with the small reader get checked.
+
+## Second reading
+Claude Opus 5.6 labels every flag of the tool and of the plain prompt, every contradicted answer below the cut, 40 random entries of the first version's list and 30 random answers the tool called arguable. The sheet is shuffled and shows no source and no tool answer. No person takes part. The labels are the ones above, with these rules fixed now:
+- Filed "Not engaged" is ruled out when the story has the system on and a takeover in the run of events that ends in the contact. It is arguable when other events lie between the takeover and the contact.
+- An AV parked at the curb filed as Street is arguable. So is an AV waiting at or near an intersection filed as Street. Inside a parking lot or its driveway filed as Street is ruled out.
+- "Proceeding Straight" for a vehicle that changed lanes just before is arguable, unless the story has it still changing lanes at contact and never going straight.
+- Stopped or parked, passing or changing lanes, turning or entering traffic: arguable when the story leaves room.
+- A vehicle type is ruled out only when the story names another type for the vehicle that touched the AV first.
+
+## Measures and what counts as a win
+1. Main: average precision, which rewards putting confirmed errors first and finding all of them. All confirmed errors from all methods count as the errors to find. Win: the range of the gain over the plain prompt is above zero.
+2. The number of confirmed errors in the tool's list and in the plain prompt's list cut to the same length.
+3. At least 75% of the tool's list is ruled out.
+4. Planted errors: 210 reports, 30 for each of the seven questions, one filed answer swapped for another real one. Share caught by the tool's list and by the plain prompt's whole list.
+
+Ranges redraw whole crashes 10,000 times. The test runs once. If the method changes after it, a new test is needed.
+
+## Spend
+Cap $20 for this round. $5.10 used before this test. The test should cost about $13.

@@ -8,50 +8,61 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src import first_version, judge, pipeline
-from src.data import read_rows, write_rows
+from src import first_version, judge, pipeline, plain_prompt
+from src.data import read_rows, review_test, write_rows
 
 DATA, CACHE = ROOT / "data/processed", ROOT / "data/cache"
-PLANTED = 150
-PLANT_FIELDS = ("crash_partner", "other_party_movement", "injury_severity", "towed")
+PER_QUESTION = 30
 
 
 def plant(rows: list[dict], seed: int = 7) -> list[dict]:
-    """Copies of new reports with one filed answer swapped for another real answer to the same question."""
+    """Copies of real reports with one filed answer swapped for another real answer, 30 for each question."""
     rng = random.Random(seed)
-    out = []
-    for row in rng.sample(rows, PLANTED):
-        field = rng.choice(PLANT_FIELDS)
-        old = row["filed"][field]
-        same = judge.NO_INJURY if old in judge.NO_INJURY else {old}
-        pool = [r["filed"][field] for r in rows if r["filed"][field] not in same | judge.VAGUE | {"No other party"}]
-        out.append({**row, "planted": field, "true": old, "filed": {**row["filed"], field: rng.choice(pool)}})
+    left, out = rng.sample(rows, len(rows)), []
+    for field in judge.QUESTION:
+        picked = [row for row in left if row["filed"][field] not in judge.VAGUE][:PER_QUESTION]
+        for row in picked:
+            left.remove(row)
+            old = row["filed"][field]
+            same = judge.NO_INJURY if old in judge.NO_INJURY else {old}
+            pool = [r["filed"][field] for r in rows if r["filed"][field] not in same | judge.VAGUE | {"No other party"}]
+            out.append({**row, "planted": field, "true": old, "filed": {**row["filed"], field: rng.choice(pool)}})
+    rng.shuffle(out)
     return out
+
+
+def predictions(past: list[dict], new: list[dict], labels: dict, costs: dict) -> None:
+    for name, rows in (("past", past), ("new", new)):
+        readings, costs[f"read_{name}"] = pipeline.read(rows, CACHE)
+        write_rows(DATA / f"readings_{name}.jsonl.gz", [{"key": r["key"], "reading": x} for r, x in zip(rows, readings, strict=True)])
+    old, costs["first_version_new"] = first_version.run([row["narrative"] for row in new], labels, CACHE)
+    write_rows(DATA / "first_version_new.jsonl.gz", [{"key": r["key"], "answers": x} for r, x in zip(new, old, strict=True)])
+
+
+def review_list(rows: list[dict], labels: dict, costs: dict) -> None:
+    def save(name: str, items: list[dict]) -> None:
+        (DATA / name).write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n")
+
+    doubted, costs["review_tool"] = pipeline.audit(rows, CACHE)
+    save("review_tool.json", doubted)
+    plain, costs["review_plain_prompt"] = plain_prompt.audit(rows, pipeline.JUDGE, CACHE)
+    save("review_plain_prompt.json", plain)
+    old, costs["review_first_version"] = first_version.run([row["narrative"] for row in rows], labels, CACHE)
+    write_rows(DATA / "review_first_version.jsonl.gz", [{"key": r["key"], "answers": x} for r, x in zip(rows, old, strict=True)])
+    planted = plant(rows)
+    ours, costs["planted_tool"] = pipeline.audit(planted, CACHE)
+    theirs, costs["planted_plain_prompt"] = plain_prompt.audit(planted, pipeline.JUDGE, CACHE)
+    found, plain_found = ({(f["key"], f["field"]) for f in items} for items in (pipeline.listed(ours), theirs))
+    save("planted.json", [{"key": r["key"], "field": r["planted"], "filed": r["true"], "planted": r["filed"][r["planted"]],
+                           "caught": (r["key"], r["planted"]) in found, "plain_prompt_caught": (r["key"], r["planted"]) in plain_found} for r in planted])
 
 
 def main() -> None:
     rows = read_rows(DATA / "reports.jsonl.gz")
-    past, new = ([row for row in rows if row["split"] == name] for name in ("past", "new"))
-    costs = {}
-    readings, costs["read_past"] = pipeline.read(past, CACHE)
-    write_rows(DATA / "readings_past.jsonl.gz", [{"key": r["key"], "reading": x} for r, x in zip(past, readings, strict=True)])
-    if "--past-only" in sys.argv:
-        print(costs)
-        return
-    fresh, costs["read_new"] = pipeline.read(new, CACHE)
-    write_rows(DATA / "readings_new.jsonl.gz", [{"key": r["key"], "reading": x} for r, x in zip(new, fresh, strict=True)])
-    checked, costs["audit_new"] = pipeline.audit(new, fresh, CACHE)
-    (DATA / "audit_new.json").write_text(json.dumps(checked, indent=1, ensure_ascii=False) + "\n")
     labels = json.loads((DATA / "first_version_labels.json").read_text())["allowed"]
-    old, costs["first_version_new"] = first_version.run([row["narrative"] for row in new], labels, CACHE)
-    write_rows(DATA / "first_version_new.jsonl.gz", [{"key": r["key"], "answers": x} for r, x in zip(new, old, strict=True)])
-    planted = plant(new)
-    by_key = dict(zip((row["key"] for row in new), fresh, strict=True))
-    found, costs["audit_planted"] = pipeline.audit(planted, [by_key[row["key"]] for row in planted], CACHE)
-    flagged = {(f["key"], f["field"]) for f in found if f["verdict"] == "contradicted"}
-    (DATA / "planted_new.json").write_text(json.dumps([
-        {"key": r["key"], "field": r["planted"], "filed": r["true"], "planted": r["filed"][r["planted"]],
-         "caught": (r["key"], r["planted"]) in flagged} for r in planted], indent=1) + "\n")
+    costs: dict[str, float] = {}
+    predictions(*([row for row in rows if row["split"] == name] for name in ("past", "new")), labels, costs)
+    review_list(review_test(rows), labels, costs)
     (DATA / "costs.json").write_text(json.dumps({k: round(v, 4) for k, v in costs.items()}, indent=1) + "\n")
     print(json.dumps(costs))
 

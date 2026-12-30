@@ -10,7 +10,10 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.data import CORE, read_rows
+from scripts.second_reading import plain_list
+from src.data import CORE, read_rows, review_test
+from src.judge import NO_INJURY, QUESTION
+from src.pipeline import listed
 from src.predict import fit_predict
 
 DATA = ROOT / "data/processed"
@@ -87,40 +90,78 @@ def first_version_accepts(old: list[dict], test: list[dict]) -> dict:
             "differences_listed": sum(a != b for a, b in kept)}
 
 
-def precision(labels: list[dict], checked: list[dict], incident: dict[str, str]) -> dict:
-    """labels: blind second reading of single claims. ruled_out means the story cannot fit the filed answer."""
-    verdict = {(x["key"], x["field"]): x["label"] for x in labels}
-    flags = [f for f in checked if f["verdict"] == "contradicted"]
+def average_precision(ranked: list[tuple[str, str]], errors: set[tuple[str, str]], incident: dict[str, str], draws: np.ndarray) -> np.ndarray:
+    """One value per draw. draws holds how often each incident was drawn; a claim counts that often."""
+    names = {name: i for i, name in enumerate(sorted(set(incident.values())))}
+    weight = lambda claims: draws[:, [names[incident[key]] for key, _ in claims]].astype(float)
+    hit = np.array([claim in errors for claim in ranked], float)
+    w = weight(ranked)
+    return (w * hit * np.cumsum(w * hit, 1) / np.maximum(np.cumsum(w, 1), 1e-9)).sum(1) / np.maximum(weight(sorted(errors)).sum(1), 1e-9)
 
-    def share(items: list[tuple[str, str]]) -> dict:
-        got = [(key, verdict[key, field]) for key, field in items if (key, field) in verdict]
-        hits = np.array([label == "ruled_out" for _, label in got], float)
-        return {"read": len(got), "ruled_out": int(hits.sum()), "arguable": sum(l == "arguable" for _, l in got),
-                "fits": sum(l == "fits" for _, l in got), "precision": round(float(hits.mean()), 6),
-                "range": interval(hits, [incident[key] for key, _ in got])}
 
-    ranked = [(f["key"], f["field"]) for f in flags]
-    out = {"flags": len(flags), "reports_flagged": len({k for k, _ in ranked}), "all_flags": share(ranked)}
-    for n in (25, 50):
-        out[f"top_{n}"] = share(ranked[:n])
-    for source in ("first version list", "not flagged"):
-        out[source] = share([(x["key"], x["field"]) for x in labels if source in x["sources"]])
-    out["gain_over_first_version_list"] = difference(ranked, [(x["key"], x["field"]) for x in labels if "first version list" in x["sources"]], verdict, incident)
+def reader_differs(row: dict) -> set[tuple[str, str]]:
+    """What the earlier design would have checked: the small reader has a quoted answer that is not the filed one."""
+    out = set()
+    for field in QUESTION:
+        said, claim = row["filed"][field], row["reading"][field]
+        if claim["support"] != "silent" and claim["answer"] not in ("Unknown", said) and not {said, claim["answer"]} <= NO_INJURY:
+            out.add((row["key"], field))
     return out
 
 
-def difference(ours: list, theirs: list, verdict: dict, incident: dict[str, str], seed: int = 0) -> dict:
-    """Precision of our list minus theirs. Both lists are redrawn together by whole incident."""
-    names = sorted({incident[key] for key, _ in ours + theirs})
-    table = np.zeros((len(names), 6))
-    for column, items in ((0, ours), (2, theirs)):
-        for key, field in items:
-            if (key, field) in verdict:
-                table[names.index(incident[key]), column:column + 2] += (verdict[key, field] == "ruled_out", 1)
-    draws = table[np.random.default_rng(seed).integers(0, len(names), (ROUNDS, len(names)))].sum(1)
-    gap = draws[:, 0] / draws[:, 1] - draws[:, 2] / draws[:, 3]
-    total = table.sum(0)
-    return {"points": round(float(total[0] / total[1] - total[2] / total[3]), 6), "range": [round(float(x), 6) for x in np.quantile(gap, [0.025, 0.975])]}
+def review(rows: list[dict], doubted: list[dict], plain: list[dict], claims: list[dict]) -> dict:
+    """The tool's list against a plain prompt, on labels given blind."""
+    incident = {row["key"]: row["incident_id"] for row in rows}
+    label = {(c["key"], c["field"]): c["label"] for c in claims}
+    errors = {claim for claim, name in label.items() if name == "ruled_out"}
+    ids = lambda items: [(x["key"], x["field"]) for x in items]
+    scored = [x for x in doubted if "score" in x]
+    old_way = set().union(*(reader_differs(row) for row in rows))
+    ranked = {"tool": ids(scored), "plain prompt": ids(plain_list(plain)),
+              "without the defence step": ids(sorted(scored, key=lambda x: (-x["confidence"], x["key"], x["field"]))),
+              "only where the small reader differs": [c for c in ids(scored) if c in old_way]}
+    size = len(listed(doubted))
+    names = sorted(set(incident.values()))
+    rng = np.random.default_rng(0)
+    draws = np.vstack([np.ones(len(names), int), rng.multinomial(len(names), np.full(len(names), 1 / len(names)), ROUNDS)])
+    ap = {name: average_precision(claims_, errors, incident, draws) for name, claims_ in ranked.items()}
+
+    def share(items: list[tuple[str, str]]) -> dict:
+        got = [label[c] for c in items]
+        hits = np.array([x == "ruled_out" for x in got], float)
+        return {"flags": len(got), "ruled_out": int(hits.sum()), "arguable": got.count("arguable"), "fits": got.count("fits"),
+                "precision": round(float(hits.mean()), 6), "range": interval(hits, [incident[key] for key, _ in items])}
+
+    out = {"reports": len(rows), "incidents": len(names), "claims_read": len(claims), "errors_found_by_any": len(errors), "list_size": size,
+           "tool": share(ranked["tool"][:size]), "tool_top_25": share(ranked["tool"][:25]),
+           "plain_prompt_same_length": share(ranked["plain prompt"][:size]), "plain_prompt_top_25": share(ranked["plain prompt"][:25]),
+           "plain_prompt_whole_list": share(ranked["plain prompt"])}
+    for source in ("first version list", "tool, only arguable", "tool, below the cut"):
+        out[source] = share([(c["key"], c["field"]) for c in claims if source in c["sources"]])
+    both = [(c[0], 1.0) for c in ranked["tool"][:size] if c in errors] + [(c[0], -1.0) for c in ranked["plain prompt"][:size] if c in errors]
+    per = {row["key"]: 0.0 for row in rows}
+    for key, value in both:
+        per[key] += value
+    gap = np.array(list(per.values()))
+    out["more_errors_than_plain_prompt"] = {"count": int(gap.sum()), "range": [round(x * len(gap), 1) for x in interval(gap, [incident[k] for k in per])]}
+    out["average_precision"] = {name: {"value": round(float(v[0]), 6), "range": [round(float(x), 6) for x in np.quantile(v[1:], [0.025, 0.975])]} for name, v in ap.items()}
+    out["gain_in_average_precision_over"] = {name: {"value": round(float(ap["tool"][0] - v[0]), 6), "range": [round(float(x), 6) for x in np.quantile((ap["tool"] - v)[1:], [0.025, 0.975])]}
+                                             for name, v in ap.items() if name != "tool"}
+    out["by_question"] = {f: {"errors": sum(g == f for _, g in errors), "tool": sum(c in errors and c[1] == f for c in ranked["tool"][:size]),
+                              "plain_prompt_same_length": sum(c in errors and c[1] == f for c in ranked["plain prompt"][:size])} for f in QUESTION}
+    waymo = {row["key"] for row in rows if row["entity"].startswith("Waymo")}
+    out["by_company"] = {name: share([c for c in ranked["tool"][:size] if (c[0] in waymo) == flag]) for name, flag in (("Waymo", True), ("all others", False))}
+    return out
+
+
+def planted_errors(planted: list[dict]) -> dict:
+    out = {"planted": len(planted)}
+    for name in ("caught", "plain_prompt_caught"):
+        out[name] = sum(p[name] for p in planted)
+        out[f"{name}_by_question"] = {f: [sum(p[name] for p in planted if p["field"] == f), sum(p["field"] == f for p in planted)] for f in QUESTION}
+    gap = np.array([float(p["caught"]) - p["plain_prompt_caught"] for p in planted])
+    out["gain"] = {"points": round(float(gap.mean()), 6), "range": interval(gap, [p["key"] for p in planted])}
+    return out
 
 
 def main() -> None:
@@ -133,14 +174,10 @@ def main() -> None:
     claims = [c for row in test for c in row["reading"].values()]
     quoted = [c for c in claims if c["support"] != "silent"]
     metrics["reader"] = {"answers": len(claims), "with_exact_quote": len(quoted)}
-    checked = json.loads((DATA / "audit_new.json").read_text())
+    load = lambda name: json.loads((DATA / name).read_text())
     if (DATA / "second_reading.json").exists():
-        labels = json.loads((DATA / "second_reading.json").read_text())["claims"]
-        metrics["flags"] = precision(labels, checked, {row["key"]: row["incident_id"] for row in test})
-    planted = json.loads((DATA / "planted_new.json").read_text())
-    by_field = {f: [p["caught"] for p in planted if p["field"] == f] for f in sorted({p["field"] for p in planted})}
-    metrics["planted_errors"] = {"planted": len(planted), "caught": sum(p["caught"] for p in planted),
-                                 "by_field": {f: [sum(v), len(v)] for f, v in by_field.items()}}
+        metrics["review_list"] = review(review_test(rows), load("review_tool.json"), load("review_plain_prompt.json"), load("second_reading.json")["claims"])
+    metrics["planted_errors"] = planted_errors(load("planted.json"))
     metrics["listed_cost_usd"] = json.loads((DATA / "costs.json").read_text())
     (DATA / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
     print(json.dumps(metrics, indent=1))
