@@ -109,3 +109,19 @@ Both sets are shown side by side, in the README and on the site, whatever the se
 
 ## Spend
 Cap $4 for this round at list price.
+
+## After the third round
+Added after the run. The labels were made once, cost $1.69, and nothing was rerun.
+
+| | Builder's reading, four labels corrected | Fresh reading |
+| --- | ---: | ---: |
+| Tool, 79 flags | 58 | 49 |
+| Plain prompt, first 79 flags | 44 | 47 |
+| Lead | 14 (7 to 22) | 2 (-2 to 6) |
+| Gain in average precision | 0.131 (0.045 to 0.227) | -0.021 (-0.105 to 0.066) |
+
+- Bar 1, a gain in average precision with a range above zero: met in the builder's reading, missed in the fresh one.
+- Bar 3, at least 75% of the list ruled out: missed in both (73.4% and 62.0%). The 78.5% reported above came from the uncorrected labels.
+- So the lead over the plain prompt is not proven. The README and the site say so. The checker's fresh labels, made with this project's own short version of the definitions, lie between the two: 56 against 49.
+- The two readings gave the same label to 73.5% of the claims, kappa 0.57.
+- What would settle it: labels by a person. That has not been done.

@@ -1,0 +1,1386 @@
+{
+ "reader": "claude-opus-5-6 in new calls that saw the story, the filed answer and NHTSA's definitions. No person has checked these labels.",
+ "listed_cost_usd": 1.6875,
+ "claims": [
+  {
+   "key": "31101-14142v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The crash partner was a passenger vehicle stopped behind the AV, so Stopped fits better. Pedestrians waiting to cross were part of the scene and the field also covers non-motorists, so the filed answer has some basis."
+  },
+  {
+   "key": "30270-13559v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was turning left into a parking lot entrance, so Making Left Turn fits better. The contact came as it completed the turn and entered the lot, so it could be seen as already moving straight over the speed bump."
+  },
+  {
+   "key": "30270-13656v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was turning left at an intersection and still completing the turn, so Intersection fits better. It was exiting the intersection when contact occurred, so Street can be defended."
+  },
+  {
+   "key": "30270-12052v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The narrative says the AV was parked in the alley with hazard lights on, so Parked fits better. It was also stationary with the ADS engaged, which meets the definition of Stopped."
+  },
+  {
+   "key": "30610-11515v1",
+   "field": "injury_severity",
+   "label": "fits",
+   "reason": "The driver of Vehicle 3 reported that their head hurt but declined medical attention, which matches a possible injury without hospitalization or emergency treatment."
+  },
+  {
+   "key": "30270-13979v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV had moved forward on green and was waiting to make an unprotected left turn at the intersection, so Intersection fits better. Its exact position is not stated and it was still on the southbound street, so Street can be defended."
+  },
+  {
+   "key": "31101-14070v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The pickup had started forward to make a left turn and then braked quickly, so Making Left Turn fits better. It had just been stopped at the light and may have braked to a stop before contact, so Stopped can be defended."
+  },
+  {
+   "key": "30270-11333v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "The narrative says the bus made a left turn and was still completing that turn when its rear driver side hit the AV. That conflicts with moving uniformly in one direction only."
+  },
+  {
+   "key": "30270-11608v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was maneuvering forward and to the left out of a curbside parking spot, so an answer such as Entering Traffic, Parking Maneuver or Other fits better. It was moving forward at the time, so Proceeding Straight can be loosely defended."
+  },
+  {
+   "key": "30270-11765v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped at a red light and was hit from behind, which places it on the street approach before the intersection. The narrative does not say it was inside the intersection."
+  },
+  {
+   "key": "30270-11760v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was traveling through the intersection when the other car began to change lanes, so Intersection fits better. The crash is described as near the cross street and involved a same-direction lane change, so Street can be defended."
+  },
+  {
+   "key": "30270-13239v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV had moved forward from the stop sign to begin a left turn, so Intersection fits better. It was only starting the turn and was hit from behind by a car on the same street, so Street can be defended."
+  },
+  {
+   "key": "30270-13251v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was proceeding through an intersection and slowing for pedestrians at its corner when it was rear-ended, so Intersection fits better. It was already entering the next road, so Street can be defended."
+  },
+  {
+   "key": "30270-13194v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was parked at the south curb of a city road and no intersection is mentioned. On-street parking could point to Parking Lot, but the crash involved a car travelling along the street, so Street agrees with the narrative."
+  },
+  {
+   "key": "30270-12051v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The SUV crossed the center line into the AV's lane, so Lane / Road Departure describes its movement better. It had been travelling eastbound along the road before that, so Proceeding Straight can be defended as the earlier movement."
+  },
+  {
+   "key": "30270-14044v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was stopped at an intersection for a red light and was hit as it moved forward on green, so Intersection fits better. The contact may have happened on the approach, beside a vehicle that had been at the curb, so Street is defensible."
+  },
+  {
+   "key": "30291-11324v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The only object struck was a trash bin, which is not a vehicle or non-motorist, so a blank field fits better. The bin was stationary, so Stopped can be defended as a loose description."
+  },
+  {
+   "key": "30270-11929v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The car that touched the AV had come to a stop before it was pushed forward, so Stopped fits better. The second passenger car, also involved in the crash, was travelling northbound and started the chain, so Proceeding Straight is defensible."
+  },
+  {
+   "key": "30270-13397v1",
+   "field": "engagement",
+   "label": "arguable",
+   "reason": "The field covers the 30 seconds before the crash, and the AV was in autonomous mode shortly before the test driver took over and stopped, so an engaged answer fits better. The narrative does not say how much time passed before impact and states the ADS was not engaged at impact, so the filed answer can be defended."
+  },
+  {
+   "key": "30270-11456v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The motorcycle began to change lanes to the leftmost lane when it hit the AV, so Changing Lanes fits better. It was moving around a queue of stopped traffic, so Passing is defensible."
+  },
+  {
+   "key": "30270-13682v1",
+   "field": "av_movement",
+   "label": "fits",
+   "reason": "The AV slowed to a stop for the truck and, after reversing momentarily, was stationary at contact. Stopped agrees with this."
+  },
+  {
+   "key": "31101-13439v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The other vehicle was trying to change lanes, then moved out to the left lane and cut the AV off, so Changing Lanes fits better. It also waited behind the AV before that move and the moment of contact is not described, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "13781-11986v3",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The AV's mirror hit the hitch of a dump trailer parked in a driveway, so Parked fits better. An unattended trailer sticking out into the street is unusual enough that Other, see Narrative is defensible."
+  },
+  {
+   "key": "30270-11738v1",
+   "field": "injury_severity",
+   "label": "fits",
+   "reason": "The motorcyclist alleged minor injuries and the narrative mentions no hospital transport or emergency treatment. This agrees with Minor Without Hospitalization."
+  },
+  {
+   "key": "30490-11294v1",
+   "field": "crash_partner",
+   "label": "arguable",
+   "reason": "The crash partner was a 2020 Nissan Pathfinder, which is an SUV, and the form has a separate SUV value. Passenger Car is only defensible in the broad sense of a light passenger vehicle, since the dictionary does not define the categories."
+  },
+  {
+   "key": "13781-11507v2",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The ADS was stopped at a red light at an intersection, and the Street definition excludes intersections, so Intersection fits better. Street is defensible because a vehicle waiting at the light may still be on the approach road, not in the area where the roads cross."
+  },
+  {
+   "key": "30270-11162v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The SUV was attempting to pass the stationary Waymo AV when contact occurred, so Passing fits better. It was moving forward along its road at that point, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-11855v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The ambulance was traveling southbound along the road and continued past the yielding, stationary Waymo AV coming from the opposite direction. That agrees with Proceeding Straight."
+  },
+  {
+   "key": "31101-14509v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The SUV ignored a stop sign and turned right from one road onto the AV's road, which points to a junction and makes Intersection the better answer. Street is defensible because the location is given as \"near\" another road and the AV was driving straight along a city street."
+  },
+  {
+   "key": "30270-11413v1",
+   "field": "av_movement",
+   "label": "fits",
+   "reason": "The narrative says the Waymo AV was parked in-lane with hazard lights on and was still parked when the box truck hit it. This matches Parked."
+  },
+  {
+   "key": "30270-11930v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The Waymo AV was stopped in a lane in a queue of traffic for a red light, which places it on the approach road and not clearly within the intersection. Street agrees with that."
+  },
+  {
+   "key": "30270-13859v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The Waymo AV was parked at the curb, and the Parking Lot definition expressly includes on-street parking, so that value fits better. Street is defensible because the curb is on a city road away from an intersection."
+  },
+  {
+   "key": "31101-14509v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The SUV was turning right past a stop sign onto the AV's road, so Making Right Turn fits better. Entering Traffic is defined as coming from a non-roadway, but the SUV was joining the traffic flow and its redacted origin is not clearly identified, so the answer can be defended."
+  },
+  {
+   "key": "30270-11544v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The passenger car proceeded to change lanes and was traveling between lanes when it hit the Waymo AV, so Changing Lanes fits better. Proceeding Straight is defensible because it was moving forward between the lanes at impact."
+  },
+  {
+   "key": "30610-11847v2",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The SUV suddenly veered right out of its adjacent lane into the Zoox vehicle's path without signaling. That matches a vehicle leaving its original lane of travel."
+  },
+  {
+   "key": "30270-14287v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The Waymo AV was at the front of a signalized intersection and had begun to proceed on green when it was rear-ended, so Intersection fits better. Street is defensible because it had stopped before entering the intersection and may still have been on the approach."
+  },
+  {
+   "key": "30270-13840v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was stopped in-lane with hazard lights on for a passenger dropoff, which best matches Stopped. The narrative itself also calls it \"the parked Waymo AV\", so Parked is defensible."
+  },
+  {
+   "key": "31101-13627v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The narrative says the AV was attempting to merge, while the SUV only approached from behind and struck it, so Proceeding Straight fits better. The SUV was behind the AV at the same yield-controlled merge, so Merging can be defended."
+  },
+  {
+   "key": "30270-14045v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The truck was traveling northbound, which supports Proceeding Straight. However, it was passing the stopped AV and maneuvered to the left just before contact, so another answer such as Passing or Other fits better."
+  },
+  {
+   "key": "31101-14148v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The SUV drove into an intersection from a cross street past a stop sign, while Entering Traffic is defined as coming from a non-roadway, so Proceeding Straight or Other fits better. The narrative does describe the SUV as \"entering\" the road, and the street names are redacted, so the filed answer can be defended."
+  },
+  {
+   "key": "30270-14390v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was stopped at a stop sign at an intersection, and Street is defined as not at an intersection, so Intersection fits better. The AV was still on the approach and had not entered the junction, so Street is defensible."
+  },
+  {
+   "key": "13781-11787v2",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The dog ran from the right onto the main road and into the AV's path, which matches a non-motorist moving across the roadway."
+  },
+  {
+   "key": "30610-11903v1",
+   "field": "crash_partner",
+   "label": "ruled_out",
+   "reason": "The crash partner was a person riding an e-scooter, which has its own category, Non-Motorist: Scooter – Skateboard. That rules out the residual Other category."
+  },
+  {
+   "key": "30270-13160v1",
+   "field": "av_movement",
+   "label": "ruled_out",
+   "reason": "The AV was turning left into a parking lot when its undercarriage struck the pavement at the entrance. That is Making Left Turn, not moving uniformly in one direction."
+  },
+  {
+   "key": "30270-13192v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was stopped at a stop sign at an intersection, so Intersection fits better than Street, which excludes intersections. The impact happened on the approach behind the stop sign, so Street is defensible."
+  },
+  {
+   "key": "30270-11907v1",
+   "field": "towed",
+   "label": "ruled_out",
+   "reason": "The narrative says the crash is being reported because a vehicle involved was towed away. That cannot be true if neither vehicle was towed."
+  },
+  {
+   "key": "30490-14064v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The Tesla was moving from the right-hand lane into the AV's lane on the same road, which matches Changing Lanes, while Merging is defined as coming from another roadway. Pulling in behind the AV to get around a double-parked vehicle is commonly called merging, so the filed answer can be defended."
+  },
+  {
+   "key": "30270-11907v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The SUV was moving out of a parking lot exit onto the road, which best matches Entering Traffic. The narrative does not give its intended direction, and a left turn out of the lot is consistent with its heading and the contact on its front right side."
+  },
+  {
+   "key": "30270-11420v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in a travel lane on a city road, in a queue leading up to an intersection rather than in the intersection itself. Street matches that."
+  },
+  {
+   "key": "30270-13604v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The SUV was maneuvering right toward the rightmost lane when it struck the AV, so Changing Lanes fits better. It had been traveling straight behind the AV and had only begun the maneuver, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-13560v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The passenger car is described as making a right turn behind the AV, so Making Right Turn fits better. The narrative also says it 'continued forward' into the AV's rear before entering the cross street, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-13852v1",
+   "field": "roadway_type",
+   "label": "ruled_out",
+   "reason": "The AV had entered the intersection to begin its right turn and was slowing for pedestrians when it was struck. The Street definition covers only roads not at an intersection."
+  },
+  {
+   "key": "30270-13551v1",
+   "field": "engagement",
+   "label": "arguable",
+   "reason": "The AV was in autonomous mode as it slowed for the yellow light, and the test driver took over during that approach, so engagement within 30 seconds of the crash is likely. The narrative does not state the time between takeover and impact, so the filed answer can be defended."
+  },
+  {
+   "key": "30270-11502v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "The narrative states that the Level 4 ADS was engaged in autonomous mode at the time of the impact, which directly contradicts Not engaged."
+  },
+  {
+   "key": "30270-11284v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "The SUV made a left turn and 'continued turning' as it moved forward into the AV. That cannot be squared with moving uniformly in one direction only."
+  },
+  {
+   "key": "30270-11991v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "The AV was proceeding in autonomous mode, and the test driver took over and began braking just as the pickup moved forward into contact. The ADS was therefore engaged within the 30 seconds before the crash, which the field counts even though the AV was in manual mode at impact."
+  },
+  {
+   "key": "30270-13854v1",
+   "field": "engagement",
+   "label": "arguable",
+   "reason": "The ADS was engaged momentarily shortly before the test driver returned to manual mode and the AV rolled back, so engagement within the 30-second window is likely. The narrative does not say how long the AV remained stationary or when the switch occurred, so the filed answer can be defended."
+  },
+  {
+   "key": "30270-12063v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in the right lane of a city road, in a queue for a red light and not in the intersection itself. Street matches that."
+  },
+  {
+   "key": "30270-13611v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The narrative says the SUV was passing the AV when its front left side struck the opened door. The earlier lane change was already part of that passing movement."
+  },
+  {
+   "key": "30490-11693v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "The operator disengaged the automated driving system 7.5 seconds before the vehicle mounted the curb, so it was engaged within the 30 seconds before the crash. The field asks for the highest engagement status in that period, which rules out Not engaged."
+  },
+  {
+   "key": "31101-13952v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The car drove past a stop sign into an intersection, apparently from a cross street, so Proceeding Straight fits better than Entering Traffic, which is defined as coming from a non-roadway. The origin road is redacted and the narrative says the car was 'entering' the AV's road, so the filed answer can be defended."
+  },
+  {
+   "key": "30270-11245v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The narrative says the AV was slowing to a stop when it was struck from behind, which fits Proceeding Straight better. It was at the end of a stopping maneuver and the narrative does not say it was still moving at contact, so Stopped is defensible."
+  },
+  {
+   "key": "30270-11618v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The truck was completing a right turn, so Making Right Turn is the better answer. Its cab struck the left side of an AV stopped in the opposing direction's lane, so it may have swung into that lane, which makes the filed answer defensible."
+  },
+  {
+   "key": "30270-13488v1",
+   "field": "roadway_type",
+   "label": "ruled_out",
+   "reason": "The passenger car struck the AV as it entered the intersection from the cross street, so the crash happened at an intersection. The Street definition expressly excludes roads at an intersection."
+  },
+  {
+   "key": "30270-11874v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The car had begun to maneuver to the right of the slowing AV, so Passing or Changing Lanes fits better. It had been traveling straight in the same direction as the AV just before, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "31101-14142v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped at the crosswalk and backed away from the intersection into a car stopped behind it, which places the contact on the street approach. The narrative also locates the crash 'near' the cross street, which is consistent with Street."
+  },
+  {
+   "key": "30270-14243v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The pickup had been stopped at the stop sign, then proceeded forward into the intersection and struck the AV. No turn or other maneuver is described, so Proceeding Straight agrees with the narrative."
+  },
+  {
+   "key": "30270-11490v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The passenger car that touched the AV was changing lanes from a stop, so Changing Lanes fits better. The pickup, another involved vehicle, was traveling straight northbound, so the filed answer can be defended if it describes that vehicle."
+  },
+  {
+   "key": "30291-13950v1",
+   "field": "engagement",
+   "label": "fits",
+   "reason": "The operator disengaged autonomy and was driving manually through the crossing when the vehicle was struck. The narrative does not say whether the disengagement came within 30 seconds of the crash, so it does not settle the question against the filed answer."
+  },
+  {
+   "key": "30270-13817v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The car was traveling eastbound in a westbound lane, which matches Traveling Wrong Way directly. It also ran a red light, hit another car and then veered toward the AV, so pointing to the narrative for a complex sequence is defensible."
+  },
+  {
+   "key": "30270-11625v1",
+   "field": "av_movement",
+   "label": "ruled_out",
+   "reason": "The AV had slowed to a stop for a vehicle stopped in its lane and was stationary when the motorcycle struck it from behind. That cannot be squared with moving uniformly in one direction, and Stopped is the matching value."
+  },
+  {
+   "key": "30610-11563v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The pickup passed the stopped Zoox vehicle on its left and struck the left rear fender, so Passing fits better. It was also moving forward through the light with no turn described, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-11508v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was stopped in-lane with hazard lights on for a passenger pick-up, so Stopped fits better. A stationary pick-up stop could still be defended as Parked."
+  },
+  {
+   "key": "30490-11294v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The Pathfinder had been stopped at a stop sign and then drove eastbound into the intersection from a roadway, so Proceeding Straight fits better than Entering Traffic, which is defined as coming from a non-roadway. A reasonable person could still describe pulling out from a stop sign into cross traffic as entering traffic."
+  },
+  {
+   "key": "30270-13955v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was traveling northbound in the rightmost lane and only moved right to avoid the oncoming car, so Proceeding Straight fits better. The evasive move to the right, and the later moves to the right, give some basis for Changing Lanes."
+  },
+  {
+   "key": "30270-13252v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "The AV began the right turn in autonomous mode, and the test driver took over during that same turn just before the curb contact. Field 22 asks for the highest engagement status in the 30 seconds before the crash, so Not engaged conflicts with the narrative even though the ADS was off at impact."
+  },
+  {
+   "key": "30270-13328v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was turning right from one road onto another when it was hit, so Intersection fits better. The contact was with its rear left side by an SUV passing on the original road, so Street is defensible."
+  },
+  {
+   "key": "30270-13060v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was stopped in a left turn lane at an intersection, so Stopped fits better. It was stationary with hazard lights on, which gives some basis for Parked."
+  },
+  {
+   "key": "30270-13657v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was parked at the curb of a two-way city road in Los Angeles, and no intersection is mentioned as the crash location. Street agrees with this, even though the Parking Lot definition mentions on-street parking."
+  },
+  {
+   "key": "30270-13515v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in a queue on a city road, near but not in the intersection. Street agrees with that."
+  },
+  {
+   "key": "30270-13949v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was parked at the curb of a city road in Daly City and was hit by vehicles on that road. Street agrees with this, even though the Parking Lot definition mentions on-street parking."
+  },
+  {
+   "key": "30610-11497v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The Zoox vehicle had steered left to pass the nearly stopped SUV and then braked to a near stop, so Passing fits better. It had been traveling north along the road just before, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-11766v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was turning left into a parking lot, so Making Left Turn fits better. The narrative says it was proceeding eastbound into the entrance when the undercarriage made contact, so the turn may have been essentially complete."
+  },
+  {
+   "key": "31101-11278v1",
+   "field": "crash_partner",
+   "label": "fits",
+   "reason": "The vehicle that reversed into the subject vehicle was a Ford Fusion, which is a sedan. Passenger Car agrees with that."
+  },
+  {
+   "key": "30270-13639v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was traveling straight in its lane, then slowed and steered right towards the curb to avoid an oncoming car. Proceeding Straight fits better, but the evasive move towards the curb could be defended as a lane or road departure."
+  },
+  {
+   "key": "30270-14246v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was stopped at the intersection, preparing to turn left, when a van turning right through the intersection struck it, so Intersection fits better. Because the AV was stopped near the stop line and may not have entered the junction, Street is defensible."
+  },
+  {
+   "key": "30270-12012v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The pickup was traveling northbound and struck the AV from behind while straddling two lanes. The narrative does not say it was changing lanes or turning, so Proceeding Straight is consistent."
+  },
+  {
+   "key": "30610-11166v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "The field asks for the highest engagement status at any time from 30 seconds before the crash. The vehicle was in autonomous mode until the operator disengaged at the yellow light and braked to a stop, at which point it was struck, so automation was engaged within that window."
+  },
+  {
+   "key": "30270-13454v1",
+   "field": "av_movement",
+   "label": "ruled_out",
+   "reason": "The AV proceeded forward from a stop and shifted to the left to merge into the northbound lane across the intersection. Nothing in that movement is a right turn."
+  },
+  {
+   "key": "31101-14203v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "Entering Traffic means coming onto a roadway from a non-roadway such as a driveway or parking lot. The Jeep was already on the road, behind the AV at a stop sign, and was moving forward into an intersection."
+  },
+  {
+   "key": "30270-14290v1",
+   "field": "av_movement",
+   "label": "fits",
+   "reason": "The AV had begun a lane change into the leftmost lane and was still partially across the lane line when it moved forward and contact occurred. Changing Lanes matches this."
+  },
+  {
+   "key": "30530-11597v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The narrative calls the other vehicle a passing tractor trailer that sped up on the left, so Passing fits better. It was apparently moving straight ahead in its own lane, so Proceeding Straight is defensible."
+  },
+  {
+   "key": "30270-13495v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in a queue on a city road near, not in, the intersection when it was rear-ended. Street agrees with that."
+  },
+  {
+   "key": "30270-11450v1",
+   "field": "injury_severity",
+   "label": "ruled_out",
+   "reason": "The driver was transported from the scene to a hospital for medical treatment. The filed category expressly excludes hospitalization or emergency treatment."
+  },
+  {
+   "key": "30270-11419v1",
+   "field": "av_movement",
+   "label": "ruled_out",
+   "reason": "The test driver was making a right turn into a covered parking stall when the roof sensor struck the stall's roof. That is a parking maneuver or right turn, not uniform movement in one direction."
+  },
+  {
+   "key": "31101-14150v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The pickup was driving ahead in the adjacent lane, and the AV was the vehicle changing lanes. Although the pickup was moving past the AV, nothing indicates it left its lane or turned, so Proceeding Straight agrees with the narrative."
+  },
+  {
+   "key": "30270-11569v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV had finished its left turn and was maneuvering around a stopped car on the right, which fits Passing better. It was still moving forward along the travel lane, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30413-13470v1",
+   "field": "av_movement",
+   "label": "fits",
+   "reason": "The AV was moving forward in its lane behind the lead vehicle and had just accelerated when the merging vehicle hit its side. That agrees with Proceeding Straight."
+  },
+  {
+   "key": "30270-11672v1",
+   "field": "towed",
+   "label": "ruled_out",
+   "reason": "The narrative says the report was filed because a vehicle involved was towed away, and the AV, which hit a pothole, was the only vehicle involved. The AV must therefore have been towed, which contradicts Neither."
+  },
+  {
+   "key": "30270-13816v1",
+   "field": "engagement",
+   "label": "arguable",
+   "reason": "The field asks for the highest engagement in the 30 seconds before the crash, and the ADS was engaged until the test driver took over during the same curbside maneuver, so Engaged fits better. The time between takeover and impact is not stated and the AV was in manual mode at impact, so the filed answer can be defended."
+  },
+  {
+   "key": "30270-13320v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The narrative says only that the car behind the AV proceeded forward, which fits Proceeding Straight better. The car was behind a right-turning AV at the intersection and may have been starting the same turn, so the filed answer can be defended."
+  },
+  {
+   "key": "31101-13620v2",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The narrative says the pickup began to change lanes into the AV's lane, which matches Changing Lanes. The truck was alongside the AV and may also have been overtaking it, so Passing is weaker but defensible."
+  },
+  {
+   "key": "30270-11868v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "The ADS was engaged as the van crossed into the AV's path, and the takeover and impact followed as part of the same brief evasive maneuver. That places engagement within the 30 seconds before the crash, so Verified Not Engaged cannot be right under the field's definition."
+  },
+  {
+   "key": "30270-13322v1",
+   "field": "crash_partner",
+   "label": "ruled_out",
+   "reason": "The narrative says the crash partner was a cyclist on an electric bicycle, which belongs under Non-Motorist: Cyclist. An electric bicycle ridden by a cyclist is not a motorcycle."
+  },
+  {
+   "key": "30270-14244v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was on an off-ramp stopping for a red light at an intersection, so Highway / Freeway or Intersection fits better. The end of a ramp where it meets a surface road could still be defended as Street."
+  },
+  {
+   "key": "30270-13956v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was stopped at a green light at an intersection waiting to turn left, and the Street definition excludes intersections, so Intersection fits better. The rear-end contact took place in the approach lane, possibly before the junction itself, so Street can be defended."
+  },
+  {
+   "key": "34970-11835v1",
+   "field": "crash_partner",
+   "label": "ruled_out",
+   "reason": "The narrative repeatedly identifies the crash partner as a minivan, which belongs under Van. A minivan is not an SUV."
+  },
+  {
+   "key": "30270-13326v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was stopped in-lane with hazard lights on for a passenger pick-up, which fits Stopped better. A stationary vehicle standing for a pick-up could loosely be described as Parked."
+  },
+  {
+   "key": "30610-11696v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The Zoox was heading southwest and was hit by an SUV heading southeast on what appears to be a crossing road after it failed to yield, which points to Intersection. The narrative never says the crash was in an intersection, so Street can be defended."
+  },
+  {
+   "key": "30270-11516v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was maneuvering around a stationary heavy truck and passing behind it when it was hit, so Passing fits better. It was still moving forward along its route, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-14143v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in a queue of traffic on a city road, near but not in the intersection. That matches Street."
+  },
+  {
+   "key": "30270-13310v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The contact came as the AV completed a lane change to the rightmost lane, so Changing Lanes fits better. Because the lane change was at or near completion, Proceeding Straight can be defended."
+  },
+  {
+   "key": "30610-14341v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The narrative says only that the SUV violated the right of way and abruptly entered the Zoox's path, without giving its movement. A right turn is consistent with the contact between the Zoox's right front and the SUV's left front."
+  },
+  {
+   "key": "30270-11224v1",
+   "field": "crash_partner",
+   "label": "fits",
+   "reason": "The crash partner was another Waymo AV, and the narrative does not give its body type. Nothing in it conflicts with SUV."
+  },
+  {
+   "key": "30270-11565v1",
+   "field": "injury_severity",
+   "label": "ruled_out",
+   "reason": "The narrative says Waymo later received a claim alleging that the passenger was injured. The field covers alleged injuries, so an answer of property damage with no injury reported cannot be true."
+  },
+  {
+   "key": "30270-13643v1",
+   "field": "engagement",
+   "label": "arguable",
+   "reason": "The AV was in autonomous mode as it reversed into the space, and the driver then switched to manual and reversed into the pickup, so the ADS was probably engaged within the 30 seconds before the crash. The narrative gives no exact timing and says the ADS was not engaged at impact, so the filed answer can be defended."
+  },
+  {
+   "key": "31101-14065v2",
+   "field": "roadway_type",
+   "label": "ruled_out",
+   "reason": "The narrative says the pickup hit the AV in the intersection after both had entered it. The definition of Street excludes locations at an intersection."
+  },
+  {
+   "key": "30270-11419v1",
+   "field": "towed",
+   "label": "ruled_out",
+   "reason": "The AV hit the roof of a covered parking stall, and no other vehicle was involved. There was no crash partner vehicle that could have been towed."
+  },
+  {
+   "key": "30270-13556v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped on a narrow road with parked cars, waiting at a red light before the intersection, and was hit on its rear left side by a pickup that had turned onto that road. That location matches Street."
+  },
+  {
+   "key": "30410-11857v1",
+   "field": "engagement",
+   "label": "arguable",
+   "reason": "The AV slowed to a stop in autonomous mode and the operator disengaged shortly before the rear collision, so the system was probably engaged within the 30-second window. The time between disengagement and impact is not stated, so the filed answer can be defended."
+  },
+  {
+   "key": "30270-14008v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was parked at the curb of a city street, and the Parking Lot definition expressly includes on-street parking, so that value fits better. Street is still defensible because the crash happened on a city roadway away from an intersection."
+  },
+  {
+   "key": "30270-12000v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was parked at the curb, and the definitions place on-street parking under Parking Lot. A reasonable person could still choose Street because the curb is part of a local city road."
+  },
+  {
+   "key": "30270-11469v1",
+   "field": "av_movement",
+   "label": "ruled_out",
+   "reason": "The AV was traveling southbound through the intersection, reversed, moved forward and was stationary at impact. The coach bus was the vehicle turning left, not the AV."
+  },
+  {
+   "key": "30270-11742v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "The SUV was traveling southbound across the AV's eastbound road, crossing the rail tracks and entering the AV's lane from the side. That is cross traffic, not a lane change within the same direction of travel."
+  },
+  {
+   "key": "30610-11331v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "The narrative says the Zoox vehicle was operating in manual mode and mentions no automated driving at any point before or during the crash. That contradicts Engaged."
+  },
+  {
+   "key": "30270-11996v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was proceeding straight through an intersection when it approached the standing water, so Intersection fits better. The exact position of the water is not stated and it could have been in the lane just beyond the intersection, so Street is defensible."
+  },
+  {
+   "key": "30270-11738v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "The narrative says the motorcycle changed lanes into the rightmost lane and crossed behind the AV toward the shoulder just before contact. That is not uniform movement in one direction."
+  },
+  {
+   "key": "31101-14148v1",
+   "field": "roadway_type",
+   "label": "ruled_out",
+   "reason": "The narrative places the collision at an intersection, with the SUV driving into it past a stop sign and striking the AV. The Street definition expressly excludes roads at an intersection."
+  },
+  {
+   "key": "30410-12017v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "The crash partner was a pedestrian crossing the lanes on foot outside a crosswalk, which is NM Crossing Roadway. Traveling Wrong Way describes a vehicle moving against the traffic flow."
+  },
+  {
+   "key": "30270-13638v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The conflict began during a left turn inside the intersection, so Intersection fits better. Contact came as both vehicles exited the intersection, so Street is defensible."
+  },
+  {
+   "key": "30270-11594v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The AV contacted only an automated flagger assistance device, which is equipment and not a vehicle or non-motorist. A blank Field 74 agrees with that."
+  },
+  {
+   "key": "30270-13869v1",
+   "field": "engagement",
+   "label": "arguable",
+   "reason": "The field asks for the highest engagement status in the 30 seconds before the crash, and the AV was reversing in autonomous mode before it switched to manual and briefly rolled back, so Engaged likely fits better. The time between the switch and the impact is not stated, and the ADS was not engaged at impact, so the filed answer is defensible."
+  },
+  {
+   "key": "30270-11174v1",
+   "field": "towed",
+   "label": "ruled_out",
+   "reason": "The narrative says the crash was reported because a vehicle involved was towed away, and the AV is the only vehicle involved. An answer that neither vehicle was towed cannot be true."
+  },
+  {
+   "key": "30270-11689v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV had begun a left turn into the parking lot and struck the pavement at the entrance, so Making Left Turn fits better. It was described as proceeding northbound into the entrance at contact, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "31101-14070v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV had begun to move forward from the light to make a left turn, so Making Left Turn fits better. It was only starting forward behind the pickup, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-11889v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "The test driver switched to manual mode as the trash can was entering the AV's lane, moments before impact, so the ADS was engaged within the 30 seconds before the crash. The field asks for the highest engagement status in that window, not the status at impact."
+  },
+  {
+   "key": "30270-14025v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV slowed and stopped before entering the intersection and was struck there, so it was on the street approach rather than in the intersection. Street agrees with the narrative."
+  },
+  {
+   "key": "13781-14043v2",
+   "field": "av_movement",
+   "label": "ruled_out",
+   "reason": "The narrative says the vehicle was proceeding straight on the street under both the ADS and the teleoperator before it hit the barricade. It describes no departure from the lane or road, which contradicts the filed answer."
+  },
+  {
+   "key": "30270-11753v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The SUV was passing the stopped AV on the left and maneuvering around it, so Passing fits better. It was also continuing northbound along the same road, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30291-11595v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "The narrative says the vehicle had been in autonomous mode within 30 seconds before the incident and was disengaged only several seconds before reaching the intersection. The field covers that 30-second window, so Not engaged cannot be right."
+  },
+  {
+   "key": "30270-14004v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in its lane for a signal at the intersection and was struck from behind, which is consistent with being on the street approach. Nothing places it inside the intersection."
+  },
+  {
+   "key": "30270-11469v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The bus had started turning left when it struck the stationary AV, so Making Left Turn fits better. It had been stopped at the intersection just before that, so Stopped can be defended as the movement before the crash."
+  },
+  {
+   "key": "30270-13467v1",
+   "field": "crash_partner",
+   "label": "fits",
+   "reason": "The AV's undercarriage hit a speed bump or a change in pavement elevation, which has no specific category in the list. Other, see Narrative agrees with that description."
+  },
+  {
+   "key": "30270-11499v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "The test driver switched to manual mode as the passenger car approached, immediately before the evasive move into the curb, so the ADS was engaged within the 30 seconds before the crash. The field asks for the highest status in that window, so Not engaged cannot be right."
+  },
+  {
+   "key": "30270-13543v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in its lane at a red light, short of the intersection, when it was hit from behind. That is consistent with a city street location."
+  },
+  {
+   "key": "30270-14073v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The truck had made a left turn onto the AV's street, but the narrative then says it 'proceeded forward' when its trailer made contact. That supports Proceeding Straight as the movement just before the crash."
+  },
+  {
+   "key": "30270-13278v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The truck had stopped and then reversed into the AV, which matches Backing."
+  },
+  {
+   "key": "30270-13167v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV had stopped at the stop sign and was creeping forward to turn right when it was rear-ended, so Intersection fits better. The narrative does not say it had clearly entered the junction, so Street is defensible."
+  },
+  {
+   "key": "30270-11717v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "The narrative says the passenger car was still completing a wide right turn when it entered the AV's lane and made contact. Its movement was therefore Making Right Turn, not moving uniformly in one direction."
+  },
+  {
+   "key": "30270-13309v1",
+   "field": "av_movement",
+   "label": "fits",
+   "reason": "The narrative says the AV was parked in-lane with its hazard lights on for a passenger pickup, and was stationary at impact."
+  },
+  {
+   "key": "31101-14070v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The vehicles had started forward from the traffic light to turn left when a turning bus cut off the pickup, which points to Intersection. The exact contact point is not stated and could have been at or near the stop line, so Street is defensible."
+  },
+  {
+   "key": "30270-11215v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was merging back in front of a car that had been stopped at the intersection, which suggests contact in or at the junction, so Intersection fits better. The exact position is not stated, so Street is defensible."
+  },
+  {
+   "key": "30270-12053v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The pickup was traveling eastbound behind the AV and struck its rear with no turn or lane change described, which matches Proceeding Straight."
+  },
+  {
+   "key": "30270-13486v1",
+   "field": "crash_partner",
+   "label": "fits",
+   "reason": "A passenger car struck the rear of the stationary AV, and that is the crash being reported. The earlier bird strike does not conflict with Passenger Car as the crash partner."
+  },
+  {
+   "key": "30270-13399v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in its lane at a red light, short of the intersection, when it was struck from behind. That is consistent with Street."
+  },
+  {
+   "key": "30270-11953v1",
+   "field": "av_movement",
+   "label": "ruled_out",
+   "reason": "The narrative says the AV was still completing its left turn when the passenger car entered its lane and made contact. Its movement was therefore Making Left Turn, not Proceeding Straight."
+  },
+  {
+   "key": "30270-13957v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV had left the turn lane on green and stopped partway to yield to oncoming traffic, which suggests it was in or at the intersection. The narrative does not say exactly where it stopped, so Street is defensible, though Intersection fits better."
+  },
+  {
+   "key": "30270-11192v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The passenger car was stopped diagonally in the leftmost lane after leaving a parking spot, then moved into the rightmost lane and hit the AV. Moving from one lane to another agrees with Changing Lanes."
+  },
+  {
+   "key": "30270-13586v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "The passenger car was already traveling on a roadway and went through a stop sign into the intersection at high speed. Entering Traffic means coming onto a roadway from a non-roadway such as a driveway or parking lot, which contradicts this."
+  },
+  {
+   "key": "30270-11596v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped for a red light and was hit from behind, so it was waiting on the approach rather than inside the intersection. Street agrees with that position."
+  },
+  {
+   "key": "30270-13302v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was waiting in its lane at a red light and moved only a short distance left before the fire truck hit it. That places it on the street approach rather than clearly inside the intersection, so Street is consistent."
+  },
+  {
+   "key": "30270-13448v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The van reversed and its rear left side hit the stationary AV while it was backing up. This matches Backing directly."
+  },
+  {
+   "key": "13781-13648v2",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in its lane at a red light when the turning bus sideswiped it. It was waiting on the approach rather than in the crossing area, so Street is consistent."
+  },
+  {
+   "key": "31101-13952v1",
+   "field": "roadway_type",
+   "label": "ruled_out",
+   "reason": "The passenger car ran a stop sign into the intersection and its front hit the right-side doors of the AV crossing there. The crash was therefore in an intersection, while Street is defined as not at an intersection."
+  },
+  {
+   "key": "13781-11787v2",
+   "field": "av_movement",
+   "label": "ruled_out",
+   "reason": "The AV was proceeding straight, slowing and steering left, and it continued forward after hitting the dog. It was never stopped before the contact."
+  },
+  {
+   "key": "30270-13641v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The bus had been stopped behind the AV and was passing on its left when contact occurred, so Passing fits better. The bus was also moving forward with no turn or lane change described, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-13846v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was completing its left turn and exiting the intersection at contact, so Intersection fits better. Because it was leaving the intersection and entering a marked lane on the new road, Street can be defended."
+  },
+  {
+   "key": "30270-11215v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "The ADS was engaged until the test driver disengaged it as the AV began merging back, and the crash happened during that same merge. The field asks for the highest engagement status in the 30 seconds before the crash, so Verified Not Engaged conflicts with this sequence even though the AV was in manual mode at impact."
+  },
+  {
+   "key": "30530-11597v1",
+   "field": "engagement",
+   "label": "arguable",
+   "reason": "The operator disengaged autonomy and was steering manually at impact, but the field covers the highest engagement in the 30 seconds before the crash, and the truck had been in autonomy shortly before the lane change. The narrative gives no exact timing, so Verified Engaged fits better but the filed answer can be defended."
+  },
+  {
+   "key": "31101-13627v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was stopped at a yield sign when it was rear-ended, so Stopped fits better. It was also attempting to merge into traffic, which makes Merging defensible."
+  },
+  {
+   "key": "30270-13485v1",
+   "field": "av_movement",
+   "label": "ruled_out",
+   "reason": "The AV had begun turning left into a driveway entrance when its underside hit the pavement. That is a left turn, not uniform movement in one direction."
+  },
+  {
+   "key": "30270-13361v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "The heavy truck was completing a right turn when it crossed the double yellow line and hit the stationary AV. That contradicts Proceeding Straight."
+  },
+  {
+   "key": "30270-11992v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was stopped for a red light in the left turn lane at an intersection, so Intersection fits better. It was waiting on the approach rather than inside the junction, so Street can be defended."
+  },
+  {
+   "key": "30610-14419v1",
+   "field": "injury_severity",
+   "label": "fits",
+   "reason": "The narrative reports minor damage to the Zoox vehicle and says no injuries were reported, which matches a property-damage-only answer."
+  },
+  {
+   "key": "30270-11888v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The first contact and the initial damage happened during a U-turn over a curb, so Making U-Turn fits better. The later speed bump contact came while the AV was traveling forward along the road, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-13778v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The contact was with the pavement in a parking lot driveway entrance as the AV turned in, which is consistent with Parking Lot."
+  },
+  {
+   "key": "30270-13643v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was reversing in a curbside space between parked vehicles, and the Parking Lot definition expressly includes on-street parking, so that answer fits better. The space was on a city street the AV had been traveling, so Street is defensible."
+  },
+  {
+   "key": "30270-11952v1",
+   "field": "engagement",
+   "label": "arguable",
+   "reason": "The ADS was not engaged at impact, but it had just reversed the AV into the space before the driver switched to manual, probably within the 30-second window the field covers. The narrative gives no exact timing, so Verified Engaged fits better but the filed answer can be defended."
+  },
+  {
+   "key": "13781-13237v2",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The scooter rider moved into a gap behind the stopped vehicle, steered right into its rear end, and then continued straight on the sidewalk, so a non-motorist in roadway or other answer fits better than a turn. The rightward steering at contact makes Making Right Turn defensible."
+  },
+  {
+   "key": "30270-13975v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The narrative says the AV was passing the pickup truck on the left when it was hit, so Passing fits better. The AV was also proceeding forward after completing its turn, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-11401v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was stopped at a stop sign at an intersection when it was rear-ended, so Intersection fits better. It was still on the approach rather than inside the junction, so Street can be defended."
+  },
+  {
+   "key": "30270-14295v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The crash happened on an off-ramp, which is normally part of a freeway facility, so Highway / Freeway fits better. The AV was in a queue at the ramp's end near a signalized surface intersection, so Street can be defended."
+  },
+  {
+   "key": "30270-13092v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "The passenger car that struck the AV slowed only to a near stop and was slowly proceeding when it was hit, and the second passenger car was approaching from behind. Neither crash partner was stopped and not moving."
+  },
+  {
+   "key": "30270-13135v1",
+   "field": "towed",
+   "label": "ruled_out",
+   "reason": "The narrative says the crash is being reported because a vehicle involved was towed away. That cannot be true together with an answer that neither vehicle was towed."
+  },
+  {
+   "key": "30270-11928v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in a queue of traffic on a city road, waiting for a red light at an intersection ahead. That places it on the street approach rather than in the intersection."
+  },
+  {
+   "key": "30270-13487v1",
+   "field": "av_movement",
+   "label": "ruled_out",
+   "reason": "The AV had begun turning left into a parking lot driveway when its underside hit the pavement. That is Making Left Turn, not moving uniformly in one direction."
+  },
+  {
+   "key": "30270-13445v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV was parked at the curb, and the Parking Lot definition expressly includes on-street parking, so that value fits better. The curb is on a local city road, so Street can be defended."
+  },
+  {
+   "key": "30270-13999v1",
+   "field": "roadway_type",
+   "label": "ruled_out",
+   "reason": "The AV had left a stop sign and was partway through a right turn across the lanes of the joining roadway when it was hit. That is where two roadways join, and the Street definition excludes intersections."
+  },
+  {
+   "key": "31101-14203v1",
+   "field": "av_movement",
+   "label": "fits",
+   "reason": "The safety operator stopped the AV and reversed it, and the back of the AV made contact with the front of the Jeep. Although the narrative's sequence is somewhat unclear, this agrees with Backing."
+  },
+  {
+   "key": "30270-13242v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "The bus was traveling westbound in the adjacent lane and passed the AV on the left when its right side made contact. It was passing, not parking into a space."
+  },
+  {
+   "key": "31101-14235v1",
+   "field": "roadway_type",
+   "label": "ruled_out",
+   "reason": "The narrative places the collision at the intersection, with the SUV turning left across lanes after the light turned green. The Street definition excludes locations at an intersection."
+  },
+  {
+   "key": "31101-14203v1",
+   "field": "roadway_type",
+   "label": "ruled_out",
+   "reason": "The narrative states the collision was at the intersection of two roads, after the AV had begun its left turn from the stop sign and the Jeep proceeded into the intersection. The Street definition excludes locations at an intersection."
+  },
+  {
+   "key": "30270-11239v1",
+   "field": "av_movement",
+   "label": "fits",
+   "reason": "The AV had made its right turn and was traveling westbound into the parking lot when its front hit the chain. Proceeding Straight matches that movement just before impact."
+  },
+  {
+   "key": "30270-14383v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The passenger car began to depart its lane toward the curb before hitting the parked vehicles, so Lane / Road Departure fits better. It had been traveling along the road and continued forward into the AV, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-11297v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV turned left into the lot and hit a chain hanging across the entrance, so the contact came during or right after the turn and Making Left Turn fits better. The narrative also says it 'proceeded to enter' the lot, so the turn could be seen as complete and Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-13861v1",
+   "field": "engagement",
+   "label": "arguable",
+   "reason": "The field asks for the highest engagement in the 30 seconds before the crash, and the ADS appears to have been driving until the test driver took over shortly before the first contact, so Verified Engaged fits better. The time between takeover and contact is not stated and the ADS was not engaged at impact, so the filed answer can be defended."
+  },
+  {
+   "key": "30270-13321v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was stopped in-lane with hazard lights on for a passenger drop-off, so Stopped fits better. A stationary vehicle letting passengers out could reasonably be described as parked."
+  },
+  {
+   "key": "30270-14296v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The SUV began to change lanes as it approached the AV from behind, so Changing Lanes fits better. It had been traveling straight in the same lane and had only begun the lane change, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-14093v1",
+   "field": "av_movement",
+   "label": "ruled_out",
+   "reason": "The narrative says the van approached and struck the AV while the AV was slowing for a stop sign. The AV was therefore still moving, which contradicts Stopped, defined as not moving."
+  },
+  {
+   "key": "30270-11450v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The northbound SUV crossed into the southbound lane and continued north in it until and after hitting the AV. That is traveling against the intended traffic flow."
+  },
+  {
+   "key": "30270-11605v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was parked at the curb on a city road in San Francisco, and no intersection is described as the crash location. Street agrees with this."
+  },
+  {
+   "key": "30270-13486v1",
+   "field": "av_movement",
+   "label": "fits",
+   "reason": "The AV had slowed to a stop and was stationary when the passenger car hit it from behind. Stopped matches this."
+  },
+  {
+   "key": "30610-14263v1",
+   "field": "roadway_type",
+   "label": "ruled_out",
+   "reason": "The AV had been waiting at a traffic signal and was struck after the light turned green and it had begun its left turn, which places the crash at an intersection. The definition of Street excludes roads at an intersection."
+  },
+  {
+   "key": "31101-14236v1",
+   "field": "crash_partner",
+   "label": "ruled_out",
+   "reason": "The front of a pickup truck made contact with the rear of the AV, while the SUV was only blocking the path ahead and was not struck. The crash partner was therefore a pickup truck, not an SUV."
+  },
+  {
+   "key": "31101-14066v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The narrative places the collision at the intersection, where the pickup stopped while attempting a left turn, so Intersection fits better. The contact was a rear-end in the approach lane and may have happened just short of the junction, so Street is defensible."
+  },
+  {
+   "key": "30270-13454v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The AV had left its stop and was shifting left as it entered the intersection when the cable car made contact, so Intersection fits better. The exact contact point is not stated and could have been at the edge of the intersection, so Street can be defended."
+  },
+  {
+   "key": "30270-13236v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in a queue of traffic on the approach to a red light, not within the intersection itself. A city street segment agrees with that."
+  },
+  {
+   "key": "30270-11329v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The bus intentionally crossed the yellow center line into the opposing lane to get around the stationary AV, which closely matches Crossing into Opposing Lane. It was also moving past another vehicle, so Passing is defensible."
+  },
+  {
+   "key": "30270-13848v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV had stopped, but then momentarily proceeded forward and was beginning to slow to a stop when the pickup reversed into it, so Proceeding Straight fits better. The earlier stop and the near-stop at contact make Stopped defensible."
+  },
+  {
+   "key": "30270-13243v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The narrative says the AV was parked at the curb with hazard lights on, so Parked fits better. It was also stationary and not moving during a brief passenger drop-off, so Stopped is defensible."
+  },
+  {
+   "key": "30270-13611v1",
+   "field": "av_movement",
+   "label": "fits",
+   "reason": "The narrative states that the AV was parked in-lane with its hazard lights on for a passenger drop-off. This directly supports Parked."
+  },
+  {
+   "key": "30270-14481v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV had slowed and was waiting to enter the intersection for a planned right turn, so Stopped or Making Right Turn fits better. It had momentarily moved forward just before and had not begun turning, so Proceeding Straight is defensible."
+  },
+  {
+   "key": "30270-11838v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV was traveling eastbound and was slowing to a stop for an animal when it was struck, so Proceeding Straight fits better. It may have reached or nearly reached a stop by the time of contact, so Stopped is defensible."
+  },
+  {
+   "key": "30270-13508v1",
+   "field": "engagement",
+   "label": "ruled_out",
+   "reason": "Field 22 asks for the highest engagement status at any time from 30 seconds before the crash through its conclusion. The AV was in autonomous mode until the test driver took over while the truck was already reversing toward it, moments before contact, so the system was engaged within that window."
+  },
+  {
+   "key": "30610-11696v1",
+   "field": "other_party_movement",
+   "label": "ruled_out",
+   "reason": "Entering Traffic is defined as entering a roadway from a non-roadway such as a driveway or parking lot. The narrative says the SUV was already traveling southeast on a named road when it failed to yield and crossed into the AV's path."
+  },
+  {
+   "key": "30270-11738v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV had stopped for a red light queue but had begun to proceed forward on green when the motorcycle struck it, so Proceeding Straight fits better. It was only just moving off from the stop, so Stopped is defensible."
+  },
+  {
+   "key": "30270-13812v1",
+   "field": "engagement",
+   "label": "arguable",
+   "reason": "The field covers the highest engagement status in the 30 seconds before the crash, and the AV was in autonomous mode in the queue until the test driver switched to manual just before it rolled back. The narrative gives no exact interval and says the ADS was not engaged at impact, so the filed answer can be defended, though an engaged status probably fits better."
+  },
+  {
+   "key": "30270-11412v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The passenger car was turning right and crossed the center line while completing the turn, so Making Right Turn fits better than an intentional move around an obstruction. It did enter the opposing lane, so the filed answer can be defended."
+  },
+  {
+   "key": "30270-11225v1",
+   "field": "other_party_movement",
+   "label": "arguable",
+   "reason": "The passenger car was exiting a driveway and entering the roadway, which matches the definition of Entering Traffic. It may have been moving straight out of the driveway, so Proceeding Straight is weaker but defensible."
+  },
+  {
+   "key": "30270-11327v2",
+   "field": "injury_severity",
+   "label": "fits",
+   "reason": "The narrative says the report was updated to reflect a minor injury and mentions no hospitalization or emergency treatment. That agrees with the filed answer."
+  },
+  {
+   "key": "31101-13625v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "Both vehicles had begun to proceed slowly into the intersection when the tow truck stopped abruptly and was struck, so Intersection fits better. The AV had only just started from its stop at the light, and the exact contact point is not given, so Street can be defended."
+  },
+  {
+   "key": "13781-11784v2",
+   "field": "roadway_type",
+   "label": "ruled_out",
+   "reason": "The narrative states that the Tesla was proceeding straight in a parking lot when a car reversing from a parking aisle hit it. That is the Parking Lot category, not an intersection of roadways."
+  },
+  {
+   "key": "30270-13193v1",
+   "field": "crash_partner",
+   "label": "fits",
+   "reason": "The AV struck a fallen street sign lying in its lane, which is no longer a fixed object and matches no other specific category. Other, see Narrative agrees with this."
+  },
+  {
+   "key": "30270-11594v1",
+   "field": "av_movement",
+   "label": "arguable",
+   "reason": "The AV had come to a stop and was stationary when the arm first lowered onto it, so Stopped fits better. It then proceeded forward and made further contact, so Proceeding Straight can be defended."
+  },
+  {
+   "key": "30270-13091v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was parked at the curb on a city road in San Francisco, with no intersection mentioned. Street is a natural answer, even though the Parking Lot definition mentions on-street parking."
+  },
+  {
+   "key": "30270-13300v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in a right turn lane on a city road as it approached the intersection, and nothing says it had entered the intersection. Street agrees with the narrative."
+  },
+  {
+   "key": "30270-11689v1",
+   "field": "injury_severity",
+   "label": "fits",
+   "reason": "The test driver alleged minor injuries, and the narrative mentions no hospitalization or emergency treatment. That agrees with the filed answer."
+  },
+  {
+   "key": "30270-13451v1",
+   "field": "other_party_movement",
+   "label": "fits",
+   "reason": "The pickup was traveling northbound and continued past the stopped, oncoming AV on a narrow street. Proceeding Straight agrees with that movement, since it was going by an oncoming vehicle rather than overtaking one."
+  },
+  {
+   "key": "31101-14328v1",
+   "field": "roadway_type",
+   "label": "arguable",
+   "reason": "The narrative says the collision was at the intersection, with the SUV turning left across the AV's path, so Intersection fits better. The AV is also described as approaching the intersection, so contact just short of it on the street is defensible."
+  },
+  {
+   "key": "30270-11956v1",
+   "field": "roadway_type",
+   "label": "fits",
+   "reason": "The AV was stopped in a queue on the street behind another car, near but not in the intersection, when that car reversed into it. This matches a city street location not at an intersection."
+  }
+ ]
+}

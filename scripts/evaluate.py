@@ -149,6 +149,8 @@ def review(rows: list[dict], doubted: list[dict], plain: list[dict], claims: lis
                                              for name, v in ap.items() if name != "tool"}
     out["by_question"] = {f: {"errors": sum(g == f for _, g in errors), "tool": sum(c in errors and c[1] == f for c in ranked["tool"][:size]),
                               "plain_prompt_same_length": sum(c in errors and c[1] == f for c in ranked["plain prompt"][:size])} for f in QUESTION}
+    off = [row["key"] for row in rows if row["filed"]["engagement"] == "Not engaged"]
+    out["filed_not_engaged"] = {"reports": len(off), "ruled_out": sum((key, "engagement") in errors for key in off)}
     waymo = {row["key"] for row in rows if row["entity"].startswith("Waymo")}
     out["by_company"] = {name: share([c for c in ranked["tool"][:size] if (c[0] in waymo) == flag]) for name, flag in (("Waymo", True), ("all others", False))}
     return out

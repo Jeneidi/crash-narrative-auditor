@@ -224,17 +224,17 @@
   "reports": 849,
   "incidents": 848,
   "claims_read": 230,
-  "errors_found_by_any": 70,
+  "errors_found_by_any": 66,
   "list_size": 79,
   "tool": {
    "flags": 79,
-   "ruled_out": 62,
-   "arguable": 17,
+   "ruled_out": 58,
+   "arguable": 21,
    "fits": 0,
-   "precision": 0.78481,
+   "precision": 0.734177,
    "range": [
-    0.692308,
-    0.873418
+    0.632911,
+    0.827213
    ]
   },
   "tool_top_25": {
@@ -250,13 +250,13 @@
   },
   "plain_prompt_same_length": {
    "flags": 79,
-   "ruled_out": 45,
-   "arguable": 33,
+   "ruled_out": 44,
+   "arguable": 34,
    "fits": 1,
-   "precision": 0.56962,
+   "precision": 0.556962,
    "range": [
-    0.457831,
-    0.679487
+    0.445783,
+    0.666667
    ]
   },
   "plain_prompt_top_25": {
@@ -272,13 +272,13 @@
   },
   "plain_prompt_whole_list": {
    "flags": 169,
-   "ruled_out": 66,
-   "arguable": 98,
+   "ruled_out": 63,
+   "arguable": 101,
    "fits": 5,
-   "precision": 0.390533,
+   "precision": 0.372781,
    "range": [
-    0.317073,
-    0.465839
+    0.298246,
+    0.445783
    ]
   },
   "first version list": {
@@ -315,62 +315,62 @@
    ]
   },
   "more_errors_than_plain_prompt": {
-   "count": 17,
+   "count": 14,
    "range": [
-    9.0,
-    26.0
+    7.0,
+    22.0
    ]
   },
   "average_precision": {
    "tool": {
-    "value": 0.891596,
+    "value": 0.866591,
     "range": [
-     0.817542,
-     0.953713
+     0.785181,
+     0.937473
     ]
    },
    "plain prompt": {
-    "value": 0.721644,
+    "value": 0.735397,
     "range": [
-     0.615303,
-     0.817465
+     0.627889,
+     0.831019
     ]
    },
    "without the defence step": {
-    "value": 0.836646,
+    "value": 0.807436,
     "range": [
-     0.741007,
-     0.918656
+     0.705814,
+     0.897277
     ]
    },
    "only where the small reader differs": {
-    "value": 0.633783,
+    "value": 0.657009,
     "range": [
-     0.51905,
-     0.747006
+     0.538551,
+     0.77269
     ]
    }
   },
   "gain_in_average_precision_over": {
    "plain prompt": {
-    "value": 0.169951,
+    "value": 0.131195,
     "range": [
-     0.081347,
-     0.265442
+     0.045287,
+     0.227253
     ]
    },
    "without the defence step": {
-    "value": 0.05495,
+    "value": 0.059155,
     "range": [
-     0.008961,
-     0.118988
+     0.010328,
+     0.124724
     ]
    },
    "only where the small reader differs": {
-    "value": 0.257813,
+    "value": 0.209583,
     "range": [
-     0.154857,
-     0.369284
+     0.102937,
+     0.323448
     ]
    }
   },
@@ -406,35 +406,264 @@
     "plain_prompt_same_length": 5
    },
    "engagement": {
-    "errors": 23,
-    "tool": 22,
-    "plain_prompt_same_length": 12
+    "errors": 19,
+    "tool": 18,
+    "plain_prompt_same_length": 11
    }
+  },
+  "filed_not_engaged": {
+   "reports": 26,
+   "ruled_out": 18
   },
   "by_company": {
    "Waymo": {
     "flags": 57,
-    "ruled_out": 46,
-    "arguable": 11,
+    "ruled_out": 43,
+    "arguable": 14,
     "fits": 0,
-    "precision": 0.807018,
+    "precision": 0.754386,
     "range": [
-     0.696429,
-     0.898305
+     0.637931,
+     0.859649
     ]
    },
    "all others": {
     "flags": 22,
-    "ruled_out": 16,
-    "arguable": 6,
+    "ruled_out": 15,
+    "arguable": 7,
     "fits": 0,
-    "precision": 0.727273,
+    "precision": 0.681818,
     "range": [
-     0.545455,
-     0.909091
+     0.5,
+     0.863636
     ]
    }
   }
+ },
+ "review_list_fresh_labels": {
+  "reports": 849,
+  "incidents": 848,
+  "claims_read": 230,
+  "errors_found_by_any": 56,
+  "list_size": 79,
+  "tool": {
+   "flags": 79,
+   "ruled_out": 49,
+   "arguable": 30,
+   "fits": 0,
+   "precision": 0.620253,
+   "range": [
+    0.512821,
+    0.726218
+   ]
+  },
+  "tool_top_25": {
+   "flags": 25,
+   "ruled_out": 24,
+   "arguable": 1,
+   "fits": 0,
+   "precision": 0.96,
+   "range": [
+    0.88,
+    1.0
+   ]
+  },
+  "plain_prompt_same_length": {
+   "flags": 79,
+   "ruled_out": 47,
+   "arguable": 31,
+   "fits": 1,
+   "precision": 0.594937,
+   "range": [
+    0.481481,
+    0.701299
+   ]
+  },
+  "plain_prompt_top_25": {
+   "flags": 25,
+   "ruled_out": 23,
+   "arguable": 2,
+   "fits": 0,
+   "precision": 0.92,
+   "range": [
+    0.8,
+    1.0
+   ]
+  },
+  "plain_prompt_whole_list": {
+   "flags": 169,
+   "ruled_out": 55,
+   "arguable": 100,
+   "fits": 14,
+   "precision": 0.325444,
+   "range": [
+    0.255659,
+    0.395623
+   ]
+  },
+  "first version list": {
+   "flags": 40,
+   "ruled_out": 1,
+   "arguable": 10,
+   "fits": 29,
+   "precision": 0.025,
+   "range": [
+    0.0,
+    0.075
+   ]
+  },
+  "tool, only arguable": {
+   "flags": 30,
+   "ruled_out": 0,
+   "arguable": 9,
+   "fits": 21,
+   "precision": 0.0,
+   "range": [
+    0.0,
+    0.0
+   ]
+  },
+  "tool, below the cut": {
+   "flags": 22,
+   "ruled_out": 3,
+   "arguable": 18,
+   "fits": 1,
+   "precision": 0.136364,
+   "range": [
+    0.0,
+    0.285714
+   ]
+  },
+  "more_errors_than_plain_prompt": {
+   "count": 2,
+   "range": [
+    -2.0,
+    6.0
+   ]
+  },
+  "average_precision": {
+   "tool": {
+    "value": 0.790454,
+    "range": [
+     0.680447,
+     0.887651
+    ]
+   },
+   "plain prompt": {
+    "value": 0.811207,
+    "range": [
+     0.714334,
+     0.894258
+    ]
+   },
+   "without the defence step": {
+    "value": 0.780883,
+    "range": [
+     0.667887,
+     0.88229
+    ]
+   },
+   "only where the small reader differs": {
+    "value": 0.702691,
+    "range": [
+     0.570981,
+     0.829464
+    ]
+   }
+  },
+  "gain_in_average_precision_over": {
+   "plain prompt": {
+    "value": -0.020753,
+    "range": [
+     -0.105301,
+     0.065757
+    ]
+   },
+   "without the defence step": {
+    "value": 0.00957,
+    "range": [
+     -0.055018,
+     0.083454
+    ]
+   },
+   "only where the small reader differs": {
+    "value": 0.087762,
+    "range": [
+     -0.024147,
+     0.204174
+    ]
+   }
+  },
+  "by_question": {
+   "crash_partner": {
+    "errors": 4,
+    "tool": 3,
+    "plain_prompt_same_length": 2
+   },
+   "roadway_type": {
+    "errors": 10,
+    "tool": 9,
+    "plain_prompt_same_length": 9
+   },
+   "other_party_movement": {
+    "errors": 12,
+    "tool": 9,
+    "plain_prompt_same_length": 8
+   },
+   "injury_severity": {
+    "errors": 2,
+    "tool": 2,
+    "plain_prompt_same_length": 2
+   },
+   "av_movement": {
+    "errors": 11,
+    "tool": 9,
+    "plain_prompt_same_length": 10
+   },
+   "towed": {
+    "errors": 5,
+    "tool": 5,
+    "plain_prompt_same_length": 5
+   },
+   "engagement": {
+    "errors": 12,
+    "tool": 12,
+    "plain_prompt_same_length": 11
+   }
+  },
+  "filed_not_engaged": {
+   "reports": 26,
+   "ruled_out": 11
+  },
+  "by_company": {
+   "Waymo": {
+    "flags": 57,
+    "ruled_out": 34,
+    "arguable": 23,
+    "fits": 0,
+    "precision": 0.596491,
+    "range": [
+     0.472727,
+     0.721311
+    ]
+   },
+   "all others": {
+    "flags": 22,
+    "ruled_out": 15,
+    "arguable": 7,
+    "fits": 0,
+    "precision": 0.681818,
+    "range": [
+     0.5,
+     0.863636
+    ]
+   }
+  }
+ },
+ "label_agreement": {
+  "claims": 230,
+  "same": 0.734783,
+  "kappa": 0.570764
  },
  "planted_errors": {
   "planted": 210,

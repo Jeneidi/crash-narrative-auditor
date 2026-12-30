@@ -18,6 +18,9 @@ mark { background: var(--field); color: var(--ink); }
 .proof .stamp { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem); }
 .stamp.open { background: var(--page); color: var(--ink); outline: 2px solid var(--ink); outline-offset: -2px; }
 
+.results-note { margin-top: 2rem; }
+.results-note span { white-space: nowrap; }
+
 .metric-table-wrap { margin-top: 2rem; overflow-x: auto; }
 .metric-table { min-width: 48rem; }
 .metric-table td:first-child { font-weight: 650; }

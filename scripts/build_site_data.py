@@ -20,9 +20,10 @@ def main() -> None:
     rows = [{**row, "reading": reading[row["key"]]} for row in read_rows(DATA / "reports.jsonl.gz")]
     past, new = ([row for row in rows if row["split"] == name] for name in ("past", "new"))
     source = {row["key"]: row for row in review_test(rows)}
-    label = {(x["key"], x["field"]): x["label"] for x in json.loads((DATA / "second_reading.json").read_text())["claims"]}
+    builder, fresh = ({(x["key"], x["field"]): x for x in json.loads((DATA / f"{name}_reading.json").read_text())["claims"]} for name in ("second", "fresh"))
     flags = [{"question": QUESTION[f["field"]], "company": source[f["key"]]["entity"], "report_id": source[f["key"]]["report_id"],
-              "submitted": source[f["key"]]["submitted"], "story": source[f["key"]]["narrative"], "second_reading": label[f["key"], f["field"]],
+              "submitted": source[f["key"]]["submitted"], "story": source[f["key"]]["narrative"], "builder_reading": builder[f["key"], f["field"]]["label"],
+              "fresh_reading": fresh[f["key"], f["field"]]["label"], "fresh_reason": fresh[f["key"], f["field"]]["reason"],
               **{k: f[k] for k in ("filed", "should_be", "quote", "why", "defence", "score")}}
              for f in listed(json.loads((DATA / "review_tool.json").read_text()))]
     # One report per company, then more in file order.
