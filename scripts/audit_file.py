@@ -25,16 +25,15 @@ def main() -> None:
     args = parser.parse_args()
     rows = [row for row in load(args.reports) if not args.month or row["submitted"] == args.month.upper()]
     cache = ROOT / "data/cache"
-    readings, cost = pipeline.read(rows, cache)
-    checked, more = pipeline.audit(rows, readings, cache)
+    doubted, cost = pipeline.audit(rows, cache)
     source = {row["key"]: row for row in rows}
-    flags = [{**source[item["key"]], **item} for item in checked if item["verdict"] == "contradicted"]
+    flags = [{**source[item["key"]], **item} for item in pipeline.listed(doubted)]
     with args.review.open("w", newline="") as output:
         writer = csv.DictWriter(output, COLUMNS, extrasaction="ignore")
         writer.writeheader()
         # A leading = + - @ would run as a formula in a spreadsheet.
         writer.writerows({k: "'" + v if isinstance(v, str) and v[:1] in "=+-@" else v for k, v in row.items() if k in COLUMNS} for row in flags)
-    print(f"reports={len(rows)} flags={len(flags)} listed_cost_usd={cost + more:.2f}")
+    print(f"reports={len(rows)} flags={len(flags)} listed_cost_usd={cost:.2f}")
 
 
 if __name__ == "__main__":

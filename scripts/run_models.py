@@ -40,7 +40,7 @@ def predictions(past: list[dict], new: list[dict], labels: dict, costs: dict) ->
 
 
 def review_list(rows: list[dict], labels: dict, costs: dict) -> None:
-    def save(name: str, items: list[dict]) -> None:
+    def save(name: str, items: list | dict) -> None:
         (DATA / name).write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n")
 
     doubted, costs["review_tool"] = pipeline.audit(rows, CACHE)
@@ -49,12 +49,21 @@ def review_list(rows: list[dict], labels: dict, costs: dict) -> None:
     save("review_plain_prompt.json", plain)
     old, costs["review_first_version"] = first_version.run([row["narrative"] for row in rows], labels, CACHE)
     write_rows(DATA / "review_first_version.jsonl.gz", [{"key": r["key"], "answers": x} for r, x in zip(rows, old, strict=True)])
+    # Does a second run raise the same flags? 40 flagged and 20 unflagged reports, in new batches.
+    flagged, rng = {f["key"] for f in pipeline.listed(doubted)}, random.Random(3)
+    sample = rng.sample([r for r in rows if r["key"] in flagged], 40) + rng.sample([r for r in rows if r["key"] not in flagged], 20)
+    rng.shuffle(sample)
+    again, costs["repeat_tool"] = pipeline.audit(sample, CACHE)
+    keys = {r["key"] for r in sample}
+    first, second = ({(f["key"], f["field"]) for f in pipeline.listed(items) if f["key"] in keys} for items in (doubted, again))
+    save("repeat.json", {"reports": len(sample), "first_run": len(first), "second_run": len(second), "in_both": len(first & second),
+                         "only_first": sorted(first - second), "only_second": sorted(second - first)})
     planted = plant(rows)
     ours, costs["planted_tool"] = pipeline.audit(planted, CACHE)
     theirs, costs["planted_plain_prompt"] = plain_prompt.audit(planted, pipeline.JUDGE, CACHE)
-    found, plain_found = ({(f["key"], f["field"]) for f in items} for items in (pipeline.listed(ours), theirs))
+    score, sure = {(f["key"], f["field"]): f.get("score") for f in ours}, {(f["key"], f["field"]): f["confidence"] for f in theirs}
     save("planted.json", [{"key": r["key"], "field": r["planted"], "filed": r["true"], "planted": r["filed"][r["planted"]],
-                           "caught": (r["key"], r["planted"]) in found, "plain_prompt_caught": (r["key"], r["planted"]) in plain_found} for r in planted])
+                           "tool_score": score.get((r["key"], r["planted"])), "plain_prompt_confidence": sure.get((r["key"], r["planted"]))} for r in planted])
 
 
 def main() -> None:

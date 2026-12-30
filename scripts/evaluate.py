@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.second_reading import plain_list
 from src.data import CORE, read_rows, review_test
 from src.judge import NO_INJURY, QUESTION
-from src.pipeline import listed
+from src.pipeline import LISTED, listed
 from src.predict import fit_predict
 
 DATA = ROOT / "data/processed"
@@ -154,13 +154,16 @@ def review(rows: list[dict], doubted: list[dict], plain: list[dict], claims: lis
     return out
 
 
-def planted_errors(planted: list[dict]) -> dict:
-    out = {"planted": len(planted)}
-    for name in ("caught", "plain_prompt_caught"):
-        out[name] = sum(p[name] for p in planted)
-        out[f"{name}_by_question"] = {f: [sum(p[name] for p in planted if p["field"] == f), sum(p["field"] == f for p in planted)] for f in QUESTION}
-    gap = np.array([float(p["caught"]) - p["plain_prompt_caught"] for p in planted])
-    out["gain"] = {"points": round(float(gap.mean()), 6), "range": interval(gap, [p["key"] for p in planted])}
+def planted_errors(planted: list[dict], cut: float) -> dict:
+    """cut is the plain prompt's confidence at which its list on the real reports is as long as the tool's."""
+    caught = {"tool": [(p["tool_score"] or 0) >= LISTED for p in planted],
+              "plain prompt, whole list": [p["plain_prompt_confidence"] is not None for p in planted],
+              "plain prompt, same list length": [(p["plain_prompt_confidence"] or 0) >= cut for p in planted]}
+    out: dict = {"planted": len(planted), "plain_prompt_cut": cut}
+    for name, hits in caught.items():
+        gap = np.array(caught["tool"], float) - hits
+        out[name] = {"caught": sum(hits), "by_question": {f: [sum(h for h, p in zip(hits, planted) if p["field"] == f), sum(p["field"] == f for p in planted)] for f in QUESTION},
+                     "gain_of_tool": round(float(gap.mean()), 6), "range": interval(gap, [p["key"] for p in planted])}
     return out
 
 
@@ -175,9 +178,11 @@ def main() -> None:
     quoted = [c for c in claims if c["support"] != "silent"]
     metrics["reader"] = {"answers": len(claims), "with_exact_quote": len(quoted)}
     load = lambda name: json.loads((DATA / name).read_text())
+    plain = load("review_plain_prompt.json")
     if (DATA / "second_reading.json").exists():
-        metrics["review_list"] = review(review_test(rows), load("review_tool.json"), load("review_plain_prompt.json"), load("second_reading.json")["claims"])
-    metrics["planted_errors"] = planted_errors(load("planted.json"))
+        metrics["review_list"] = review(review_test(rows), load("review_tool.json"), plain, load("second_reading.json")["claims"])
+    metrics["planted_errors"] = planted_errors(load("planted.json"), plain_list(plain)[len(listed(load("review_tool.json"))) - 1]["confidence"])
+    metrics["repeat_run"] = {k: v for k, v in load("repeat.json").items() if not k.startswith("only")}
     metrics["listed_cost_usd"] = json.loads((DATA / "costs.json").read_text())
     (DATA / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
     print(json.dumps(metrics, indent=1))

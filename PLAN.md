@@ -87,3 +87,6 @@ Ranges redraw whole crashes 10,000 times. The test runs once. If the method chan
 
 ## Spend
 Cap $20 for this round. $5.10 used before this test. The test should cost about $13.
+
+## After the second test
+Added after the run. Both win rules were met. Average precision 0.892 against 0.722 for the plain prompt, gain 0.170 (0.081 to 0.265). 62 of 79 flags ruled out (78.5%), against 45 for the plain prompt at the same length, 17 more (9 to 26). Planted errors: the tool caught 137 of 210, the plain prompt's whole list 146, so there the plain prompt did better. No prompt, rule or cut-off changed after the plan was committed. Added after the test, for reporting only: the plain prompt's planted errors at the confidence that gives it 79 flags (125), and a repeat run on 60 reports (38 of 42 flags came back). Spend of this round: about $19.50 at list price.

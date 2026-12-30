@@ -7,10 +7,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.evaluate import interval
+from scripts.evaluate import average_precision, interval
 from scripts.prepare_data import split
-from src import claude_cli, first_version, judge, predict, reader
-from src.data import clean_text, filed_value
+from src import claude_cli, first_version, judge, pipeline, predict, reader
+from src.data import clean_text, filed_value, review_test
 
 STORY = "A passenger car changed lanes into the AV. No injuries were reported."
 
@@ -27,17 +27,36 @@ def test_reader_keeps_only_allowed_answers_with_exact_quotes():
         assert claim(crash_partner=bad)["crash_partner"]["support"] == "silent"
 
 
-def test_candidates_skip_vague_and_equal_answers():
-    reading = claim(crash_partner=["Passenger Car", "stated", "A passenger car"],
-                    injury_severity=["No Injured Reported", "stated", "No injuries were reported"],
-                    other_party_movement=["Changing Lanes", "stated", "changed lanes"],
-                    towed=["Yes, unclear which", "stated", "changed lanes"])
-    filed = {field: "Unknown" for field in reader.FIELDS}
-    assert judge.candidates(filed, reading) == []
-    filed.update(crash_partner="SUV", injury_severity="Property Damage. No Injured Reported",
-                 other_party_movement="Other, see Narrative", towed="AV only")
-    assert judge.candidates(filed, reading) == ["crash_partner"]
-    assert judge.candidates({**filed, "towed": "Neither"}, reading) == ["crash_partner", "towed"]
+def test_every_definite_answer_is_checked():
+    filed = {field: "Street" for field in judge.QUESTION} | {"crash_partner": "Unknown", "other_party_movement": "Other, see Narrative"}
+    assert judge.to_check(filed) == ["roadway_type", "injury_severity", "av_movement", "towed", "engagement"]
+
+
+def test_audit_scores_only_contradicted_answers_and_lists_by_score(monkeypatch):
+    rows = [{"key": key, "narrative": STORY, "filed": {field: "x" for field in judge.QUESTION}} for key in "ab"]
+    verdict = {"verdict": "contradicted", "should_be": "y", "quote": "A passenger car", "why": "z"}
+    seen = []
+    monkeypatch.setattr(judge, "judge", lambda work, *a: (seen.extend(work), ([[{**verdict, "field": "towed", "confidence": 70}],
+                        [{**verdict, "field": "towed", "confidence": 90}, {**verdict, "field": "engagement", "confidence": 99, "verdict": "arguable"}]], 1.0))[1])
+    monkeypatch.setattr(judge, "defend", lambda claims, *a: ([{"defence": "none", "holds": 40}, {"defence": "none", "holds": 10}], 0.5))
+    doubted, cost = pipeline.audit(rows, Path("."))
+    assert all(fields == list(judge.QUESTION) for _, _, fields in seen)
+    assert [(d["key"], d.get("score")) for d in doubted] == [("b", 81.0), ("a", 42.0), ("b", None)] and cost == 1.5
+    assert [d["key"] for d in pipeline.listed(doubted)] == ["b"]
+
+
+def test_average_precision_counts_missed_errors_and_repeated_crashes():
+    incident = {"a": "1", "b": "2", "c": "3"}
+    ranked, errors = [("a", "f"), ("b", "f")], {("a", "f"), ("c", "f")}
+    draws = np.array([[1, 1, 1], [1, 0, 0], [0, 1, 1]])
+    assert average_precision(ranked, errors, incident, draws).tolist() == [0.5, 1.0, 0.0]
+
+
+def test_review_test_reports_are_early_unique_and_apart():
+    row = lambda report, version, incident, submitted, split="past": {"report_id": report, "version": version, "incident_id": incident, "submitted": submitted, "split": split}
+    rows = [row("a", "1", "1", "JAN-2026"), row("a", "2", "1", "FEB-2026"), row("b", "1", "2", "MAR-2026"), row("c", "1", "2", "APR-2026"),
+            row("d", "1", "3", "DEC-2026", "new"), row("e", "1", "4", "MAR-2026")]
+    assert [(r["report_id"], r["version"]) for r in review_test(rows)] == [("a", "2"), ("e", "1")]
 
 
 def test_judge_drops_verdicts_without_an_exact_quote(monkeypatch):

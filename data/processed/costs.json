@@ -1,7 +1,11 @@
 {
  "read_past": 1.4406,
  "read_new": 0.5201,
- "audit_new": 1.4492,
  "first_version_new": 0.4247,
- "audit_planted": 1.1451
+ "review_tool": 5.5123,
+ "review_plain_prompt": 4.2738,
+ "review_first_version": 0.684,
+ "repeat_tool": 0.6046,
+ "planted_tool": 2.0922,
+ "planted_plain_prompt": 1.2133
 }

@@ -1,0 +1,34 @@
+{
+ "reports": 60,
+ "first_run": 42,
+ "second_run": 40,
+ "in_both": 38,
+ "only_first": [
+  [
+   "30270-11888v1",
+   "av_movement"
+  ],
+  [
+   "30270-13321v1",
+   "av_movement"
+  ],
+  [
+   "30270-13328v1",
+   "roadway_type"
+  ],
+  [
+   "31101-14509v1",
+   "other_party_movement"
+  ]
+ ],
+ "only_second": [
+  [
+   "30270-11419v1",
+   "engagement"
+  ],
+  [
+   "30270-11469v1",
+   "other_party_movement"
+  ]
+ ]
+}

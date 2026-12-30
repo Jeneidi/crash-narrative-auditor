@@ -13,8 +13,6 @@
     return escapeHtml(story).replace(pattern, "<mark>$1</mark>");
   };
   const renderMetrics = ({methods}) => {
-    const stat = (name, text) => `<div class="stat"><b>${percent(methods[name].all)}</b><span>${text}</span></div>`;
-    $("#headline-stats").innerHTML = stat("full method", "This tool") + stat("words only", "Simple text model") + stat("first version", "First version of this tool") + stat("most common answer", "Always guessing the most common answer");
     $("#metric-rows").innerHTML = FIELDS.map(([key, label]) => `<tr><td>${label}</td>${METHODS.map((name) => `<td>${percent(methods[name][key])}</td>`).join("")}</tr>`).join("");
   };
   const flagHtml = (flag, index) => `<article class="review-item"><h3>${index + 1}. ${escapeHtml(flag.question)}</h3><div><div class="review-pair"><p class="ticked"><small>Company filed</small>${escapeHtml(flag.filed)}</p><p class="ticked"><small>Story says</small>${escapeHtml(flag.should_be)}</p></div><p class="flag-why">${escapeHtml(flag.why)}</p><p>Quote: <mark class="source-text">“${escapeHtml(flag.quote)}”</mark></p><details><summary>${escapeHtml(flag.company)}, report ${escapeHtml(flag.report_id)}</summary><p class="source-text">${highlight(flag.story, [flag.quote])}</p>${flag.defence.toLowerCase() === "none" ? "" : `<p>Best defence of the filed answer: ${escapeHtml(flag.defence)}</p>`}</details></div><span class="stamp ${flag.second_reading === "ruled_out" ? "" : "open"}">${flag.second_reading === "ruled_out" ? "Held up" : "Can be defended"}</span></article>`;

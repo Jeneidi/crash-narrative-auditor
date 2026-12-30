@@ -220,99 +220,355 @@
   "answers": 4104,
   "with_exact_quote": 3537
  },
- "flags": {
-  "flags": 37,
-  "reports_flagged": 34,
-  "all_flags": {
-   "read": 37,
-   "ruled_out": 28,
-   "arguable": 9,
+ "review_list": {
+  "reports": 849,
+  "incidents": 848,
+  "claims_read": 230,
+  "errors_found_by_any": 70,
+  "list_size": 79,
+  "tool": {
+   "flags": 79,
+   "ruled_out": 62,
+   "arguable": 17,
    "fits": 0,
-   "precision": 0.756757,
+   "precision": 0.78481,
    "range": [
-    0.611111,
-    0.888889
+    0.692308,
+    0.873418
    ]
   },
-  "top_25": {
-   "read": 25,
-   "ruled_out": 24,
-   "arguable": 1,
+  "tool_top_25": {
+   "flags": 25,
+   "ruled_out": 25,
+   "arguable": 0,
    "fits": 0,
-   "precision": 0.96,
+   "precision": 1.0,
    "range": [
-    0.869565,
+    1.0,
     1.0
    ]
   },
-  "top_50": {
-   "read": 37,
-   "ruled_out": 28,
-   "arguable": 9,
-   "fits": 0,
-   "precision": 0.756757,
+  "plain_prompt_same_length": {
+   "flags": 79,
+   "ruled_out": 45,
+   "arguable": 33,
+   "fits": 1,
+   "precision": 0.56962,
    "range": [
-    0.611111,
-    0.888889
+    0.457831,
+    0.679487
+   ]
+  },
+  "plain_prompt_top_25": {
+   "flags": 25,
+   "ruled_out": 22,
+   "arguable": 3,
+   "fits": 0,
+   "precision": 0.88,
+   "range": [
+    0.76,
+    1.0
+   ]
+  },
+  "plain_prompt_whole_list": {
+   "flags": 169,
+   "ruled_out": 66,
+   "arguable": 98,
+   "fits": 5,
+   "precision": 0.390533,
+   "range": [
+    0.317073,
+    0.465839
    ]
   },
   "first version list": {
-   "read": 50,
-   "ruled_out": 4,
-   "arguable": 17,
-   "fits": 29,
-   "precision": 0.08,
+   "flags": 40,
+   "ruled_out": 1,
+   "arguable": 14,
+   "fits": 25,
+   "precision": 0.025,
    "range": [
-    0.019608,
-    0.163265
+    0.0,
+    0.075
    ]
   },
-  "not flagged": {
-   "read": 30,
-   "ruled_out": 0,
-   "arguable": 12,
-   "fits": 18,
-   "precision": 0.0,
+  "tool, only arguable": {
+   "flags": 30,
+   "ruled_out": 2,
+   "arguable": 20,
+   "fits": 8,
+   "precision": 0.066667,
+   "range": [
+    0.0,
+    0.166667
+   ]
+  },
+  "tool, below the cut": {
+   "flags": 22,
+   "ruled_out": 2,
+   "arguable": 20,
+   "fits": 0,
+   "precision": 0.090909,
+   "range": [
+    0.0,
+    0.238095
+   ]
+  },
+  "more_errors_than_plain_prompt": {
+   "count": 17,
+   "range": [
+    9.0,
+    26.0
+   ]
+  },
+  "average_precision": {
+   "tool": {
+    "value": 0.891596,
+    "range": [
+     0.817542,
+     0.953713
+    ]
+   },
+   "plain prompt": {
+    "value": 0.721644,
+    "range": [
+     0.615303,
+     0.817465
+    ]
+   },
+   "without the defence step": {
+    "value": 0.836646,
+    "range": [
+     0.741007,
+     0.918656
+    ]
+   },
+   "only where the small reader differs": {
+    "value": 0.633783,
+    "range": [
+     0.51905,
+     0.747006
+    ]
+   }
+  },
+  "gain_in_average_precision_over": {
+   "plain prompt": {
+    "value": 0.169951,
+    "range": [
+     0.081347,
+     0.265442
+    ]
+   },
+   "without the defence step": {
+    "value": 0.05495,
+    "range": [
+     0.008961,
+     0.118988
+    ]
+   },
+   "only where the small reader differs": {
+    "value": 0.257813,
+    "range": [
+     0.154857,
+     0.369284
+    ]
+   }
+  },
+  "by_question": {
+   "crash_partner": {
+    "errors": 5,
+    "tool": 4,
+    "plain_prompt_same_length": 2
+   },
+   "roadway_type": {
+    "errors": 9,
+    "tool": 8,
+    "plain_prompt_same_length": 6
+   },
+   "other_party_movement": {
+    "errors": 13,
+    "tool": 10,
+    "plain_prompt_same_length": 9
+   },
+   "injury_severity": {
+    "errors": 2,
+    "tool": 2,
+    "plain_prompt_same_length": 2
+   },
+   "av_movement": {
+    "errors": 13,
+    "tool": 11,
+    "plain_prompt_same_length": 9
+   },
+   "towed": {
+    "errors": 5,
+    "tool": 5,
+    "plain_prompt_same_length": 5
+   },
+   "engagement": {
+    "errors": 23,
+    "tool": 22,
+    "plain_prompt_same_length": 12
+   }
+  },
+  "by_company": {
+   "Waymo": {
+    "flags": 57,
+    "ruled_out": 46,
+    "arguable": 11,
+    "fits": 0,
+    "precision": 0.807018,
+    "range": [
+     0.696429,
+     0.898305
+    ]
+   },
+   "all others": {
+    "flags": 22,
+    "ruled_out": 16,
+    "arguable": 6,
+    "fits": 0,
+    "precision": 0.727273,
+    "range": [
+     0.545455,
+     0.909091
+    ]
+   }
+  }
+ },
+ "planted_errors": {
+  "planted": 210,
+  "plain_prompt_cut": 88,
+  "tool": {
+   "caught": 137,
+   "by_question": {
+    "crash_partner": [
+     27,
+     30
+    ],
+    "roadway_type": [
+     17,
+     30
+    ],
+    "other_party_movement": [
+     26,
+     30
+    ],
+    "injury_severity": [
+     2,
+     30
+    ],
+    "av_movement": [
+     23,
+     30
+    ],
+    "towed": [
+     14,
+     30
+    ],
+    "engagement": [
+     28,
+     30
+    ]
+   },
+   "gain_of_tool": 0.0,
    "range": [
     0.0,
     0.0
    ]
   },
-  "gain_over_first_version_list": {
-   "points": 0.676757,
+  "plain prompt, whole list": {
+   "caught": 146,
+   "by_question": {
+    "crash_partner": [
+     28,
+     30
+    ],
+    "roadway_type": [
+     18,
+     30
+    ],
+    "other_party_movement": [
+     26,
+     30
+    ],
+    "injury_severity": [
+     2,
+     30
+    ],
+    "av_movement": [
+     27,
+     30
+    ],
+    "towed": [
+     17,
+     30
+    ],
+    "engagement": [
+     28,
+     30
+    ]
+   },
+   "gain_of_tool": -0.042857,
    "range": [
-    0.517866,
-    0.819197
+    -0.085714,
+    -0.004762
+   ]
+  },
+  "plain prompt, same list length": {
+   "caught": 125,
+   "by_question": {
+    "crash_partner": [
+     28,
+     30
+    ],
+    "roadway_type": [
+     11,
+     30
+    ],
+    "other_party_movement": [
+     24,
+     30
+    ],
+    "injury_severity": [
+     2,
+     30
+    ],
+    "av_movement": [
+     21,
+     30
+    ],
+    "towed": [
+     11,
+     30
+    ],
+    "engagement": [
+     28,
+     30
+    ]
+   },
+   "gain_of_tool": 0.057143,
+   "range": [
+    0.019048,
+    0.1
    ]
   }
  },
- "planted_errors": {
-  "planted": 150,
-  "caught": 96,
-  "by_field": {
-   "crash_partner": [
-    37,
-    37
-   ],
-   "injury_severity": [
-    10,
-    37
-   ],
-   "other_party_movement": [
-    33,
-    42
-   ],
-   "towed": [
-    16,
-    34
-   ]
-  }
+ "repeat_run": {
+  "reports": 60,
+  "first_run": 42,
+  "second_run": 40,
+  "in_both": 38
  },
  "listed_cost_usd": {
   "read_past": 1.4406,
   "read_new": 0.5201,
-  "audit_new": 1.4492,
   "first_version_new": 0.4247,
-  "audit_planted": 1.1451
+  "review_tool": 5.5123,
+  "review_plain_prompt": 4.2738,
+  "review_first_version": 0.684,
+  "repeat_tool": 0.6046,
+  "planted_tool": 2.0922,
+  "planted_plain_prompt": 1.2133
  }
 }

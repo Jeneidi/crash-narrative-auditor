@@ -1,0 +1,1682 @@
+[
+ {
+  "key": "30270-11853v1",
+  "field": "other_party_movement",
+  "filed": "Passing",
+  "planted": "Backing",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-13378v1",
+  "field": "roadway_type",
+  "filed": "Intersection",
+  "planted": "Street",
+  "tool_score": 74.8,
+  "plain_prompt_confidence": 90
+ },
+ {
+  "key": "30270-13643v1",
+  "field": "engagement",
+  "filed": "Not engaged",
+  "planted": "Engaged",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-12045v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 97.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13164v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 97.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13975v1",
+  "field": "other_party_movement",
+  "filed": "Entering Traffic",
+  "planted": "Proceeding Straight",
+  "tool_score": 63.5,
+  "plain_prompt_confidence": 85
+ },
+ {
+  "key": "30270-14196v1",
+  "field": "roadway_type",
+  "filed": "Intersection",
+  "planted": "Street",
+  "tool_score": 77.4,
+  "plain_prompt_confidence": 90
+ },
+ {
+  "key": "30413-13249v1",
+  "field": "av_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Stopped",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13189v1",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Changing Lanes",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11344v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Backing",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-13395v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": null,
+  "plain_prompt_confidence": 60
+ },
+ {
+  "key": "30270-12000v1",
+  "field": "other_party_movement",
+  "filed": "Backing",
+  "planted": "Proceeding Straight",
+  "tool_score": 92.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-14270v1",
+  "field": "roadway_type",
+  "filed": "Parking Lot",
+  "planted": "Street",
+  "tool_score": 90.2,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-13765v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Heavy Truck",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-14287v1",
+  "field": "av_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Stopped",
+  "tool_score": null,
+  "plain_prompt_confidence": 80
+ },
+ {
+  "key": "30270-13088v1",
+  "field": "av_movement",
+  "filed": "Making Right Turn",
+  "planted": "Stopped",
+  "tool_score": null,
+  "plain_prompt_confidence": 78
+ },
+ {
+  "key": "30291-11458v1",
+  "field": "injury_severity",
+  "filed": "No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13507v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-14045v1",
+  "field": "crash_partner",
+  "filed": "Heavy Truck",
+  "planted": "SUV",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "31101-13620v2",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13126v1",
+  "field": "other_party_movement",
+  "filed": "Passing",
+  "planted": "Making Left Turn",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11209v1",
+  "field": "other_party_movement",
+  "filed": "No other party",
+  "planted": "Proceeding Straight",
+  "tool_score": 89.3,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-13163v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-14421v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "tool_score": 81.6,
+  "plain_prompt_confidence": 87
+ },
+ {
+  "key": "30270-11167v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": 59.0,
+  "plain_prompt_confidence": 77
+ },
+ {
+  "key": "30270-11472v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11994v1",
+  "field": "av_movement",
+  "filed": "Parked",
+  "planted": "Stopped",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30610-11166v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-14077v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "31101-14148v1",
+  "field": "av_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Stopped",
+  "tool_score": 90.2,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30610-11514v1",
+  "field": "av_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Stopped",
+  "tool_score": 91.2,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-11717v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11508v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13820v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30610-11903v1",
+  "field": "roadway_type",
+  "filed": "Intersection",
+  "planted": "Street",
+  "tool_score": 68.6,
+  "plain_prompt_confidence": 88
+ },
+ {
+  "key": "30270-13573v1",
+  "field": "towed",
+  "filed": "Both",
+  "planted": "AV only",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13091v1",
+  "field": "av_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Stopped",
+  "tool_score": 46.8,
+  "plain_prompt_confidence": 78
+ },
+ {
+  "key": "30270-13326v1",
+  "field": "crash_partner",
+  "filed": "Pickup Truck",
+  "planted": "Bus",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13092v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13448v1",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Proceeding Straight",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11957v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30610-11847v2",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 88
+ },
+ {
+  "key": "30270-13408v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Parking Lot",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30410-11101v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13877v1",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Making Right Turn",
+  "tool_score": 97.0,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-11609v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Both",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-14048v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "tool_score": 93.1,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30410-12017v1",
+  "field": "roadway_type",
+  "filed": "Intersection",
+  "planted": "Street",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-14197v1",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Proceeding Straight",
+  "tool_score": 86.2,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "31101-14286v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11224v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Passenger Car",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13308v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": null,
+  "plain_prompt_confidence": 80
+ },
+ {
+  "key": "30270-12019v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Passing",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13491v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Backing",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-13650v1",
+  "field": "other_party_movement",
+  "filed": "Making Left Turn",
+  "planted": "Stopped",
+  "tool_score": 88.3,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-11365v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11401v1",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Proceeding Straight",
+  "tool_score": 57.0,
+  "plain_prompt_confidence": 88
+ },
+ {
+  "key": "30270-11713v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13250v1",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Proceeding Straight",
+  "tool_score": 66.0,
+  "plain_prompt_confidence": 93
+ },
+ {
+  "key": "30270-13762v1",
+  "field": "other_party_movement",
+  "filed": "Stopped",
+  "planted": "Crossing into Opposing Lane",
+  "tool_score": 83.6,
+  "plain_prompt_confidence": 93
+ },
+ {
+  "key": "30270-11611v1",
+  "field": "crash_partner",
+  "filed": "Pickup Truck",
+  "planted": "Passenger Car",
+  "tool_score": 90.2,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-13251v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "13781-11786v2",
+  "field": "crash_partner",
+  "filed": "Non-Motorist: Cyclist",
+  "planted": "Passenger Car",
+  "tool_score": 91.2,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-13270v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-14008v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Passenger Car",
+  "tool_score": null,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-13084v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-14081v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13443v1",
+  "field": "av_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Making Right Turn",
+  "tool_score": 62.4,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11430v1",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Making Left Turn",
+  "tool_score": 39.6,
+  "plain_prompt_confidence": 75
+ },
+ {
+  "key": "30270-13799v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Other party only",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11495v1",
+  "field": "av_movement",
+  "filed": "Parked",
+  "planted": "Stopped",
+  "tool_score": 30.0,
+  "plain_prompt_confidence": 92
+ },
+ {
+  "key": "30270-14336v1",
+  "field": "crash_partner",
+  "filed": "Heavy Truck",
+  "planted": "SUV",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-14004v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-13372v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13403v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13816v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "31101-13441v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13927v1",
+  "field": "other_party_movement",
+  "filed": "Passing",
+  "planted": "Backing",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-11207v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-14140v1",
+  "field": "av_movement",
+  "filed": "Parked",
+  "planted": "Stopped",
+  "tool_score": 69.0,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-13243v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13144v1",
+  "field": "av_movement",
+  "filed": "Parked",
+  "planted": "Stopped",
+  "tool_score": 60.0,
+  "plain_prompt_confidence": 80
+ },
+ {
+  "key": "31101-14203v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Pickup Truck",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-14274v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Backing",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-14330v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Parking Lot",
+  "tool_score": 92.2,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-13977v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Passenger Car",
+  "tool_score": 74.9,
+  "plain_prompt_confidence": 95
+ },
+ {
+  "key": "30270-13148v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11954v1",
+  "field": "other_party_movement",
+  "filed": "Changing Lanes",
+  "planted": "Making Left Turn",
+  "tool_score": 93.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-11924v1",
+  "field": "crash_partner",
+  "filed": "Heavy Truck",
+  "planted": "Other Fixed Object",
+  "tool_score": 97.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11840v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": 63.8,
+  "plain_prompt_confidence": 75
+ },
+ {
+  "key": "30270-11996v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Highway / Freeway",
+  "tool_score": 89.2,
+  "plain_prompt_confidence": 93
+ },
+ {
+  "key": "30270-13852v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Pickup Truck",
+  "tool_score": 91.2,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-13847v1",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Proceeding Straight",
+  "tool_score": 59.5,
+  "plain_prompt_confidence": 87
+ },
+ {
+  "key": "30270-11886v1",
+  "field": "roadway_type",
+  "filed": "Intersection",
+  "planted": "Street",
+  "tool_score": 52.5,
+  "plain_prompt_confidence": 68
+ },
+ {
+  "key": "30270-11588v1",
+  "field": "roadway_type",
+  "filed": "Intersection",
+  "planted": "Street",
+  "tool_score": null,
+  "plain_prompt_confidence": 87
+ },
+ {
+  "key": "30270-14298v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": 59.5,
+  "plain_prompt_confidence": 67
+ },
+ {
+  "key": "30270-13840v1",
+  "field": "other_party_movement",
+  "filed": "Passing",
+  "planted": "Lane / Road Departure",
+  "tool_score": 73.6,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13861v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": 61.2,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11432v1",
+  "field": "av_movement",
+  "filed": "Making Right Turn",
+  "planted": "Changing Lanes",
+  "tool_score": 93.1,
+  "plain_prompt_confidence": 96
+ },
+ {
+  "key": "30270-11951v1",
+  "field": "roadway_type",
+  "filed": "Parking Lot",
+  "planted": "Street",
+  "tool_score": 77.9,
+  "plain_prompt_confidence": 90
+ },
+ {
+  "key": "30270-11791v2",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Parking Maneuver",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-14171v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "tool_score": 93.1,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-14265v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 97.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-14449v1",
+  "field": "towed",
+  "filed": "Other party only",
+  "planted": "AV only",
+  "tool_score": 77.4,
+  "plain_prompt_confidence": 85
+ },
+ {
+  "key": "30270-11850v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13198v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Backing",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-11625v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-14029v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-12052v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "tool_score": 92.2,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-13240v1",
+  "field": "av_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Merging",
+  "tool_score": 85.5,
+  "plain_prompt_confidence": 95
+ },
+ {
+  "key": "30270-14144v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11842v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "tool_score": 92.2,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-13085v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "SUV",
+  "tool_score": 87.4,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-14098v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Pickup Truck",
+  "tool_score": 90.2,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-14246v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11419v1",
+  "field": "roadway_type",
+  "filed": "Parking Lot",
+  "planted": "Street",
+  "tool_score": 91.2,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-14143v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "tool_score": 54.4,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11284v1",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Changing Lanes",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-13402v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30610-14340v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11760v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Pickup Truck",
+  "tool_score": 93.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11930v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 97.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11904v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 97.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11995v1",
+  "field": "towed",
+  "filed": "Other party only",
+  "planted": "Neither",
+  "tool_score": 90.2,
+  "plain_prompt_confidence": 92
+ },
+ {
+  "key": "30270-13397v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Bus",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13905v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "SUV",
+  "tool_score": 84.5,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-11498v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-14000v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30410-14092v1",
+  "field": "roadway_type",
+  "filed": "Intersection",
+  "planted": "Street",
+  "tool_score": null,
+  "plain_prompt_confidence": 77
+ },
+ {
+  "key": "31101-14418v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13307v1",
+  "field": "av_movement",
+  "filed": "Making Right Turn",
+  "planted": "Stopped",
+  "tool_score": 92.2,
+  "plain_prompt_confidence": 96
+ },
+ {
+  "key": "30270-11874v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11516v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11702v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13328v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13066v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Parking Lot",
+  "tool_score": 91.2,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "33475-11343v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30610-14264v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11863v1",
+  "field": "av_movement",
+  "filed": "Parked",
+  "planted": "Stopped",
+  "tool_score": 63.0,
+  "plain_prompt_confidence": 96
+ },
+ {
+  "key": "30270-11992v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Pickup Truck",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11216v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "31101-13619v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "tool_score": 81.6,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-11851v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": 63.9,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11858v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Backing",
+  "tool_score": 93.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-11836v1",
+  "field": "other_party_movement",
+  "filed": "Parked",
+  "planted": "Proceeding Straight",
+  "tool_score": 69.0,
+  "plain_prompt_confidence": 82
+ },
+ {
+  "key": "30270-14118v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-12055v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Backing",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-13155v1",
+  "field": "crash_partner",
+  "filed": "Bus",
+  "planted": "Passenger Car",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11931v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": 66.0,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-14345v1",
+  "field": "av_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Stopped",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-13090v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13487v1",
+  "field": "av_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Changing Lanes",
+  "tool_score": 87.3,
+  "plain_prompt_confidence": 96
+ },
+ {
+  "key": "31101-14509v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-12047v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Entering Traffic",
+  "tool_score": 84.6,
+  "plain_prompt_confidence": 96
+ },
+ {
+  "key": "30270-11940v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11759v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11758v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11771v1",
+  "field": "crash_partner",
+  "filed": "Heavy Truck",
+  "planted": "SUV",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11908v1",
+  "field": "roadway_type",
+  "filed": "Intersection",
+  "planted": "Street",
+  "tool_score": 69.6,
+  "plain_prompt_confidence": 90
+ },
+ {
+  "key": "30270-11192v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Motorcycle",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-11860v1",
+  "field": "towed",
+  "filed": "Both",
+  "planted": "Neither",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-13102v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "Both",
+  "tool_score": null,
+  "plain_prompt_confidence": 55
+ },
+ {
+  "key": "30270-13551v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Passenger Car",
+  "tool_score": 82.5,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30413-13470v1",
+  "field": "other_party_movement",
+  "filed": "Changing Lanes",
+  "planted": "Passing",
+  "tool_score": null,
+  "plain_prompt_confidence": 90
+ },
+ {
+  "key": "30270-13445v1",
+  "field": "other_party_movement",
+  "filed": "Parking Maneuver",
+  "planted": "Proceeding Straight",
+  "tool_score": 76.0,
+  "plain_prompt_confidence": 95
+ },
+ {
+  "key": "30270-13194v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Backing",
+  "tool_score": 92.2,
+  "plain_prompt_confidence": 95
+ },
+ {
+  "key": "30270-11208v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Traveling Wrong Way",
+  "tool_score": 92.2,
+  "plain_prompt_confidence": 95
+ },
+ {
+  "key": "30270-14225v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "SUV",
+  "tool_score": 80.8,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-14175v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": 56.2,
+  "plain_prompt_confidence": 68
+ },
+ {
+  "key": "30270-13079v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Passing",
+  "tool_score": 88.3,
+  "plain_prompt_confidence": 96
+ },
+ {
+  "key": "31101-13438v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "NM Moving Alongside Roadway",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-11275v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "31101-11278v1",
+  "field": "other_party_movement",
+  "filed": "Backing",
+  "planted": "Proceeding Straight",
+  "tool_score": 88.2,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13785v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "tool_score": 93.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-13064v1",
+  "field": "towed",
+  "filed": "Both",
+  "planted": "Neither",
+  "tool_score": 43.6,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-14091v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 97.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13301v1",
+  "field": "other_party_movement",
+  "filed": "Passing",
+  "planted": "Proceeding Straight",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-14172v1",
+  "field": "crash_partner",
+  "filed": "Other Fixed Object",
+  "planted": "Pickup Truck",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13300v1",
+  "field": "crash_partner",
+  "filed": "Heavy Truck",
+  "planted": "SUV",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-11607v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13981v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "First Responder Vehicle",
+  "tool_score": 90.2,
+  "plain_prompt_confidence": 90
+ },
+ {
+  "key": "30270-11664v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11769v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Passenger Car",
+  "tool_score": 73.6,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-13484v1",
+  "field": "injury_severity",
+  "filed": "No Injured Reported",
+  "planted": "Fatality",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13764v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "tool_score": 93.1,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-11589v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Backing",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "669-11335v2",
+  "field": "injury_severity",
+  "filed": "No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11565v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-12053v1",
+  "field": "crash_partner",
+  "filed": "Pickup Truck",
+  "planted": "Heavy Truck",
+  "tool_score": 82.8,
+  "plain_prompt_confidence": 95
+ },
+ {
+  "key": "30270-11424v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-12042v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30530-14071v1",
+  "field": "injury_severity",
+  "filed": "No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": 92.2,
+  "plain_prompt_confidence": 96
+ },
+ {
+  "key": "30270-13401v1",
+  "field": "other_party_movement",
+  "filed": "Backing",
+  "planted": "Passing",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 98
+ },
+ {
+  "key": "30270-14244v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Highway / Freeway",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-14097v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13652v1",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Parked",
+  "tool_score": 88.3,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "13781-11507v2",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-11724v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Highway / Freeway",
+  "tool_score": 88.3,
+  "plain_prompt_confidence": 87
+ },
+ {
+  "key": "30270-11596v1",
+  "field": "av_movement",
+  "filed": "Stopped",
+  "planted": "Proceeding Straight",
+  "tool_score": 78.7,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-14296v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30530-13119v1",
+  "field": "crash_partner",
+  "filed": "Other Fixed Object",
+  "planted": "Passenger Car",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-14199v1",
+  "field": "crash_partner",
+  "filed": "Bus",
+  "planted": "Passenger Car",
+  "tool_score": 95.1,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13510v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13490v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Making Left Turn",
+  "tool_score": 94.1,
+  "plain_prompt_confidence": 97
+ },
+ {
+  "key": "30270-13565v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 96.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13585v1",
+  "field": "injury_severity",
+  "filed": "Minor W/O Hospitalization",
+  "planted": "Property Damage. No Injured Reported",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-14304v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "tool_score": null,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13766v1",
+  "field": "roadway_type",
+  "filed": "Street",
+  "planted": "Intersection",
+  "tool_score": 53.0,
+  "plain_prompt_confidence": null
+ },
+ {
+  "key": "30270-13955v1",
+  "field": "engagement",
+  "filed": "Engaged",
+  "planted": "Not engaged",
+  "tool_score": 97.0,
+  "plain_prompt_confidence": 99
+ },
+ {
+  "key": "30270-13859v1",
+  "field": "av_movement",
+  "filed": "Parked",
+  "planted": "Proceeding Straight",
+  "tool_score": 95.0,
+  "plain_prompt_confidence": 99
+ }
+]

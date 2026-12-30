@@ -1,0 +1,1626 @@
+[
+ {
+  "key": "30270-11502v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 99,
+  "should_be": "Engaged",
+  "quote": "At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode."
+ },
+ {
+  "key": "31101-14065v2",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 99,
+  "should_be": "Intersection",
+  "quote": "In the intersection, the front of the pickup truck made contact with the right side of the AVRIDE AV."
+ },
+ {
+  "key": "31101-14236v1",
+  "filed": "SUV",
+  "field": "crash_partner",
+  "confidence": 99,
+  "should_be": "Pickup Truck",
+  "quote": "This movement caused the front of the pickup truck to make contact with the rear of the AVRIDE AV."
+ },
+ {
+  "key": "13781-11787v2",
+  "filed": "Stopped",
+  "field": "av_movement",
+  "confidence": 98,
+  "should_be": "Proceeding Straight",
+  "quote": "The Tesla ADS was proceeding straight in the center lane of the three lane street."
+ },
+ {
+  "key": "30270-11284v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 98,
+  "should_be": "Making Left Turn",
+  "quote": "An SUV traveling southbound on [XXX] made a left turn onto [XXX]. As the SUV approached the Waymo AV, the SUV continued turning"
+ },
+ {
+  "key": "30270-11717v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 98,
+  "should_be": "Making Right Turn",
+  "quote": "initiated a wide right turn onto southwestbound [XXX]. As the passenger car was completing its wide right turn"
+ },
+ {
+  "key": "30270-13361v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 98,
+  "should_be": "Making Right Turn",
+  "quote": "a heavy truck traveling northwestbound on [XXX] attempted to make a right turn onto northeastbound [XXX]."
+ },
+ {
+  "key": "13781-11784v2",
+  "filed": "Intersection",
+  "field": "roadway_type",
+  "confidence": 97,
+  "should_be": "Parking Lot",
+  "quote": "The Tesla ADS proceeded straight in a parking lot."
+ },
+ {
+  "key": "30270-11174v1",
+  "filed": "Neither",
+  "field": "towed",
+  "confidence": 97,
+  "should_be": "AV only",
+  "quote": "Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away."
+ },
+ {
+  "key": "30270-11215v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 97,
+  "should_be": "Engaged (disengaged within 30 seconds before crash)",
+  "quote": "the test driver disengaged the Waymo AV's ADS as the Waymo AV began to merge back into the left lane."
+ },
+ {
+  "key": "30270-11333v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 97,
+  "should_be": "Making Left Turn",
+  "quote": "a bus that was traveling westbound on [XXX] made a left turn onto southbound [XXX]"
+ },
+ {
+  "key": "30270-11469v1",
+  "filed": "Making Left Turn",
+  "field": "av_movement",
+  "confidence": 97,
+  "should_be": "Stopped",
+  "quote": "While the Waymo AV was stopped, the coach bus proceeded to turn left"
+ },
+ {
+  "key": "30270-11508v1",
+  "filed": "Parked",
+  "field": "av_movement",
+  "confidence": 97,
+  "should_be": "Stopped",
+  "quote": "The Waymo AV was stopped in-lane facing west on [XXX] for a passenger pick-up with hazard lights activated."
+ },
+ {
+  "key": "30270-11738v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 97,
+  "should_be": "Changing Lanes",
+  "quote": "a motorcycle that was traveling northbound on [XXX] in the second to the right lane changed lanes into the rightmost lane"
+ },
+ {
+  "key": "30270-11868v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 97,
+  "should_be": "Engaged (within 30 seconds before crash)",
+  "quote": "The Waymo AV began slowing and maneuvering to the right as the van approached, and the test driver transitioned the Waymo AV to manual mode."
+ },
+ {
+  "key": "30270-11907v1",
+  "filed": "Neither",
+  "field": "towed",
+  "confidence": 97,
+  "should_be": "at least one vehicle towed",
+  "quote": "under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away."
+ },
+ {
+  "key": "30270-11953v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 97,
+  "should_be": "Making Left Turn",
+  "quote": "As the Waymo AV was completing the left turn to continue southbound"
+ },
+ {
+  "key": "30270-11991v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 97,
+  "should_be": "Engaged (within 30 seconds)",
+  "quote": "The test driver of the Waymo AV transitioned the Waymo AV to manual mode and began to brake"
+ },
+ {
+  "key": "30270-13135v1",
+  "filed": "Neither",
+  "field": "towed",
+  "confidence": 97,
+  "should_be": "At least one vehicle towed (narrative doesn't say which)",
+  "quote": "Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away."
+ },
+ {
+  "key": "30270-13242v1",
+  "filed": "Parking Maneuver",
+  "field": "other_party_movement",
+  "confidence": 97,
+  "should_be": "Passing",
+  "quote": "A bus traveling westbound in the second from the right lane passed the AV on the left"
+ },
+ {
+  "key": "30270-13321v1",
+  "filed": "Parked",
+  "field": "av_movement",
+  "confidence": 97,
+  "should_be": "Stopped",
+  "quote": "The Waymo AV was stopped in-lane facing east on [XXX] with its hazard lights activated for a passenger drop-off."
+ },
+ {
+  "key": "30270-13454v1",
+  "filed": "Making Right Turn",
+  "field": "av_movement",
+  "confidence": 97,
+  "should_be": "Proceeding Straight (shifting left to merge), not a right turn",
+  "quote": "The Waymo AV proceeded forward and began shifting to the left as it entered the intersection in preparation for a merge"
+ },
+ {
+  "key": "30270-13508v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 97,
+  "should_be": "Engaged (within 30 seconds before crash)",
+  "quote": "As the heavy truck continued to reverse, the test driver transitioned the Waymo AV to manual mode"
+ },
+ {
+  "key": "30291-11595v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 97,
+  "should_be": "Engaged (within 30 seconds before)",
+  "quote": "The vehicle had been operating in autonomous mode within 30 seconds prior to the incident"
+ },
+ {
+  "key": "30490-11693v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 97,
+  "should_be": "Engaged (disengaged 7.5 s before)",
+  "quote": "the operator disengaged the automated driving system 7.5 seconds prior to the vehicle mounting the curb."
+ },
+ {
+  "key": "31101-13620v2",
+  "filed": "Passing",
+  "field": "other_party_movement",
+  "confidence": 97,
+  "should_be": "Changing Lanes",
+  "quote": "began to change lanes into the AVRIDE AV's lane of travel"
+ },
+ {
+  "key": "31101-13952v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 97,
+  "should_be": "Intersection",
+  "quote": "was involved in a collision in Dallas, Texas on [XXX] at the intersection with San Jacinto Street."
+ },
+ {
+  "key": "31101-14142v1",
+  "filed": "NM Waiting to Cross Roadway",
+  "field": "other_party_movement",
+  "confidence": 97,
+  "should_be": "Stopped",
+  "quote": "the rear of the AVRIDE AV made contact with the front of a passenger vehicle stopped behind it."
+ },
+ {
+  "key": "30270-11450v1",
+  "filed": "Moderate W/O Hospitalization",
+  "field": "injury_severity",
+  "confidence": 96,
+  "should_be": "An injury level with hospitalization",
+  "quote": "the driver of the passenger car was transported to a hospital for medical treatment"
+ },
+ {
+  "key": "30270-11742v1",
+  "filed": "Changing Lanes",
+  "field": "other_party_movement",
+  "confidence": 96,
+  "should_be": "Proceeding Straight (crossing the AV's road)",
+  "quote": "an SUV traveling southbound across [XXX] emerged from behind the [XXX] train and crossed the dedicated [XXX] rail tracks"
+ },
+ {
+  "key": "30270-13160v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 96,
+  "should_be": "Making Left Turn",
+  "quote": "the Waymo AV proceeded to turn left into the parking lot"
+ },
+ {
+  "key": "30270-13252v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 96,
+  "should_be": "Engaged (within 30 seconds before)",
+  "quote": "The test driver transitioned the Waymo AV to manual mode and the front right tire of the Waymo AV made contact with the curb."
+ },
+ {
+  "key": "30270-14296v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 96,
+  "should_be": "Changing Lanes",
+  "quote": "began to change lanes to the leftmost lane as it approached the Waymo AV from behind"
+ },
+ {
+  "key": "30410-12017v1",
+  "filed": "Other, see Narrative",
+  "field": "crash_partner",
+  "confidence": 96,
+  "should_be": "Non-Motorist: Pedestrian",
+  "quote": "The pedestrian continued crossing, making a light physical contact with the rear driver’s side of the vehicle"
+ },
+ {
+  "key": "30270-11490v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 95,
+  "should_be": "Changing Lanes",
+  "quote": "a passenger car that was stopped directly behind the parked Waymo AV began to change lanes to the left lane."
+ },
+ {
+  "key": "30270-11565v1",
+  "filed": "Property Damage. No Injured Reported",
+  "field": "injury_severity",
+  "confidence": 95,
+  "should_be": "An alleged injury, severity unknown",
+  "quote": "Waymo later received a claim that included an allegation that the passenger sustained an injury of an unspecified nature."
+ },
+ {
+  "key": "30270-11672v1",
+  "filed": "Neither",
+  "field": "towed",
+  "confidence": 95,
+  "should_be": "AV only",
+  "quote": "Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away."
+ },
+ {
+  "key": "30270-13322v1",
+  "filed": "Motorcycle",
+  "field": "crash_partner",
+  "confidence": 95,
+  "should_be": "Non-Motorist: Cyclist",
+  "quote": "yield to a cyclist on an electric bicycle"
+ },
+ {
+  "key": "30270-13326v1",
+  "filed": "Parked",
+  "field": "av_movement",
+  "confidence": 95,
+  "should_be": "Stopped",
+  "quote": "The Waymo AV was stopped in-lane facing southeast on [XXX] for a passenger pick-up with hazard lights activated."
+ },
+ {
+  "key": "30270-13485v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 95,
+  "should_be": "Making Left Turn",
+  "quote": "began to turn left into a parking lot driveway entrance when the underside of the Waymo AV made contact with the pavement"
+ },
+ {
+  "key": "30270-13487v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 95,
+  "should_be": "Making Left Turn",
+  "quote": "began to turn left into a parking lot driveway entrance when the underside of the Waymo AV made contact with the pavement"
+ },
+ {
+  "key": "30270-13586v1",
+  "filed": "Entering Traffic",
+  "field": "other_party_movement",
+  "confidence": 95,
+  "should_be": "Proceeding Straight",
+  "quote": "a passenger car traveling southwestbound on [XXX] at a high rate of speed entered the intersection without stopping at the stop sign"
+ },
+ {
+  "key": "31101-14148v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 95,
+  "should_be": "Intersection",
+  "quote": "was involved in a collision in Dallas, Texas at the intersection of [XXX] and [XXX]."
+ },
+ {
+  "key": "30270-11225v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 94,
+  "should_be": "Entering Traffic",
+  "quote": "A passenger car exiting a driveway on the north side of [XXX] entered the roadway"
+ },
+ {
+  "key": "30270-11618v1",
+  "filed": "Crossing into Opposing Lane",
+  "field": "other_party_movement",
+  "confidence": 94,
+  "should_be": "Making Right Turn",
+  "quote": "A heavy truck and trailer traveling eastbound on [XXX] initiated a right turn onto southbound [XXX]."
+ },
+ {
+  "key": "30610-11166v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 94,
+  "should_be": "Engaged (disengaged within 30 seconds before crash)",
+  "quote": "disengaged from autonomy after the traffic light at [XXX] transitioned from green to yellow and braked, bringing the Zoox vehicle to a stop"
+ },
+ {
+  "key": "30270-11419v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 93,
+  "should_be": "Making Right Turn (or parking maneuver)",
+  "quote": "The test driver proceeded to make a right turn into a covered parking stall"
+ },
+ {
+  "key": "30270-11499v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 93,
+  "should_be": "Engaged (within 30 seconds before)",
+  "quote": "the test driver transitioned to manual mode and manually maneuvered the Waymo AV to the right"
+ },
+ {
+  "key": "30270-11544v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 93,
+  "should_be": "Changing Lanes",
+  "quote": "A passenger car that was traveling westbound in the adjacent lane proceeded to change lanes"
+ },
+ {
+  "key": "30270-11889v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 93,
+  "should_be": "Engaged (within 30 seconds before crash)",
+  "quote": "the test driver transitioned the Waymo AV to manual mode and began to maneuver to the right and the trash can made contact"
+ },
+ {
+  "key": "30270-11929v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 93,
+  "should_be": "Stopped",
+  "quote": "While the Waymo AV and the passenger car remained stopped, a second passenger car traveling northbound"
+ },
+ {
+  "key": "30270-11419v1",
+  "filed": "Other party only",
+  "field": "towed",
+  "confidence": 92,
+  "should_be": "No other party towed (likely Neither)",
+  "quote": "in a collision involving the roof of a covered parking stall"
+ },
+ {
+  "key": "30270-11456v1",
+  "filed": "Passing",
+  "field": "other_party_movement",
+  "confidence": 92,
+  "should_be": "Changing Lanes",
+  "quote": "The motorcycle began to change lanes to the leftmost lane as it approached the stopped traffic"
+ },
+ {
+  "key": "30270-11997v1",
+  "filed": "Unknown",
+  "field": "injury_severity",
+  "confidence": 92,
+  "should_be": "Minor injury",
+  "quote": "Waymo received notice that minor injuries were reported by passengers of the pickup truck."
+ },
+ {
+  "key": "30270-13488v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 92,
+  "should_be": "Intersection",
+  "quote": "As the passenger car entered the intersection the front of the passenger car made contact with the right side of the Waymo AV."
+ },
+ {
+  "key": "30270-13641v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 92,
+  "should_be": "Passing",
+  "quote": "A bus initially stopped behind the Waymo AV began to pass to the left side of the Waymo AV."
+ },
+ {
+  "key": "30270-13956v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 92,
+  "should_be": "Intersection",
+  "quote": "waiting to make an unprotected left turn at the intersection with [XXX]"
+ },
+ {
+  "key": "30270-14246v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 92,
+  "should_be": "Intersection",
+  "quote": "The Waymo AV came to a stop at the intersection in preparation to turn left"
+ },
+ {
+  "key": "30270-14383v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 92,
+  "should_be": "Lane / Road Departure",
+  "quote": "A passenger car traveling northeastbound on [XXX] began to depart the lane of travel towards the curb"
+ },
+ {
+  "key": "30610-14263v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 92,
+  "should_be": "Intersection",
+  "quote": "Shortly after the light turned green and the Zoox vehicle began its left turn, the Vehicle 2 operator abruptly steered left"
+ },
+ {
+  "key": "31101-14203v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 92,
+  "should_be": "Intersection",
+  "quote": "a Jeep which was at the stop sign behind the AVRIDE AV also began to proceed into the intersection"
+ },
+ {
+  "key": "31101-14235v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 91,
+  "should_be": "Intersection",
+  "quote": "was in a collision in Austin, Texas at the intersection of [XXX] and [XXX]."
+ },
+ {
+  "key": "30270-11469v1",
+  "filed": "Stopped",
+  "field": "other_party_movement",
+  "confidence": 90,
+  "should_be": "Making Left Turn",
+  "quote": "the coach bus proceeded to turn left, and the left of the coach bus made contact with the rear left"
+ },
+ {
+  "key": "30270-13551v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 90,
+  "should_be": "Engaged (within 30 seconds before crash)",
+  "quote": "As the Waymo AV approached the intersection, the test driver transitioned the Waymo AV to manual mode."
+ },
+ {
+  "key": "30270-14093v1",
+  "filed": "Stopped",
+  "field": "av_movement",
+  "confidence": 90,
+  "should_be": "Proceeding Straight (slowing), not Stopped",
+  "quote": "While the Waymo AV was slowing, a van traveling northeastbound on [XXX] approached the Waymo AV from behind"
+ },
+ {
+  "key": "31101-13439v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 90,
+  "should_be": "Changing Lanes",
+  "quote": "the other vehicle then comes out from behind the rover to the left lane again, cuts the rover off"
+ },
+ {
+  "key": "31101-14070v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 90,
+  "should_be": "Making Left Turn",
+  "quote": "both vehicles began to proceed forward to make a left turn"
+ },
+ {
+  "key": "31101-14070v1",
+  "filed": "Stopped",
+  "field": "other_party_movement",
+  "confidence": 90,
+  "should_be": "Making Left Turn",
+  "quote": "both vehicles began to proceed forward to make a left turn"
+ },
+ {
+  "key": "13781-11507v2",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 88,
+  "should_be": "Intersection",
+  "quote": "The Tesla ADS was stopped at a red light at an intersection."
+ },
+ {
+  "key": "13781-13648v2",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 88,
+  "should_be": "Intersection",
+  "quote": "The Tesla ADS was stopped at an intersection with a red light in the left most lane"
+ },
+ {
+  "key": "30270-11245v1",
+  "filed": "Stopped",
+  "field": "av_movement",
+  "confidence": 88,
+  "should_be": "Slowing to a stop, still moving",
+  "quote": "was slowing to a stop for the stop sign at the intersection"
+ },
+ {
+  "key": "30270-11625v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 88,
+  "should_be": "Stopped",
+  "quote": "slowed to a stop to yield to a vehicle stopped in-lane"
+ },
+ {
+  "key": "30270-11753v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 88,
+  "should_be": "Passing",
+  "quote": "an SUV that was traveling northbound on [XXX] directly behind the Waymo AV proceeded to pass the Waymo AV on the left."
+ },
+ {
+  "key": "30270-13060v1",
+  "filed": "Parked",
+  "field": "av_movement",
+  "confidence": 88,
+  "should_be": "Stopped",
+  "quote": "The Waymo AV was stopped facing southwest in the designated left turn lane"
+ },
+ {
+  "key": "30270-13239v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 88,
+  "should_be": "Intersection",
+  "quote": "The Waymo AV then proceeded forward to initiate a left turn onto [XXX]"
+ },
+ {
+  "key": "30270-13560v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 88,
+  "should_be": "Making Right Turn",
+  "quote": "A passenger car that was making a right turn directly behind the Waymo AV continued forward"
+ },
+ {
+  "key": "30270-13840v1",
+  "filed": "Parked",
+  "field": "av_movement",
+  "confidence": 88,
+  "should_be": "Stopped",
+  "quote": "The Waymo AV was stopped in-lane on [XXX] facing north for a passenger dropoff with its hazard lights activated"
+ },
+ {
+  "key": "30270-13852v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 88,
+  "should_be": "Intersection",
+  "quote": "As the Waymo AV entered the intersection, it began to yield to pedestrians crossing"
+ },
+ {
+  "key": "30270-13949v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 88,
+  "should_be": "Parked",
+  "quote": "While both vehicles were parked, a pickup truck traveling northeastbound on [XXX] approached the SUV from behind"
+ },
+ {
+  "key": "30270-13957v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 88,
+  "should_be": "Intersection",
+  "quote": "After the light turned green, the Waymo AV proceeded forward before coming to a stop, yielding to southeastbound traffic"
+ },
+ {
+  "key": "31101-13627v1",
+  "filed": "Merging",
+  "field": "av_movement",
+  "confidence": 88,
+  "should_be": "Stopped",
+  "quote": "The AVRIDE AV was stopped at a yield sign, attempting to merge into traffic"
+ },
+ {
+  "key": "31101-14066v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 88,
+  "should_be": "Intersection",
+  "quote": "At the intersection, the pickup truck stopped which resulted in the front of the AVRIDE AV making contact with the rear"
+ },
+ {
+  "key": "31101-14509v1",
+  "filed": "Entering Traffic",
+  "field": "other_party_movement",
+  "confidence": 88,
+  "should_be": "Making Right Turn",
+  "quote": "There was a stop sign on [XXX] that the SUV ignored before turning right onto [XXX]."
+ },
+ {
+  "key": "34970-11835v1",
+  "filed": "SUV",
+  "field": "crash_partner",
+  "confidence": 88,
+  "should_be": "Van (minivan)",
+  "quote": "A minivan reversed out of a parking position (perpendicular parking to road lane) from the right side of the road"
+ },
+ {
+  "key": "30270-13869v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 87,
+  "should_be": "Engaged (within 30 seconds before)",
+  "quote": "began reversing into a vacant parallel parking space in front of a parked SUV. The Waymo AV transitioned to manual mode and briefly rolled backwards"
+ },
+ {
+  "key": "30270-11162v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 85,
+  "should_be": "Passing",
+  "quote": "The SUV attempted to pass the stationary Waymo AV, stopped momentarily, and then began to reverse. The SUV then continued its attempt to pass"
+ },
+ {
+  "key": "30270-11500v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 85,
+  "should_be": "No other party",
+  "quote": "it encountered a section of the pavement that had been removed creating a drop in the lane surface"
+ },
+ {
+  "key": "30270-11608v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 85,
+  "should_be": "Entering Traffic",
+  "quote": "The Waymo AV proceeded to maneuver forward and to the left to exit its parking spot"
+ },
+ {
+  "key": "30270-11689v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 85,
+  "should_be": "Making Left Turn",
+  "quote": "when it began to turn left into a parking lot at [XXX]."
+ },
+ {
+  "key": "30270-11738v1",
+  "filed": "Stopped",
+  "field": "av_movement",
+  "confidence": 85,
+  "should_be": "Proceeding Straight",
+  "quote": "As the light turned green and the Waymo AV began to proceed forward"
+ },
+ {
+  "key": "30270-11888v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 85,
+  "should_be": "Making U-Turn (at first contact, with curb)",
+  "quote": "it initiated a U-turn over a curb partitioning parking stalls. While proceeding over the dividing curb, the undercarriage of the Waymo AV made contact"
+ },
+ {
+  "key": "30270-13559v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 85,
+  "should_be": "Making Left Turn",
+  "quote": "As the Waymo AV completed turning left and entering the parking lot entrance at a low rate of speed"
+ },
+ {
+  "key": "30270-13604v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 85,
+  "should_be": "Changing Lanes (or Passing)",
+  "quote": "an SUV traveling westbound on [XXX] behind the AV began to maneuver to the right of the Waymo AV towards the rightmost lane"
+ },
+ {
+  "key": "30270-13846v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 85,
+  "should_be": "Intersection",
+  "quote": "As the Waymo AV was completing the left turn and exiting the intersection, a passenger car"
+ },
+ {
+  "key": "30270-13975v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 85,
+  "should_be": "Passing",
+  "quote": "As the Waymo AV was passing, the pickup truck maneuvered to the left and entered the Waymo AV's lane of travel"
+ },
+ {
+  "key": "30270-13979v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 85,
+  "should_be": "Intersection",
+  "quote": "stopped to yield to oncoming northbound traffic on [XXX], waiting to make an unprotected left turn at the intersection"
+ },
+ {
+  "key": "30270-13999v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 85,
+  "should_be": "Intersection",
+  "quote": "slowed to a stop across the two rightmost lanes of [XXX], yielding to northwestbound traffic"
+ },
+ {
+  "key": "30270-14390v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 85,
+  "should_be": "Intersection",
+  "quote": "it slowed to a stop for a stop sign at the intersection with [XXX]."
+ },
+ {
+  "key": "30410-12017v1",
+  "filed": "Traveling Wrong Way",
+  "field": "other_party_movement",
+  "confidence": 85,
+  "should_be": "Crossing the road on foot, not wrong-way travel",
+  "quote": "an adult male pedestrian began crossing [XXX] from the west side of the street"
+ },
+ {
+  "key": "30490-11294v1",
+  "filed": "Passenger Car",
+  "field": "crash_partner",
+  "confidence": 85,
+  "should_be": "SUV",
+  "quote": "a 2020 Nissan Pathfinder navigating eastbound on [XXX] entered the intersection and struck vehicle 004D"
+ },
+ {
+  "key": "30490-11294v1",
+  "filed": "Entering Traffic",
+  "field": "other_party_movement",
+  "confidence": 85,
+  "should_be": "Proceeding Straight",
+  "quote": "the other vehicle had been stopped at a stop sign prior to the collision"
+ },
+ {
+  "key": "30610-11331v1",
+  "filed": "Engaged",
+  "field": "engagement",
+  "confidence": 85,
+  "should_be": "Not engaged (manual mode)",
+  "quote": "A Zoox vehicle (Vehicle 1), operating in manual mode, was heading south"
+ },
+ {
+  "key": "31101-14070v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 85,
+  "should_be": "Intersection",
+  "quote": "At the traffic light, both vehicles began to proceed forward to make a left turn"
+ },
+ {
+  "key": "31101-14203v1",
+  "filed": "Entering Traffic",
+  "field": "other_party_movement",
+  "confidence": 85,
+  "should_be": "Proceeding Straight (not Entering Traffic)",
+  "quote": "a Jeep which was at the stop sign behind the AVRIDE AV also began to proceed into the intersection"
+ },
+ {
+  "key": "30270-11516v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 83,
+  "should_be": "Passing",
+  "quote": "The Waymo AV proceeded to maneuver around the stationary heavy truck, passing to the rear of the truck."
+ },
+ {
+  "key": "30270-13454v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 83,
+  "should_be": "Intersection",
+  "quote": "began shifting to the left as it entered the intersection in preparation for a merge into the single northbound lane"
+ },
+ {
+  "key": "31101-13625v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 83,
+  "should_be": "Intersection",
+  "quote": "both vehicles began to proceed slowly into the intersection. The tow truck then came to an abrupt stop"
+ },
+ {
+  "key": "30270-11594v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 82,
+  "should_be": "Stopped",
+  "quote": "it came to a stop to yield to an automated flagger assistance device"
+ },
+ {
+  "key": "30270-12051v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 82,
+  "should_be": "Lane / Road Departure",
+  "quote": "an SUV traveling eastbound on [XXX] crossed the center dashed yellow line and entered the Waymo AV's lane of travel"
+ },
+ {
+  "key": "30270-13310v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 82,
+  "should_be": "Changing Lanes",
+  "quote": "As the Waymo AV completed the lane change, a mail truck that was initially stopped at the curb"
+ },
+ {
+  "key": "30270-13320v1",
+  "filed": "Making Right Turn",
+  "field": "other_party_movement",
+  "confidence": 82,
+  "should_be": "Stopped or Proceeding Straight",
+  "quote": "A passenger car that was initially stopped directly behind the Waymo AV proceeded forward"
+ },
+ {
+  "key": "30270-13397v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 82,
+  "should_be": "Engaged (within prior 30 seconds)",
+  "quote": "The test driver transitioned the Waymo AV to manual mode and slowed to a stop."
+ },
+ {
+  "key": "30270-13848v1",
+  "filed": "Stopped",
+  "field": "av_movement",
+  "confidence": 82,
+  "should_be": "Proceeding Straight (slowing, not yet stopped)",
+  "quote": "The Waymo AV momentarily proceeded forward and began to slow to a stop. At the same time, the pickup truck reversed"
+ },
+ {
+  "key": "30270-13877v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 82,
+  "should_be": "Stopped",
+  "quote": "the front of the initially stopped passenger car then made contact with the rear of the stationary Waymo AV."
+ },
+ {
+  "key": "30610-11563v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 82,
+  "should_be": "Passing",
+  "quote": "the Vehicle 2 driver passed the stopped Zoox vehicle on the left side, striking the left rear fender"
+ },
+ {
+  "key": "13781-14043v2",
+  "filed": "Lane / Road Departure",
+  "field": "av_movement",
+  "confidence": 80,
+  "should_be": "Proceeding Straight",
+  "quote": "The teleoperator took over vehicle control when the ADS was stopped and proceeded straight on the street."
+ },
+ {
+  "key": "30270-11412v1",
+  "filed": "Crossing into Opposing Lane",
+  "field": "other_party_movement",
+  "confidence": 80,
+  "should_be": "Making Right Turn",
+  "quote": "As the passenger car was completing its turn, it crossed the center line into the Waymo AV's lane of travel"
+ },
+ {
+  "key": "30270-11629v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 80,
+  "should_be": "No other party",
+  "quote": "the front left tire of the Waymo AV made contact with a strip of one-way traffic spikes"
+ },
+ {
+  "key": "30270-13467v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 80,
+  "should_be": "No other party",
+  "quote": "the undercarriage of the Waymo AV made contact with the pavement at a location where the elevation of the pavement changed"
+ },
+ {
+  "key": "30270-13506v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 80,
+  "should_be": "No other party",
+  "quote": "the front left side tire of the Waymo AV made contact with a piece of debris in the roadway"
+ },
+ {
+  "key": "30270-13639v1",
+  "filed": "Lane / Road Departure",
+  "field": "av_movement",
+  "confidence": 80,
+  "should_be": "Proceeding Straight",
+  "quote": "The Waymo AV was traveling westbound on [XXX] in the rightmost lane towards the intersection with [XXX]."
+ },
+ {
+  "key": "30270-13861v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 80,
+  "should_be": "Engaged (within 30 seconds before)",
+  "quote": "The test driver then transitioned the Waymo AV to manual mode by pressing the accelerator pedal, steered to the left to reenter the lane"
+ },
+ {
+  "key": "30270-13955v1",
+  "filed": "Changing Lanes",
+  "field": "av_movement",
+  "confidence": 80,
+  "should_be": "Proceeding Straight",
+  "quote": "The Waymo AV was traveling northbound on [XXX] in the rightmost lane."
+ },
+ {
+  "key": "30291-11324v1",
+  "filed": "Stopped",
+  "field": "other_party_movement",
+  "confidence": 80,
+  "should_be": "No other party (AV hit an object)",
+  "quote": "encountered a trash bin that had been placed away from the curb, sticking out into the travel lane"
+ },
+ {
+  "key": "30530-11597v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 80,
+  "should_be": "Passing",
+  "quote": "a passing tractor trailer sped up on the left and made contact with the Aurora truck."
+ },
+ {
+  "key": "30610-11696v1",
+  "filed": "Entering Traffic",
+  "field": "other_party_movement",
+  "confidence": 80,
+  "should_be": "Proceeding Straight",
+  "quote": "SUV (Vehicle 2), traveling southeast on [XXX], which failed to yield the right-of-way and entered the Zoox vehicle's travel path."
+ },
+ {
+  "key": "31101-13952v1",
+  "filed": "Entering Traffic",
+  "field": "other_party_movement",
+  "confidence": 80,
+  "should_be": "Proceeding Straight",
+  "quote": "proceeded to drive into the intersection without stopping at the stop sign."
+ },
+ {
+  "key": "30270-11571v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 78,
+  "should_be": "No other party",
+  "quote": "the front, rear, and bottom of the Waymo AV made contact with the standing water"
+ },
+ {
+  "key": "30270-13192v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 78,
+  "should_be": "Intersection",
+  "quote": "The Waymo AV was stopped facing south on [XXX] for a stop sign at the intersection with [XXX]"
+ },
+ {
+  "key": "30270-11401v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 77,
+  "should_be": "Intersection",
+  "quote": "came to a stop for a stop sign at the intersection at [XXX]."
+ },
+ {
+  "key": "30270-13092v1",
+  "filed": "Stopped",
+  "field": "other_party_movement",
+  "confidence": 77,
+  "should_be": "Proceeding Straight",
+  "quote": "While the Waymo AV was stopped and the passenger car slowly proceeded a second passenger car approached the first passenger car from behind"
+ },
+ {
+  "key": "30270-13167v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 77,
+  "should_be": "Intersection",
+  "quote": "slowed to a stop for a stop sign at the intersection with [XXX]. The Waymo AV proceeded forward slowly as it was yielding"
+ },
+ {
+  "key": "30270-13638v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 77,
+  "should_be": "Intersection",
+  "quote": "As the Waymo AV was turning left in the intersection, an SUV that was turning left"
+ },
+ {
+  "key": "30270-14481v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 77,
+  "should_be": "Stopped",
+  "quote": "While the Waymo AV was waiting to enter the intersection, a pickup truck traveling northeastbound"
+ },
+ {
+  "key": "31101-14148v1",
+  "filed": "Entering Traffic",
+  "field": "other_party_movement",
+  "confidence": 77,
+  "should_be": "Proceeding Straight or turning, not Entering Traffic",
+  "quote": "an SUV entering [XXX] from [XXX] proceeded to drive into the intersection without properly stopping at the stop sign."
+ },
+ {
+  "key": "30270-11297v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 75,
+  "should_be": "Making Left Turn",
+  "quote": "made a left turn into a parking lot at [XXX]. As the Waymo AV proceeded to enter the parking lot"
+ },
+ {
+  "key": "30270-11591v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 75,
+  "should_be": "No other party",
+  "quote": "The wheel rolled northbound across the southwestbound lanes of [XXX] and entered [XXX], where it made contact with the curb."
+ },
+ {
+  "key": "30270-12046v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 75,
+  "should_be": "No other party",
+  "quote": "the front left side of the Waymo AV made contact with the movable traffic barrier"
+ },
+ {
+  "key": "30270-13328v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 75,
+  "should_be": "Intersection",
+  "quote": "initiated a right turn onto [XXX]. While the Waymo AV was turning, an SUV traveling southeastbound on [XXX] proceeded to pass"
+ },
+ {
+  "key": "30270-13552v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 75,
+  "should_be": "No other party",
+  "quote": "the underside of the Waymo AV made contact with a speed bump"
+ },
+ {
+  "key": "30270-13812v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 75,
+  "should_be": "Engaged (within 30 seconds)",
+  "quote": "The test driver of the Waymo AV transitioned the Waymo AV to manual mode, and the Waymo AV began to roll backwards."
+ },
+ {
+  "key": "30530-11895v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 75,
+  "should_be": "No other party",
+  "quote": "when it struck a mattress box spring in its travel lane"
+ },
+ {
+  "key": "30610-11696v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 75,
+  "should_be": "Intersection",
+  "quote": "struck on the passenger side by an SUV (Vehicle 2), traveling southeast on [XXX], which failed to yield the right-of-way"
+ },
+ {
+  "key": "13781-11986v3",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 72,
+  "should_be": "Parked",
+  "quote": "with a dump trailer parked in the driveway and the trailer's gooseneck hitch sticking out into the street"
+ },
+ {
+  "key": "30270-11596v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 72,
+  "should_be": "Intersection",
+  "quote": "came to a stop for a red light at the intersection at [XXX]"
+ },
+ {
+  "key": "30270-12052v1",
+  "filed": "Stopped",
+  "field": "av_movement",
+  "confidence": 72,
+  "should_be": "Parked",
+  "quote": "The Waymo AV was parked facing east in the alley behind [XXX] with hazard lights activated"
+ },
+ {
+  "key": "30270-13193v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 72,
+  "should_be": "No other party",
+  "quote": "the Waymo AV's undercarriage made contact with a fallen street sign in the Waymo AV's lane of travel."
+ },
+ {
+  "key": "30270-13302v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 72,
+  "should_be": "Intersection",
+  "quote": "stopped facing south in the second from the right lane on [XXX] for a red light at the intersection"
+ },
+ {
+  "key": "30270-13585v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 72,
+  "should_be": "Changing Lanes",
+  "quote": "an SUV that was initially stopped directly behind the Waymo AV began to change lanes to the rightmost lane"
+ },
+ {
+  "key": "30270-13611v1",
+  "filed": "Parked",
+  "field": "av_movement",
+  "confidence": 72,
+  "should_be": "Stopped",
+  "quote": "The Waymo AV was parked in-lane facing west on [XXX] in the right lane with its hazard lights activated"
+ },
+ {
+  "key": "30270-13843v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 72,
+  "should_be": "No other party",
+  "quote": "The Waymo AV was traveling southbound in a parking lot at [XXX] when the front tires entered a pothole."
+ },
+ {
+  "key": "30410-11857v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 72,
+  "should_be": "Engaged (within 30 seconds before crash)",
+  "quote": "the AV slowed to a stop. The vehicle operator then disengaged the autonomous system and assumed manual control. While the Motional vehicle was stopped"
+ },
+ {
+  "key": "30530-11597v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 72,
+  "should_be": "Engaged (within prior 30 seconds)",
+  "quote": "decided to disengage autonomy and attempted to manually merge the Aurora truck into the left lane."
+ },
+ {
+  "key": "30610-11497v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 72,
+  "should_be": "Passing",
+  "quote": "As the Zoox vehicle approached the nearly stopped Vehicle 2, it steered left to pass."
+ },
+ {
+  "key": "31101-14328v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 72,
+  "should_be": "Intersection",
+  "quote": "was in a collision in Dallas, Texas at the intersection of [XXX]and [XXX]."
+ },
+ {
+  "key": "31101-14509v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 72,
+  "should_be": "Intersection",
+  "quote": "an SUV on the right side of [XXX] from [XXX] began to turn right onto [XXX]. There was a stop sign"
+ },
+ {
+  "key": "30270-11672v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 70,
+  "should_be": "No other party",
+  "quote": "the Waymo AV's right front tire made contact with a pothole."
+ },
+ {
+  "key": "30270-11760v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 70,
+  "should_be": "Intersection",
+  "quote": "The Waymo AV was traveling eastbound on [XXX] through the intersection of [XXX] in the left lane."
+ },
+ {
+  "key": "30270-11766v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 70,
+  "should_be": "Making Left Turn",
+  "quote": "when it began to turn left into a parking lot"
+ },
+ {
+  "key": "30270-13251v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 70,
+  "should_be": "Intersection",
+  "quote": "proceeding through the intersection at [XXX] to continue westbound on [XXX]. As the Waymo AV was entering [XXX]"
+ },
+ {
+  "key": "30270-13445v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 70,
+  "should_be": "Parking Lot (includes on-street parking)",
+  "quote": "The Waymo AV was parked at the curb facing northwest on [XXX]"
+ },
+ {
+  "key": "30270-13816v1",
+  "filed": "Not engaged",
+  "field": "engagement",
+  "confidence": 70,
+  "should_be": "Engaged (within 30 seconds)",
+  "quote": "in autonomous mode when it began to maneuver to the right, towards the south curb. As the Waymo AV was maneuvering, the test driver transitioned"
+ },
+ {
+  "key": "30270-13985v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 70,
+  "should_be": "Stopped",
+  "quote": "While both the Waymo AV and the passenger car were stopped"
+ },
+ {
+  "key": "30270-14441v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 70,
+  "should_be": "No other party",
+  "quote": "a tree branch broke off from a tree situated directly above the roadway, and fell into the Waymo AV's lane of travel."
+ },
+ {
+  "key": "30270-13665v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 68,
+  "should_be": "No other party (AV hit an object)",
+  "quote": "a rolling suitcase fell from the SUV's liftgate and onto the roadway in the Waymo AV's lane of travel."
+ },
+ {
+  "key": "30270-14244v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 68,
+  "should_be": "Highway / Freeway or Intersection",
+  "quote": "traveling southwestbound in the right lane of two designated left turn lanes on the [XXX] off-ramp"
+ },
+ {
+  "key": "30270-11215v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 65,
+  "should_be": "Intersection",
+  "quote": "a passenger car stopped in the left lane with its left turn signal activated at the intersection with [XXX]."
+ },
+ {
+  "key": "30270-11413v1",
+  "filed": "Parked",
+  "field": "av_movement",
+  "confidence": 65,
+  "should_be": "Stopped",
+  "quote": "The Waymo was parked in-lane facing east on [XXX] with hazard lights activated to yield to construction blocking the intersection"
+ },
+ {
+  "key": "30270-11422v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 65,
+  "should_be": "No other party",
+  "quote": "the front right tire of the Waymo AV made contact with a small dumbbell in the Waymo AV's lane of travel."
+ },
+ {
+  "key": "30270-11766v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 65,
+  "should_be": "No other party",
+  "quote": "made contact with the pavement at the parking lot entrance"
+ },
+ {
+  "key": "30270-11802v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 65,
+  "should_be": "No other party",
+  "quote": "As the Waymo AV entered the water, the front and undercarriage of the Waymo AV made contact with the water."
+ },
+ {
+  "key": "30270-11992v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 65,
+  "should_be": "Intersection",
+  "quote": "came to a stop for a red light in the designated left turn lane at the intersection"
+ },
+ {
+  "key": "30270-11996v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 65,
+  "should_be": "No other party",
+  "quote": "the Waymo AV traveled through the standing water, which made contact with the front, rear, and bottom"
+ },
+ {
+  "key": "30270-11996v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 65,
+  "should_be": "Intersection",
+  "quote": "proceeding straight through the intersection with [XXX] when it approached standing water"
+ },
+ {
+  "key": "30270-12000v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 65,
+  "should_be": "Parking Lot (on-street parking)",
+  "quote": "The Waymo AV was parked at the curb facing north"
+ },
+ {
+  "key": "30270-13486v1",
+  "filed": "Passenger Car",
+  "field": "crash_partner",
+  "confidence": 65,
+  "should_be": "Animal (bird, hit first)",
+  "quote": "slowed down to a stop while entering the intersection after detecting a collision with a bird in flight"
+ },
+ {
+  "key": "30270-13607v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 65,
+  "should_be": "No other party (object hit)",
+  "quote": "As the Waymo AV proceeded forward the front of the Waymo AV made contact with the traffic cone."
+ },
+ {
+  "key": "30270-13656v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 65,
+  "should_be": "Intersection",
+  "quote": "As the Waymo AV was completing the turn and exiting the intersection, it braked and maneuvered to the right"
+ },
+ {
+  "key": "30270-13982v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 65,
+  "should_be": "No other party (AV hit an object)",
+  "quote": "made contact with a flat wooden object that was laying in the roadway"
+ },
+ {
+  "key": "30270-14004v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 65,
+  "should_be": "Intersection",
+  "quote": "slowed to a stop for a HAWK signal yellow light at the intersection with [XXX]"
+ },
+ {
+  "key": "30270-14008v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 65,
+  "should_be": "Parking Lot (includes on-street parking)",
+  "quote": "The Waymo AV was parked facing north at the curb"
+ },
+ {
+  "key": "30270-14073v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 65,
+  "should_be": "Making Left Turn",
+  "quote": "a heavy truck traveling westbound on [XXX] made a left turn onto southbound [XXX]."
+ },
+ {
+  "key": "30270-14295v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 65,
+  "should_be": "Highway / Freeway (off-ramp), not Street",
+  "quote": "The Waymo AV was stopped facing north in the leftmost lane on the [XXX] off-ramp"
+ },
+ {
+  "key": "30270-13091v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 62,
+  "should_be": "Parking Lot (includes on-street parking)",
+  "quote": "The Waymo AV was parked at the curb facing north on [XXX]."
+ },
+ {
+  "key": "30270-13657v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 62,
+  "should_be": "Parking Lot (includes on-street parking)",
+  "quote": "The Waymo AV was parked at the south curb facing northeast on [XXX]."
+ },
+ {
+  "key": "30270-11195v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 60,
+  "should_be": "No other party",
+  "quote": "the front of the Waymo AV made contact with a fallen utility line hanging across the roadway"
+ },
+ {
+  "key": "30270-11239v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 60,
+  "should_be": "No other party",
+  "quote": "the front of the Waymo AV made contact with a hanging chain separating a section of the parking lot"
+ },
+ {
+  "key": "30270-11275v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 60,
+  "should_be": "No other party (object)",
+  "quote": "made contact with an unattended bicycle that was laying in the roadway"
+ },
+ {
+  "key": "30270-11297v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 60,
+  "should_be": "No other party",
+  "quote": "the front of the Waymo AV made contact with a chain hanging across the entrance"
+ },
+ {
+  "key": "30270-11569v1",
+  "filed": "Proceeding Straight",
+  "field": "av_movement",
+  "confidence": 60,
+  "should_be": "Passing",
+  "quote": "While the Waymo AV was maneuvering around the passenger car on the right"
+ },
+ {
+  "key": "30270-11874v1",
+  "filed": "Proceeding Straight",
+  "field": "other_party_movement",
+  "confidence": 60,
+  "should_be": "Passing",
+  "quote": "approached the Waymo AV from behind, and began to maneuver to the right of the Waymo AV."
+ },
+ {
+  "key": "30270-13160v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 60,
+  "should_be": "No other party",
+  "quote": "was in a collision with the pavement at the parking lot entrance"
+ },
+ {
+  "key": "30270-13243v1",
+  "filed": "Stopped",
+  "field": "av_movement",
+  "confidence": 60,
+  "should_be": "Parked",
+  "quote": "The Waymo AV was parked at the curb with its hazard lights activated for a passenger drop-off"
+ },
+ {
+  "key": "30270-13325v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 60,
+  "should_be": "No other party",
+  "quote": "the undercarriage of the Waymo AV made contact with the sidewalk."
+ },
+ {
+  "key": "30270-13399v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 60,
+  "should_be": "Intersection",
+  "quote": "stopped facing northwest in the leftmost lane on [XXX] for a red light at the intersection with [XXX]"
+ },
+ {
+  "key": "30270-13447v1",
+  "filed": "Other, see Narrative",
+  "field": "other_party_movement",
+  "confidence": 60,
+  "should_be": "No other party (AV hit an object)",
+  "quote": "a hand truck dolly fell from the back of the heavy truck trailer onto the roadway in the Waymo AV's lane of travel"
+ },
+ {
+  "key": "30270-13859v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 57,
+  "should_be": "Parking Lot (includes on-street parking)",
+  "quote": "The Waymo AV was parked facing southeast at the curb on [XXX]."
+ },
+ {
+  "key": "13781-13237v2",
+  "filed": "Making Right Turn",
+  "field": "other_party_movement",
+  "confidence": 55,
+  "should_be": "Proceeding Straight",
+  "quote": "approached the ADS from behind and moved into a gap directly behind the ADS"
+ },
+ {
+  "key": "30270-13194v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 55,
+  "should_be": "Parking Lot (includes on-street parking)",
+  "quote": "The Waymo AV was parked facing east at the south curb on [XXX]."
+ },
+ {
+  "key": "30270-14044v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 55,
+  "should_be": "Intersection",
+  "quote": "came to a stop at the intersection with [XXX] for a red light"
+ },
+ {
+  "key": "30270-13643v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 52,
+  "should_be": "Parking Lot (includes on-street parking)",
+  "quote": "reversed into a vacant space at the curb in between a parked passenger car and a pickup truck."
+ },
+ {
+  "key": "30270-13486v1",
+  "filed": "Stopped",
+  "field": "av_movement",
+  "confidence": 50,
+  "should_be": "Proceeding Straight (before bird strike)",
+  "quote": "The Waymo AV was traveling southbound on [XXX] and proceeding straight at the intersection"
+ },
+ {
+  "key": "30270-13949v1",
+  "filed": "Street",
+  "field": "roadway_type",
+  "confidence": 50,
+  "should_be": "Parking Lot (includes on-street parking)",
+  "quote": "The Waymo AV was parked facing northeast at the curb on [XXX]"
+ }
+]
