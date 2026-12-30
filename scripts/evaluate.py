@@ -25,7 +25,7 @@ def interval(values: np.ndarray, groups: list[str], weights: np.ndarray | None =
     weights = np.ones(len(values)) if weights is None else weights
     top, bottom = np.bincount(index, values), np.bincount(index, weights)
     draws = np.random.default_rng(seed).integers(0, len(names), (ROUNDS, len(names)))
-    return [round(float(x), 4) for x in np.quantile(top[draws].sum(1) / np.maximum(bottom[draws].sum(1), 1e-9), [0.025, 0.975])]
+    return [round(float(x), 6) for x in np.quantile(top[draws].sum(1) / np.maximum(bottom[draws].sum(1), 1e-9), [0.025, 0.975])]
 
 
 def right(answers: list[str], rows: list[dict], field: str) -> np.ndarray:
@@ -62,28 +62,28 @@ def report(marks: dict, sure: dict, test: list[dict]) -> dict:
     full = each["full method"]
     out = {"reports": len(test), "incidents": len(set(groups)), "fields": len(test) * len(CORE), "methods": {}, "gain_of_full_method_over": {}}
     for name, score in each.items():
-        out["methods"][name] = {"all": round(float(score.mean()), 4), "range": interval(score, groups),
-                                **{f: round(float(marks[name][f].mean()), 4) for f in CORE}}
+        out["methods"][name] = {"all": round(float(score.mean()), 6), "range": interval(score, groups),
+                                **{f: round(float(marks[name][f].mean()), 6) for f in CORE}}
         if name != "full method":
-            out["gain_of_full_method_over"][name] = {"points": round(float((full - score).mean()), 4), "range": interval(full - score, groups)}
+            out["gain_of_full_method_over"][name] = {"points": round(float((full - score).mean()), 6), "range": interval(full - score, groups)}
     waymo = np.array([row["entity"].startswith("Waymo") for row in test])
-    out["by_company"] = {label: {"reports": int(mask.sum()), **{name: round(float(each[name][mask].mean()), 4) for name in each}}
+    out["by_company"] = {label: {"reports": int(mask.sum()), **{name: round(float(each[name][mask].mean()), 6) for name in each}}
                          for label, mask in (("Waymo", waymo), ("all others", ~waymo)) if mask.any()}
     p = np.array([sure[f] for f in CORE]).T
     hit = np.array([marks["full method"][f] for f in CORE]).T
     kept = p >= SURE
-    out["sure_answers"] = {"cutoff": SURE, "share_of_fields": round(float(kept.mean()), 4), "right": round(float(hit[kept].mean()), 4),
+    out["sure_answers"] = {"cutoff": SURE, "share_of_fields": round(float(kept.mean()), 6), "right": round(float(hit[kept].mean()), 6),
                            "range": interval((hit * kept).sum(1), groups, kept.sum(1).astype(float))}
     bins = np.minimum((p * 10).astype(int), 9)
     table = [{"from": b / 10, "fields": int((bins == b).sum()), "said": round(float(p[bins == b].mean()), 3), "was": round(float(hit[bins == b].mean()), 3)}
              for b in range(10) if (bins == b).any()]
-    out["calibration"] = {"bins": table, "average_gap": round(sum(r["fields"] * abs(r["said"] - r["was"]) for r in table) / p.size, 4)}
+    out["calibration"] = {"bins": table, "average_gap": round(sum(r["fields"] * abs(r["said"] - r["was"]) for r in table) / p.size, 6)}
     return out
 
 
 def first_version_accepts(old: list[dict], test: list[dict]) -> dict:
     kept = [(item[f]["answer"], row["filed"][f]) for item, row in zip(old, test, strict=True) for f in CORE if item[f]["answer"] != "not stated"]
-    return {"share_of_fields": round(len(kept) / (4 * len(test)), 4), "right": round(sum(a == b for a, b in kept) / len(kept), 4),
+    return {"share_of_fields": round(len(kept) / (4 * len(test)), 6), "right": round(sum(a == b for a, b in kept) / len(kept), 6),
             "differences_listed": sum(a != b for a, b in kept)}
 
 
@@ -96,7 +96,7 @@ def precision(labels: list[dict], checked: list[dict], incident: dict[str, str])
         got = [(key, verdict[key, field]) for key, field in items if (key, field) in verdict]
         hits = np.array([label == "ruled_out" for _, label in got], float)
         return {"read": len(got), "ruled_out": int(hits.sum()), "arguable": sum(l == "arguable" for _, l in got),
-                "fits": sum(l == "fits" for _, l in got), "precision": round(float(hits.mean()), 4),
+                "fits": sum(l == "fits" for _, l in got), "precision": round(float(hits.mean()), 6),
                 "range": interval(hits, [incident[key] for key, _ in got])}
 
     ranked = [(f["key"], f["field"]) for f in flags]
@@ -112,7 +112,7 @@ def precision(labels: list[dict], checked: list[dict], incident: dict[str, str])
 def difference(ours: list, theirs: list, verdict: dict, incident: dict[str, str], seed: int = 0) -> dict:
     """Precision of our list minus theirs. Both lists are redrawn together by whole incident."""
     names = sorted({incident[key] for key, _ in ours + theirs})
-    table = np.zeros((len(names), 4))
+    table = np.zeros((len(names), 6))
     for column, items in ((0, ours), (2, theirs)):
         for key, field in items:
             if (key, field) in verdict:
@@ -120,7 +120,7 @@ def difference(ours: list, theirs: list, verdict: dict, incident: dict[str, str]
     draws = table[np.random.default_rng(seed).integers(0, len(names), (ROUNDS, len(names)))].sum(1)
     gap = draws[:, 0] / draws[:, 1] - draws[:, 2] / draws[:, 3]
     total = table.sum(0)
-    return {"points": round(float(total[0] / total[1] - total[2] / total[3]), 4), "range": [round(float(x), 4) for x in np.quantile(gap, [0.025, 0.975])]}
+    return {"points": round(float(total[0] / total[1] - total[2] / total[3]), 6), "range": [round(float(x), 6) for x in np.quantile(gap, [0.025, 0.975])]}
 
 
 def main() -> None:
