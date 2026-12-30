@@ -1,91 +1,98 @@
+import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import numpy as np
+import pytest
 
-from src.core import Extraction, accuracy, bootstrap_ci, keyword_baseline, majority_values, validate_extraction
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.evaluate import interval
+from scripts.prepare_data import split
+from src import claude_cli, first_version, judge, predict, reader
+from src.data import clean_text, filed_value
 
-
-LABELS = {
-    "crash_partner": {"Passenger Car", "SUV", "not stated"},
-    "roadway_type": {"Street", "Intersection", "not stated"},
-    "other_party_movement": {"Proceeding Straight", "Making Right Turn", "not stated"},
-    "injury_severity": {"Property Damage. No Injured Reported", "Fatality", "not stated"},
-}
-
-
-def test_schema_rejects_extra_keys_and_evidence_is_exact():
-    narrative = "A passenger car was parked on the street."
-    extraction = Extraction(
-        crash_partner="Passenger Car",
-        crash_partner_evidence="passenger car",
-        roadway_type="Street",
-        roadway_type_evidence="street",
-        other_party_movement="not stated",
-        injury_severity="not stated",
-    )
-    report = validate_extraction(extraction, narrative, LABELS)
-    assert report.valid
-    assert Extraction.model_validate_json(extraction.model_dump_json()) == extraction
+STORY = "A passenger car changed lanes into the AV. No injuries were reported."
 
 
-def test_validator_rejects_non_substring_and_bad_label():
-    extraction = Extraction(
-        crash_partner="Truck",
-        crash_partner_evidence="truck",
-        roadway_type="Street",
-        other_party_movement="not stated",
-        injury_severity="not stated",
-    )
-    report = validate_extraction(extraction, "A passenger car was parked.", LABELS)
-    assert not report.valid
-    assert any("outside" in error for error in report.errors)
-    assert any("exact narrative" in error for error in report.errors)
+def claim(**fields):
+    base = {field: ["Unknown", "silent", ""] for field in reader.FIELDS}
+    return reader.check({**base, **fields}, STORY)
 
 
-def test_keyword_baseline_uses_transparent_aliases():
-    extraction = keyword_baseline("An SUV was turning right on the street. No injuries were reported.", LABELS)
-    assert extraction.crash_partner == "SUV"
-    assert extraction.roadway_type == "Street"
-    assert extraction.other_party_movement == "Making Right Turn"
-    assert extraction.injury_severity == "not stated"
+def test_reader_keeps_only_allowed_answers_with_exact_quotes():
+    good = claim(crash_partner=["Passenger Car", "stated", "A passenger car"])["crash_partner"]
+    assert good == {"answer": "Passenger Car", "support": "stated", "quote": "A passenger car"}
+    for bad in (["Passenger Car", "stated", "a red car"], ["Passenger Car", "stated", ""], ["Truck", "stated", "A passenger car"], "junk"):
+        assert claim(crash_partner=bad)["crash_partner"]["support"] == "silent"
 
 
-def test_metric_math_and_ci_are_bounded():
-    predictions = ["a", "b", "a", "a"]
-    gold = ["a", "x", "a", "y"]
-    assert accuracy(predictions, gold) == 0.5
-    low, high = bootstrap_ci(predictions, gold, rounds=200)
-    assert 0 <= low <= high <= 1
+def test_candidates_skip_vague_and_equal_answers():
+    reading = claim(crash_partner=["Passenger Car", "stated", "A passenger car"],
+                    injury_severity=["No Injured Reported", "stated", "No injuries were reported"],
+                    other_party_movement=["Changing Lanes", "stated", "changed lanes"],
+                    towed=["Yes, unclear which", "stated", "changed lanes"])
+    filed = {field: "Unknown" for field in reader.FIELDS}
+    assert judge.candidates(filed, reading) == []
+    filed.update(crash_partner="SUV", injury_severity="Property Damage. No Injured Reported",
+                 other_party_movement="Other, see Narrative", towed="AV only")
+    assert judge.candidates(filed, reading) == ["crash_partner"]
+    assert judge.candidates({**filed, "towed": "Neither"}, reading) == ["crash_partner", "towed"]
 
 
-def test_majority_baseline_and_answered_slot_coverage_math():
-    rows = [
-        {"crash_partner": "Passenger Car", "roadway_type": "Street", "other_party_movement": "Proceeding Straight", "injury_severity": "Property Damage. No Injured Reported"},
-        {"crash_partner": "Passenger Car", "roadway_type": "Street", "other_party_movement": "Making Right Turn", "injury_severity": "Property Damage. No Injured Reported"},
-        {"crash_partner": "SUV", "roadway_type": "Intersection", "other_party_movement": "Proceeding Straight", "injury_severity": "Fatality"},
-    ]
-    majority = majority_values(rows)
-    assert majority["roadway_type"] == "Street"
-    model_predictions = ["Street", "not stated", "Intersection"]
-    answered_indexes = [index for index, value in enumerate(model_predictions) if value != "not stated"]
-    assert len(answered_indexes) / len(rows) == 2 / 3
-    assert accuracy([model_predictions[index] for index in answered_indexes], [rows[index]["roadway_type"] for index in answered_indexes]) == 1.0
-    assert accuracy([majority["roadway_type"] for index in answered_indexes], [rows[index]["roadway_type"] for index in answered_indexes]) == 0.5
+def test_judge_drops_verdicts_without_an_exact_quote(monkeypatch):
+    verdict = {"field": "crash_partner", "verdict": "contradicted", "confidence": 95, "should_be": "Passenger Car", "why": "x"}
+    answers = [{"n": 1, "verdicts": [{**verdict, "quote": "A passenger car"}, {**verdict, "quote": "not there"},
+                                     {**verdict, "field": "towed", "quote": "A passenger car"}]}]
+    monkeypatch.setattr(judge, "ask_all", lambda *a, **k: ([answers], 0.0))
+    found, _ = judge.judge([(STORY, {"crash_partner": "SUV"}, ["crash_partner"])], "m", Path("."))
+    assert [v["quote"] for v in found[0]] == ["A passenger car"]
 
 
-def test_answer_requires_quote():
-    for quote in ("", " ", "SUV"):
-        prediction = Extraction(crash_partner="SUV", crash_partner_evidence=quote,
-                                roadway_type="Street", roadway_type_evidence="street",
-                                other_party_movement="not stated", injury_severity="not stated")
-        report = validate_extraction(prediction, "A street.", LABELS)
-        assert not report.valid
-        assert report.checked["crash_partner"] == "not stated"
-        assert report.checked["roadway_type"] == "Street"
+def test_new_reports_share_nothing_with_past_files():
+    row = lambda report, incident: {"report_id": report, "incident_id": incident}
+    out = split([row("a", "1")], [row("b", "2")], [row("a", "9"), row("c", "1"), row("d", "2"), row("30610-17771", "7"), row("e", "5")])
+    assert [(r["report_id"], r["split"]) for r in out] == [("a", "past"), ("e", "new")]
 
 
-def test_abstentions_miss_even_on_blank_filings():
-    predictions = ["not stated", "Street"]
-    assert accuracy(predictions, predictions) == 0.5
-    assert bootstrap_ci(["not stated"], ["not stated"]) == (0, 0)
+def item(text, answer, filed):
+    return {"narrative": text, "reading": {"f": {"answer": answer, "support": "stated", "quote": "x"}}, "filed": {"f": filed}}
+
+
+def test_prediction_never_uses_the_test_filing_and_can_name_an_unseen_answer():
+    past = [item("one car hit", "Car", "Car"), item("one van hit", "Van", "Van")] * 20
+    ask = [item("one car hit", "Car", "Car"), item("one bus hit", "Bus", "Bus")]
+    answers, sure = predict.fit_predict(past, ask, "f", pool=0.9)
+    hidden = [{**row, "filed": {"f": "wrong"}} for row in ask]
+    assert (answers, sure) == predict.fit_predict(past, hidden, "f", pool=0.9)
+    assert answers == ["Car", "Bus"]
+
+
+def test_interval_draws_whole_incidents():
+    same = interval(np.array([1.0, 0.0] * 50), ["one"] * 100)
+    assert same == [0.5, 0.5]
+    low, high = interval(np.array([1.0, 0.0] * 50), [str(i) for i in range(100)])
+    assert low < 0.5 < high
+
+
+def test_text_repair_and_filed_scale():
+    assert clean_text("the AV\u00e2\u0080\u0099s  door\u00c2\u00a0shut") == "the AV\u2019s door shut"
+    assert filed_value("other_party_movement", " ") == "No other party"
+    assert filed_value("towed", "Yes Subject Vehicle, Yes Crash Partner") == "Both"
+
+
+def test_cli_answers_must_cover_every_row(monkeypatch, tmp_path):
+    reply = json.dumps({"result": '[{"n": 1}]', "total_cost_usd": 0.01})
+    monkeypatch.setattr(claude_cli.subprocess, "run", lambda *a, **k: claude_cli.subprocess.CompletedProcess([], 0, reply, ""))
+    assert claude_cli.ask("p", "s", "m", tmp_path, [1]) == ([{"n": 1}], 0.01)
+    with pytest.raises(RuntimeError):
+        claude_cli.ask("another prompt", "s", "m", tmp_path, [1, 2])
+    with pytest.raises(RuntimeError):
+        claude_cli.parse_envelope('{"is_error": true, "result": "[]"}')
+
+
+def test_first_version_needs_label_and_quote():
+    labels = {field: ["Passenger Car"] for field in first_version.FIELDS}
+    out = first_version.accept({"crash_partner": "Passenger Car", "crash_partner_evidence": "A passenger car",
+                                "roadway_type": "Passenger Car", "roadway_type_evidence": "missing"}, STORY, labels)
+    assert out["crash_partner"]["answer"] == "Passenger Car" and out["roadway_type"]["answer"] == "not stated"

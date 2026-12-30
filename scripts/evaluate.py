@@ -1,160 +1,134 @@
+"""Score every method on the new reports from saved answers. No model calls, no network."""
 from __future__ import annotations
 
-import csv
 import json
 import sys
+from collections import Counter
 from pathlib import Path
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.core import FIELD_NAMES, Extraction, accuracy, bootstrap_ci, majority_values, validate_extraction
+from src.data import CORE, read_rows
+from src.predict import fit_predict
+
+DATA = ROOT / "data/processed"
+SURE = 0.90  # fixed on development months, see PLAN.md
+ROUNDS = 10_000
 
 
-def load_results(path, rows):
-    items = json.loads(path.read_text())
-    results = {item["id"]: item for item in items}
-    if not rows or len(items) != len(rows) or len(results) != len(rows) or results.keys() != {row["id"] for row in rows}:
-        raise ValueError(f"{path.name}: expected unique IDs matching all evaluation rows")
-    return results
+def interval(values: np.ndarray, groups: list[str], weights: np.ndarray | None = None, seed: int = 0) -> list[float]:
+    """95% range of sum(values)/sum(weights), drawing whole incidents with replacement."""
+    names = {name: i for i, name in enumerate(dict.fromkeys(groups))}
+    index = np.array([names[g] for g in groups])
+    weights = np.ones(len(values)) if weights is None else weights
+    top, bottom = np.bincount(index, values), np.bincount(index, weights)
+    draws = np.random.default_rng(seed).integers(0, len(names), (ROUNDS, len(names)))
+    return [round(float(x), 4) for x in np.quantile(top[draws].sum(1) / np.maximum(bottom[draws].sum(1), 1e-9), [0.025, 0.975])]
 
 
-def checked_results(processed, rows):
-    model = load_results(processed / "model_results.json", rows)
-    labels = json.loads((processed / "labels.json").read_text())["allowed"]
-    allowed = {field: set(values) for field, values in labels.items()}
-    for row in rows:
-        item = model[row["id"]]
-        raw = Extraction.model_validate(item["prediction"])
-        report = validate_extraction(raw, row["narrative"], allowed)
-        item.update(raw=raw.model_dump(), prediction=report.checked, valid=report.valid)
-    return model
+def right(answers: list[str], rows: list[dict], field: str) -> np.ndarray:
+    return np.array([a == row["filed"][field] for a, row in zip(answers, rows, strict=True)], float)
+
+
+def methods(train: list[dict], test: list[dict], old: list[dict]) -> tuple[dict, dict]:
+    """Per method, one right/wrong mark per report and field. Also the full method's probabilities."""
+    marks: dict[str, dict[str, np.ndarray]] = {}
+    sure = {}
+    variants = {
+        "words only": dict(use_reading=False, pool=0),
+        "without the story's words": dict(use_words=False),
+        "without the track record": dict(pool=0),
+    }
+    for field in CORE:
+        common = Counter(row["filed"][field] for row in train).most_common(1)[0][0]
+        answers = {"most common answer": [common] * len(test)}
+        # A blank filing counts as right for the first version when it skipped the field.
+        answers["first version"] = ["No other party" if field == "other_party_movement" and item[field]["answer"] == "not stated"
+                                    else item[field]["answer"] for item in old]
+        answers["reader alone"] = [row["reading"][field]["answer"] for row in test]
+        for name, options in variants.items():
+            answers[name] = fit_predict(train, test, field, **options)[0]
+        answers["full method"], sure[field] = fit_predict(train, test, field)
+        for name, given in answers.items():
+            marks.setdefault(name, {})[field] = right(given, test, field)
+    return marks, sure
+
+
+def report(marks: dict, sure: dict, test: list[dict]) -> dict:
+    groups = [row["incident_id"] for row in test]
+    each = {name: np.mean([fields[f] for f in CORE], axis=0) for name, fields in marks.items()}
+    full = each["full method"]
+    out = {"reports": len(test), "incidents": len(set(groups)), "fields": len(test) * len(CORE), "methods": {}, "gain_of_full_method_over": {}}
+    for name, score in each.items():
+        out["methods"][name] = {"all": round(float(score.mean()), 4), "range": interval(score, groups),
+                                **{f: round(float(marks[name][f].mean()), 4) for f in CORE}}
+        if name != "full method":
+            out["gain_of_full_method_over"][name] = {"points": round(float((full - score).mean()), 4), "range": interval(full - score, groups)}
+    waymo = np.array([row["entity"].startswith("Waymo") for row in test])
+    out["by_company"] = {label: {"reports": int(mask.sum()), **{name: round(float(each[name][mask].mean()), 4) for name in each}}
+                         for label, mask in (("Waymo", waymo), ("all others", ~waymo)) if mask.any()}
+    p = np.array([sure[f] for f in CORE]).T
+    hit = np.array([marks["full method"][f] for f in CORE]).T
+    kept = p >= SURE
+    out["sure_answers"] = {"cutoff": SURE, "share_of_fields": round(float(kept.mean()), 4), "right": round(float(hit[kept].mean()), 4),
+                           "range": interval((hit * kept).sum(1), groups, kept.sum(1).astype(float))}
+    bins = np.minimum((p * 10).astype(int), 9)
+    table = [{"from": b / 10, "fields": int((bins == b).sum()), "said": round(float(p[bins == b].mean()), 3), "was": round(float(hit[bins == b].mean()), 3)}
+             for b in range(10) if (bins == b).any()]
+    out["calibration"] = {"bins": table, "average_gap": round(sum(r["fields"] * abs(r["said"] - r["was"]) for r in table) / p.size, 4)}
+    return out
+
+
+def first_version_accepts(old: list[dict], test: list[dict]) -> dict:
+    kept = [(item[f]["answer"], row["filed"][f]) for item, row in zip(old, test, strict=True) for f in CORE if item[f]["answer"] != "not stated"]
+    return {"share_of_fields": round(len(kept) / (4 * len(test)), 4), "right": round(sum(a == b for a, b in kept) / len(kept), 4),
+            "differences_listed": sum(a != b for a, b in kept)}
+
+
+def precision(labels: list[dict], checked: list[dict], incident: dict[str, str]) -> dict:
+    """labels: blind second reading of single claims. ruled_out means the story cannot fit the filed answer."""
+    verdict = {(x["key"], x["field"]): x["label"] for x in labels}
+    flags = [f for f in checked if f["verdict"] == "contradicted"]
+
+    def share(items: list[tuple[str, str]]) -> dict:
+        got = [(key, verdict[key, field]) for key, field in items if (key, field) in verdict]
+        hits = np.array([label == "ruled_out" for _, label in got], float)
+        return {"read": len(got), "ruled_out": int(hits.sum()), "arguable": sum(l == "arguable" for _, l in got),
+                "fits": sum(l == "fits" for _, l in got), "precision": round(float(hits.mean()), 4),
+                "range": interval(hits, [incident[key] for key, _ in got])}
+
+    ranked = [(f["key"], f["field"]) for f in flags]
+    out = {"flags": len(flags), "reports_flagged": len({k for k, _ in ranked}), "all_flags": share(ranked)}
+    for n in (25, 50):
+        out[f"top_{n}"] = share(ranked[:n])
+    for source in ("first version list", "not flagged"):
+        out[source] = share([(x["key"], x["field"]) for x in labels if source in x["sources"]])
+    return out
 
 
 def main() -> None:
-    processed = ROOT / "data/processed"
-    rows = json.loads((processed / "eval_rows.json").read_text())
-    baseline = load_results(processed / "baseline_results.json", rows)
-    model = checked_results(processed, rows)
-    with (processed / "majority.csv").open() as source:
-        earlier = list(csv.DictReader(source))
-    if not earlier or {r["report_id"] for r in earlier}.intersection(row["report_id"] for row in rows):
-        raise ValueError("Expected separate earlier filings for the majority baseline")
-    majority = majority_values(earlier)
-    scored = []
-    for row in rows:
-        item = model[row["id"]]
-        keyword = baseline[row["id"]]
-        if not keyword["valid"]:
-            raise ValueError(f"Invalid baseline for {row['id']}")
-        scored.append({**row, "model": item["prediction"], "raw": item["raw"], "model_valid": item["valid"], "baseline": keyword["prediction"]})
-
-    total_slots = len(scored) * len(FIELD_NAMES)
-    metrics = {
-        "rows": len(rows),
-        "model_rows": len(scored),
-        "fields": {},
-        "evidence_exact_rate": 0.0,
-        "abstention_rate": 0.0,
-        "coverage": 0.0,
-        "non_abstained_accuracy": 0.0,
-        "answered_slot_accuracy": {"model": 0.0, "majority": 0.0, "keyword": 0.0},
-        "answered_slot_count": 0,
-        "answered_slot_total": total_slots,
-    }
-    model_all_scores = []
-    keyword_all_scores = []
-    majority_all_scores = []
-    answered_scores = {"model": [], "majority": [], "keyword": []}
-    evidence_total = evidence_exact = 0
-    non_abstained_total = 0
-
-    for field in FIELD_NAMES:
-        model_predictions = [row["model"][field] for row in scored]
-        keyword_predictions = [row["baseline"][field] for row in scored]
-        gold = [row[field] for row in scored]
-        majority_predictions = [majority[field]] * len(scored)
-        answered_indexes = [index for index, prediction in enumerate(model_predictions) if prediction != "not stated"]
-        answered_gold = [gold[index] for index in answered_indexes]
-        model_answered = [model_predictions[index] for index in answered_indexes]
-        keyword_answered = [keyword_predictions[index] for index in answered_indexes]
-        majority_answered = [majority_predictions[index] for index in answered_indexes]
-        model_all_accuracy = accuracy(model_predictions, gold)
-        keyword_all_accuracy = accuracy(keyword_predictions, gold)
-        majority_all_accuracy = accuracy(majority_predictions, gold)
-        answered_accuracies = {
-            "model": accuracy(model_answered, answered_gold),
-            "majority": accuracy(majority_answered, answered_gold),
-            "keyword": accuracy(keyword_answered, answered_gold),
-        }
-        ci_low, ci_high = bootstrap_ci(model_predictions, gold)
-        metrics["fields"][field] = {
-            "majority_value": majority[field],
-            "answered_slots": len(answered_indexes),
-            "coverage": {
-                "model": len(answered_indexes) / len(scored) if scored else 0.0,
-                "majority": 1.0 if scored else 0.0,
-                "keyword": sum(prediction != "not stated" for prediction in keyword_predictions) / len(scored) if scored else 0.0,
-            },
-            "answered_slot_accuracy": answered_accuracies,
-            "all_rows_accuracy": {
-                "model": model_all_accuracy,
-                "majority": majority_all_accuracy,
-                "keyword": keyword_all_accuracy,
-            },
-            "model_accuracy": model_all_accuracy,
-            "baseline_accuracy": keyword_all_accuracy,
-            "ci95": [ci_low, ci_high],
-        }
-        model_all_scores.append(model_all_accuracy)
-        keyword_all_scores.append(keyword_all_accuracy)
-        majority_all_scores.append(majority_all_accuracy)
-        for name, value in answered_accuracies.items():
-            answered_scores[name].append((value, len(answered_indexes)))
-        non_abstained_total += len(answered_indexes)
-        for row in scored:
-            if row["raw"][field] != "not stated":
-                evidence = row["raw"][f"{field}_evidence"]
-                evidence_total += 1
-                evidence_exact += int(bool(evidence.strip()) and evidence in row["narrative"])
-
-    metrics["macro_accuracy"] = sum(model_all_scores) / len(model_all_scores) if model_all_scores else 0.0
-    metrics["keyword_macro_accuracy"] = sum(keyword_all_scores) / len(keyword_all_scores) if keyword_all_scores else 0.0
-    metrics["majority_macro_accuracy"] = sum(majority_all_scores) / len(majority_all_scores) if majority_all_scores else 0.0
-    metrics["baseline_macro_accuracy"] = metrics["keyword_macro_accuracy"]
-    metrics["evidence_exact_rate"] = evidence_exact / evidence_total if evidence_total else 0.0
-    metrics["attempts"] = evidence_total
-    metrics["exact_quotes"] = evidence_exact
-    metrics["abstention_rate"] = 1 - evidence_total / total_slots
-    metrics["coverage"] = non_abstained_total / total_slots
-    metrics["answered_slot_count"] = non_abstained_total
-    for name in metrics["answered_slot_accuracy"]:
-        correct = sum(value * count for value, count in answered_scores[name])
-        metrics["answered_slot_accuracy"][name] = correct / non_abstained_total if non_abstained_total else 0.0
-    metrics["valid_output_rate"] = sum(int(row["model_valid"]) for row in scored) / len(scored) if scored else 0.0
-    metrics["non_abstained_accuracy"] = metrics["answered_slot_accuracy"]["model"]
-    (processed / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
-    print(f"model_rows={len(scored)}")
-    print(f"answered_slots={non_abstained_total}/{total_slots}")
-    print(f"model_answered_accuracy={metrics['answered_slot_accuracy']['model']:.6f}")
-    print(f"majority_answered_accuracy={metrics['answered_slot_accuracy']['majority']:.6f}")
-    print(f"keyword_answered_accuracy={metrics['answered_slot_accuracy']['keyword']:.6f}")
-    print(f"macro_accuracy={metrics['macro_accuracy']:.6f}")
-    print(f"keyword_macro_accuracy={metrics['keyword_macro_accuracy']:.6f}")
-    print(f"majority_macro_accuracy={metrics['majority_macro_accuracy']:.6f}")
-    print(f"evidence_exact_rate={metrics['evidence_exact_rate']:.6f}")
-    print(f"abstention_rate={metrics['abstention_rate']:.6f}")
-    print(f"valid_output_rate={metrics['valid_output_rate']:.6f}")
-    for field in FIELD_NAMES:
-        item = metrics["fields"][field]
-        print(
-            f"field={field} coverage={item['coverage']['model']:.6f} "
-            f"answered_model={item['answered_slot_accuracy']['model']:.6f} "
-            f"answered_majority={item['answered_slot_accuracy']['majority']:.6f} "
-            f"answered_keyword={item['answered_slot_accuracy']['keyword']:.6f} "
-            f"all_model={item['all_rows_accuracy']['model']:.6f} "
-            f"all_majority={item['all_rows_accuracy']['majority']:.6f} "
-            f"all_keyword={item['all_rows_accuracy']['keyword']:.6f}"
-        )
+    rows = read_rows(DATA / "reports.jsonl.gz")
+    reading = {x["key"]: x["reading"] for name in ("past", "new") for x in read_rows(DATA / f"readings_{name}.jsonl.gz")}
+    rows = [{**row, "reading": reading[row["key"]]} for row in rows]
+    train, test = ([row for row in rows if row["split"] == name] for name in ("past", "new"))
+    old = [x["answers"] for x in read_rows(DATA / "first_version_new.jsonl.gz")]
+    metrics = {"filing_match": report(*methods(train, test, old), test), "first_version_accepted": first_version_accepts(old, test)}
+    claims = [c for row in test for c in row["reading"].values()]
+    quoted = [c for c in claims if c["support"] != "silent"]
+    metrics["reader"] = {"answers": len(claims), "with_exact_quote": len(quoted)}
+    checked = json.loads((DATA / "audit_new.json").read_text())
+    if (DATA / "second_reading.json").exists():
+        labels = json.loads((DATA / "second_reading.json").read_text())["claims"]
+        metrics["flags"] = precision(labels, checked, {row["key"]: row["incident_id"] for row in test})
+    planted = json.loads((DATA / "planted_new.json").read_text())
+    by_field = {f: [p["caught"] for p in planted if p["field"] == f] for f in sorted({p["field"] for p in planted})}
+    metrics["planted_errors"] = {"planted": len(planted), "caught": sum(p["caught"] for p in planted),
+                                 "by_field": {f: [sum(v), len(v)] for f, v in by_field.items()}}
+    metrics["listed_cost_usd"] = json.loads((DATA / "costs.json").read_text())
+    (DATA / "metrics.json").write_text(json.dumps(metrics, indent=1) + "\n")
+    print(json.dumps(metrics, indent=1))
 
 
 if __name__ == "__main__":
