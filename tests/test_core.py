@@ -144,3 +144,10 @@ def test_first_version_needs_label_and_quote():
     out = first_version.accept({"crash_partner": "Passenger Car", "crash_partner_evidence": "A passenger car",
                                 "roadway_type": "Passenger Car", "roadway_type_evidence": "missing"}, STORY, labels)
     assert out["crash_partner"]["answer"] == "Passenger Car" and out["roadway_type"]["answer"] == "not stated"
+
+
+def test_spreadsheet_never_sees_a_formula():
+    for bad in ("=1+1", "\t=1+1", "\n@x", "\u00a0+1"):
+        assert audit_file.as_text(bad) == "'" + bad
+    for fine in ("", "a=b", 3, None):
+        assert audit_file.as_text(fine) == fine

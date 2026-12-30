@@ -17,6 +17,11 @@ from src.data import latest, load
 COLUMNS = ("score", "key", "entity", "field", "filed", "should_be", "quote", "why", "defence", "narrative")
 
 
+def as_text(value):
+    """A leading = + - @, also after blanks, would run as a formula in a spreadsheet."""
+    return "'" + value if isinstance(value, str) and value.strip().startswith(tuple("=+-@")) else value
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("reports", type=Path)
@@ -32,8 +37,7 @@ def main() -> None:
     with args.review.open("w", newline="") as output:
         writer = csv.DictWriter(output, COLUMNS, extrasaction="ignore")
         writer.writeheader()
-        # A leading = + - @ would run as a formula in a spreadsheet.
-        writer.writerows({k: "'" + v if isinstance(v, str) and v[:1] in "=+-@" else v for k, v in row.items() if k in COLUMNS} for row in flags)
+        writer.writerows({k: as_text(v) for k, v in row.items() if k in COLUMNS} for row in flags)
     print(f"reports={len(rows)} flags={len(flags)} listed_cost_usd={cost:.2f}")
 
 
