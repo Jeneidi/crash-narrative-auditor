@@ -1,0 +1,1642 @@
+{
+ "metrics": {
+  "filing_match": {
+   "reports": 513,
+   "incidents": 508,
+   "fields": 2052,
+   "methods": {
+    "most common answer": {
+     "all": 0.4907,
+     "range": [
+      0.4706,
+      0.5107
+     ],
+     "crash_partner": 0.2671,
+     "roadway_type": 0.5867,
+     "other_party_movement": 0.2593,
+     "injury_severity": 0.8499
+    },
+    "first version": {
+     "all": 0.5317,
+     "range": [
+      0.5142,
+      0.5492
+     ],
+     "crash_partner": 0.9142,
+     "roadway_type": 0.4055,
+     "other_party_movement": 0.6569,
+     "injury_severity": 0.1501
+    },
+    "reader alone": {
+     "all": 0.7588,
+     "range": [
+      0.7393,
+      0.7774
+     ],
+     "crash_partner": 0.9259,
+     "roadway_type": 0.7037,
+     "other_party_movement": 0.7135,
+     "injury_severity": 0.692
+    },
+    "words only": {
+     "all": 0.7895,
+     "range": [
+      0.7689,
+      0.8093
+     ],
+     "crash_partner": 0.8441,
+     "roadway_type": 0.729,
+     "other_party_movement": 0.6725,
+     "injury_severity": 0.9123
+    },
+    "without the story's words": {
+     "all": 0.8314,
+     "range": [
+      0.8131,
+      0.8488
+     ],
+     "crash_partner": 0.9123,
+     "roadway_type": 0.7641,
+     "other_party_movement": 0.7057,
+     "injury_severity": 0.9435
+    },
+    "without the track record": {
+     "all": 0.8484,
+     "range": [
+      0.8312,
+      0.8658
+     ],
+     "crash_partner": 0.9162,
+     "roadway_type": 0.7973,
+     "other_party_movement": 0.7349,
+     "injury_severity": 0.9454
+    },
+    "full method": {
+     "all": 0.8499,
+     "range": [
+      0.8327,
+      0.867
+     ],
+     "crash_partner": 0.922,
+     "roadway_type": 0.7895,
+     "other_party_movement": 0.7368,
+     "injury_severity": 0.9513
+    }
+   },
+   "gain_of_full_method_over": {
+    "most common answer": {
+     "points": 0.3592,
+     "range": [
+      0.3372,
+      0.3816
+     ]
+    },
+    "first version": {
+     "points": 0.3182,
+     "range": [
+      0.2971,
+      0.339
+     ]
+    },
+    "reader alone": {
+     "points": 0.0911,
+     "range": [
+      0.0719,
+      0.1104
+     ]
+    },
+    "words only": {
+     "points": 0.0604,
+     "range": [
+      0.0438,
+      0.0771
+     ]
+    },
+    "without the story's words": {
+     "points": 0.0185,
+     "range": [
+      0.0097,
+      0.0279
+     ]
+    },
+    "without the track record": {
+     "points": 0.0015,
+     "range": [
+      -0.0049,
+      0.0078
+     ]
+    }
+   },
+   "by_company": {
+    "Waymo": {
+     "reports": 399,
+     "most common answer": 0.5175,
+     "first version": 0.5326,
+     "reader alone": 0.7644,
+     "words only": 0.8233,
+     "without the story's words": 0.8452,
+     "without the track record": 0.8647,
+     "full method": 0.8634
+    },
+    "all others": {
+     "reports": 114,
+     "most common answer": 0.3969,
+     "first version": 0.5285,
+     "reader alone": 0.739,
+     "words only": 0.6711,
+     "without the story's words": 0.7829,
+     "without the track record": 0.7917,
+     "full method": 0.8026
+    }
+   },
+   "sure_answers": {
+    "cutoff": 0.9,
+    "share_of_fields": 0.6793,
+    "right": 0.9512,
+    "range": [
+     0.9391,
+     0.9625
+    ]
+   },
+   "calibration": {
+    "bins": [
+     {
+      "from": 0.2,
+      "fields": 5,
+      "said": 0.271,
+      "was": 0.4
+     },
+     {
+      "from": 0.3,
+      "fields": 19,
+      "said": 0.357,
+      "was": 0.316
+     },
+     {
+      "from": 0.4,
+      "fields": 27,
+      "said": 0.454,
+      "was": 0.519
+     },
+     {
+      "from": 0.5,
+      "fields": 93,
+      "said": 0.546,
+      "was": 0.462
+     },
+     {
+      "from": 0.6,
+      "fields": 107,
+      "said": 0.648,
+      "was": 0.514
+     },
+     {
+      "from": 0.7,
+      "fields": 149,
+      "said": 0.752,
+      "was": 0.611
+     },
+     {
+      "from": 0.8,
+      "fields": 258,
+      "said": 0.857,
+      "was": 0.802
+     },
+     {
+      "from": 0.9,
+      "fields": 1394,
+      "said": 0.97,
+      "was": 0.951
+     }
+    ],
+    "average_gap": 0.0424
+   }
+  },
+  "first_version_accepted": {
+   "share_of_fields": 0.6442,
+   "right": 0.7799,
+   "differences_listed": 291
+  },
+  "reader": {
+   "answers": 4104,
+   "with_exact_quote": 3537
+  },
+  "flags": {
+   "flags": 37,
+   "reports_flagged": 34,
+   "all_flags": {
+    "read": 37,
+    "ruled_out": 28,
+    "arguable": 9,
+    "fits": 0,
+    "precision": 0.7568,
+    "range": [
+     0.6111,
+     0.8889
+    ]
+   },
+   "top_25": {
+    "read": 25,
+    "ruled_out": 24,
+    "arguable": 1,
+    "fits": 0,
+    "precision": 0.96,
+    "range": [
+     0.8696,
+     1.0
+    ]
+   },
+   "top_50": {
+    "read": 37,
+    "ruled_out": 28,
+    "arguable": 9,
+    "fits": 0,
+    "precision": 0.7568,
+    "range": [
+     0.6111,
+     0.8889
+    ]
+   },
+   "first version list": {
+    "read": 50,
+    "ruled_out": 4,
+    "arguable": 17,
+    "fits": 29,
+    "precision": 0.08,
+    "range": [
+     0.0196,
+     0.1633
+    ]
+   },
+   "not flagged": {
+    "read": 30,
+    "ruled_out": 0,
+    "arguable": 12,
+    "fits": 18,
+    "precision": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ]
+   },
+   "gain_over_first_version_list": {
+    "points": 0.6768,
+    "range": [
+     0.5179,
+     0.8192
+    ]
+   }
+  },
+  "planted_errors": {
+   "planted": 150,
+   "caught": 96,
+   "by_field": {
+    "crash_partner": [
+     37,
+     37
+    ],
+    "injury_severity": [
+     10,
+     37
+    ],
+    "other_party_movement": [
+     33,
+     42
+    ],
+    "towed": [
+     16,
+     34
+    ]
+   }
+  },
+  "listed_cost_usd": {
+   "read_past": 1.4406,
+   "read_new": 0.5201,
+   "audit_new": 1.4492,
+   "first_version_new": 0.4247,
+   "audit_planted": 1.1451
+  }
+ },
+ "flags": [
+  {
+   "question": "AV's automated driving system engaged at the crash or in the 30 seconds before it",
+   "company": "Waymo LLC",
+   "report_id": "30270-17483",
+   "submitted": "NOV-2026",
+   "story": "On October [XXX], 2026 at 2:00 AM PDT, a Waymo Autonomous Vehicle (\"Waymo AV\") operating in San Diego, California was in a collision involving a speed bump in a parking lot driveway on [XXX] near [XXX]. The Waymo AV was traveling westbound in a parking lot driveway on [XXX] when it approached a speed bump across the driveway. As the Waymo AV proceeded over the speed bump, the undercarriage of the Waymo AV made contact with the speed bump. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode, and a test driver was present in the driver's seating position. The Waymo AV sustained damage. Waymo is reporting this crash under Request No. 2 of Standing General Order 2021-01. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Not engaged",
+   "should_be": "Engaged",
+   "quote": "At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode",
+   "why": "The narrative states outright that the automated driving system was engaged at impact.",
+   "defence": "none",
+   "score": 97.0
+  },
+  {
+   "question": "What the AV hit or was hit by",
+   "company": "Waymo LLC",
+   "report_id": "30270-17432",
+   "submitted": "NOV-2026",
+   "story": "On October [XXX], 2026 at 7:17 PM MST, a Waymo Autonomous Vehicle a (\"Waymo AV\") operating in Phoenix, Arizona was in a collision involving a passenger car on [XXX] at [XXX]. The Waymo AV was traveling southbound in the second lane from the left on [XXX], slowing to yield to a queue of traffic stopped for an active HAWK pedestrian beacon at the intersection with [XXX]. As traffic ahead advanced, the Waymo AV proceeded forward and came to a stop before entering the intersection to yield to the flashing red signal. While the Waymo AV was stopped, a passenger car traveling southbound in the same lane approached the Waymo AV from behind, and the front of the passenger car made contact with the rear of the stationary Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. Waymo is reporting this crash under Request No. 2 of Standing General Order 2021-01. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Heavy Truck",
+   "should_be": "Passenger Car",
+   "quote": "the front of the passenger car made contact with the rear of the stationary Waymo AV",
+   "why": "The AV was hit by a passenger car, and no heavy truck is described.",
+   "defence": "none",
+   "score": 96.0
+  },
+  {
+   "question": "What the AV hit or was hit by",
+   "company": "Waymo LLC",
+   "report_id": "30270-16915",
+   "submitted": "OCT-2026",
+   "story": "On September [XXX], 2026 at 10:32 PM CDT a Waymo Autonomous Vehicle a (\"Waymo AV\") operating in Austin, Texas was in a collision involving a pickup truck on [XXX] near [XXX]. The Waymo AV was traveling northwestbound on [XXX] when it began slowing to yield to an animal standing on the right side of the roadway, near the north curb, in the Waymo AV's lane of travel. As the Waymo AV was slowing, a pickup truck traveling northwestbound in the same lane approached the Waymo AV from behind, and as the Waymo AV came to a stop, the front of the pickup truck made contact with the rear of the Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. Both vehicles sustained damage. An occupant of the pickup truck alleged an unknown injury. Waymo is reporting this crash under Request No. 2 of Standing General Order 2021-01. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "SUV",
+   "should_be": "Pickup truck",
+   "quote": "the front of the pickup truck made contact with the rear of the Waymo AV",
+   "why": "The only vehicle that hit the AV was a pickup truck, not an SUV.",
+   "defence": "none",
+   "score": 95.1
+  },
+  {
+   "question": "What the AV was doing before the crash",
+   "company": "Waymo LLC",
+   "report_id": "30270-17432",
+   "submitted": "NOV-2026",
+   "story": "On October [XXX], 2026 at 7:17 PM MST, a Waymo Autonomous Vehicle a (\"Waymo AV\") operating in Phoenix, Arizona was in a collision involving a passenger car on [XXX] at [XXX]. The Waymo AV was traveling southbound in the second lane from the left on [XXX], slowing to yield to a queue of traffic stopped for an active HAWK pedestrian beacon at the intersection with [XXX]. As traffic ahead advanced, the Waymo AV proceeded forward and came to a stop before entering the intersection to yield to the flashing red signal. While the Waymo AV was stopped, a passenger car traveling southbound in the same lane approached the Waymo AV from behind, and the front of the passenger car made contact with the rear of the stationary Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. Waymo is reporting this crash under Request No. 2 of Standing General Order 2021-01. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Making Left Turn",
+   "should_be": "Stopped",
+   "quote": "While the Waymo AV was stopped, a passenger car traveling southbound in the same lane approached",
+   "why": "The AV was travelling south and then stopped at a flashing red signal, with no left turn described.",
+   "defence": "none",
+   "score": 95.1
+  },
+  {
+   "question": "What the other party was doing before the crash",
+   "company": "Waymo LLC",
+   "report_id": "30270-17432",
+   "submitted": "NOV-2026",
+   "story": "On October [XXX], 2026 at 7:17 PM MST, a Waymo Autonomous Vehicle a (\"Waymo AV\") operating in Phoenix, Arizona was in a collision involving a passenger car on [XXX] at [XXX]. The Waymo AV was traveling southbound in the second lane from the left on [XXX], slowing to yield to a queue of traffic stopped for an active HAWK pedestrian beacon at the intersection with [XXX]. As traffic ahead advanced, the Waymo AV proceeded forward and came to a stop before entering the intersection to yield to the flashing red signal. While the Waymo AV was stopped, a passenger car traveling southbound in the same lane approached the Waymo AV from behind, and the front of the passenger car made contact with the rear of the stationary Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. Waymo is reporting this crash under Request No. 2 of Standing General Order 2021-01. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Making Left Turn",
+   "should_be": "Proceeding Straight",
+   "quote": "a passenger car traveling southbound in the same lane approached the Waymo AV from behind",
+   "why": "The car was travelling in the same lane, with no left turn described.",
+   "defence": "none",
+   "score": 94.1
+  },
+  {
+   "question": "AV's automated driving system engaged at the crash or in the 30 seconds before it",
+   "company": "Stack AV",
+   "report_id": "34952-16883",
+   "submitted": "SEP-2026",
+   "story": "On September [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION], 2026, a Stack AV tractor was traveling westbound on [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION] in autonomous mode in the right-most lane. Another tractor-trailer merged from the left-most lane into the Stack AV tractor's lane, resulting in the other trailer making contact with the left front side of the Stack tractor. The driver of the Stack AV tractor disengaged the Stack AV tractors ADS just before the other vehicles trailer made contact with the Stack AV tractor. No injuries were reported. The Stack AV tractor came to a stop at the scene, and necessary information was exchanged. Law enforcement were contacted and responded to the scene. The Stack AV tractor was subsequently towed.",
+   "second_reading": "ruled_out",
+   "filed": "Not engaged",
+   "should_be": "Engaged",
+   "quote": "The driver of the Stack AV tractor disengaged the Stack AV tractors ADS just before the other vehicles trailer made contact",
+   "why": "The system was engaged within 30 seconds before the crash, which counts as engaged.",
+   "defence": "none",
+   "score": 94.1
+  },
+  {
+   "question": "What the AV was doing before the crash",
+   "company": "Waymo LLC",
+   "report_id": "30270-16654",
+   "submitted": "SEP-2026",
+   "story": "On September [XXX], 2026 at 10:12 PM CDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Houston, Texas was in a collision involving raised pavement at the entrance to a parking lot on [XXX] near [XXX]. The Waymo AV was traveling southbound on [XXX] when it initiated a left turn into a parking lot entrance on the left side of the roadway. As the Waymo AV was completing the left turn into the entrance of the parking lot, the undercarriage of the Waymo AV made contact with raised pavement at the entrance. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Stopped",
+   "should_be": "Making Left Turn",
+   "quote": "As the Waymo AV was completing the left turn into the entrance of the parking lot, the undercarriage of the Waymo AV made contact",
+   "why": "The AV was in the middle of a left turn when it hit the raised pavement, not stopped.",
+   "defence": "none",
+   "score": 93.1
+  },
+  {
+   "question": "AV's automated driving system engaged at the crash or in the 30 seconds before it",
+   "company": "Nuro",
+   "report_id": "30291-17071",
+   "submitted": "OCT-2026",
+   "story": "On September [XXX], 2026, at approximately 3:25 pm, a Nuro vehicle operating in manual mode was struck from behind while stopped in a dedicated, channelized right turn lane at the corner of [XXX] and [XXX]. The ADS had been engaged within 30 seconds of the incident, but was disengaged due to human error (the AVO mistakenly thought that a stop was required prior to proceeding through the turn). No injuries were reported, although both vehicles sustained property damage. Air bags were not deployed and law enforcement was not involved.",
+   "second_reading": "ruled_out",
+   "filed": "Not engaged",
+   "should_be": "Engaged within 30 seconds of crash",
+   "quote": "The ADS had been engaged within 30 seconds of the incident, but was disengaged due to human error",
+   "why": "The definition counts engagement at any point in the 30 seconds before the crash.",
+   "defence": "none",
+   "score": 93.1
+  },
+  {
+   "question": "AV's automated driving system engaged at the crash or in the 30 seconds before it",
+   "company": "Waymo LLC",
+   "report_id": "30270-16579",
+   "submitted": "SEP-2026",
+   "story": "On September [XXX], 2026 at 9:33 AM PDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Los Angeles, California was in a collision involving a passenger car on [XXX] near [XXX]. The Waymo AV was traveling northeastbound in autonomous mode on [XXX] when a passenger car traveling in lane, ahead of the Waymo AV, slowed to a stop for a red light at the intersection with [XXX]. As the Waymo AV was slowing to yield for the stationary passenger car and the red light, the test driver transitioned the Waymo AV into manual mode and continued forward, and the front of the Waymo AV made contact with the rear of the passenger car. At the time of the impact, the Waymo AV's Level 4 ADS was not engaged in autonomous mode, and a test driver was operating the Waymo AV in manual mode. Both vehicles sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Not engaged",
+   "should_be": "Engaged within 30 seconds before crash",
+   "quote": "As the Waymo AV was slowing to yield for the stationary passenger car and the red light, the test driver transitioned the Waymo AV into manual mode",
+   "why": "The system was engaged while the AV was slowing just before the contact, which falls within the 30-second window.",
+   "defence": "none",
+   "score": 92.2
+  },
+  {
+   "question": "AV's automated driving system engaged at the crash or in the 30 seconds before it",
+   "company": "Nuro",
+   "report_id": "30291-17388",
+   "submitted": "OCT-2026",
+   "story": "On the afternoon of October [XXX], 2026, in a parking lot in Sunnyvale, CA, a Nuro Gravity performed a maneuver in autonomous mode under the supervision of an autonomous vehicle operator (AVO). As part of this maneuver, the vehicle came to a stop and shifted into reverse, preparing a multipoint turn. While it was still stopped, the AVO disengaged the ADS. In so doing, the AVO selected the accelerator pedal instead of the brake, causing the vehicle to accelerate in reverse under manual control. The vehicle traveled in reverse, and appears to have made contact with a pedestrian's hand at ~12 mph. After reaching a speed of ~17 mph, the AVO applied the brakes and collided with one vehicle at ~16.6 mph, followed by collisions with two parked vehicles at lower speeds. The ADS was disengaged and the vehicle was in manual control during both the possible pedestrian contact and the subsequent vehicle collisions. The Sunnyvale police department was called to the scene, and made a report. The pedestrian reported to police that they suffered a minor injury. In addition, the AVO sought medical treatment at a hospital later that day. Nuro is not aware of any other injuries related to this incident, and EMS was not called to the scene. The Nuro vehicle was towed away as a precaution. All three other vehicles sustained damage, but no tow truck was required. No airbags were deployed in any of the vehicles involved.",
+   "second_reading": "ruled_out",
+   "filed": "Not engaged",
+   "should_be": "Engaged (within 30 seconds before crash)",
+   "quote": "While it was still stopped, the AVO disengaged the ADS. In so doing, the AVO selected the accelerator pedal instead of the brake",
+   "why": "The system was engaged until the disengagement that immediately led to the acceleration and collisions, which is within 30 seconds of the crash.",
+   "defence": "none",
+   "score": 90.2
+  },
+  {
+   "question": "What the AV was doing before the crash",
+   "company": "Zoox, Inc.",
+   "report_id": "30610-17762",
+   "submitted": "NOV-2026",
+   "story": "A Zoox vehicle operating in autonomous mode was stopped at a stop sign on [XXX] at [XXX] in Phoenix. While preparing to make a left turn onto eastbound [XXX], the Zoox vehicle operator disengaged from autonomy, proceeded with the left turn and entered the path of an oncoming SUV (Vehicle 2) traveling westbound on [XXX]. The front right area of Vehicle 2 contacted the front left area of the Zoox Vehicle. Vehicle 2 experienced driver-side frontal airbag deployment. Both vehicles sustained damage and were towed from the scene. The police were notified, arrived at the scene. No injuries were reported.",
+   "second_reading": "ruled_out",
+   "filed": "Proceeding Straight",
+   "should_be": "Making Left Turn (or Stopped)",
+   "quote": "proceeded with the left turn and entered the path of an oncoming SUV",
+   "why": "The AV was stopped at a stop sign and then turned left, so it was not proceeding straight.",
+   "defence": "none",
+   "score": 90.2
+  },
+  {
+   "question": "What the other party was doing before the crash",
+   "company": "Zoox, Inc.",
+   "report_id": "30610-17762",
+   "submitted": "NOV-2026",
+   "story": "A Zoox vehicle operating in autonomous mode was stopped at a stop sign on [XXX] at [XXX] in Phoenix. While preparing to make a left turn onto eastbound [XXX], the Zoox vehicle operator disengaged from autonomy, proceeded with the left turn and entered the path of an oncoming SUV (Vehicle 2) traveling westbound on [XXX]. The front right area of Vehicle 2 contacted the front left area of the Zoox Vehicle. Vehicle 2 experienced driver-side frontal airbag deployment. Both vehicles sustained damage and were towed from the scene. The police were notified, arrived at the scene. No injuries were reported.",
+   "second_reading": "ruled_out",
+   "filed": "Making Left Turn",
+   "should_be": "Proceeding Straight",
+   "quote": "entered the path of an oncoming SUV (Vehicle 2) traveling westbound on [XXX].",
+   "why": "The AV was the vehicle turning left, and the SUV is described only as oncoming and traveling westbound.",
+   "defence": "none",
+   "score": 88.3
+  },
+  {
+   "question": "What the other party was doing before the crash",
+   "company": "Waymo LLC",
+   "report_id": "30270-16277",
+   "submitted": "AUG-2026",
+   "story": "On August [XXX], 2026 at 3:49 PM EDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Philadelphia, Pennsylvania was in a collision involving a bus on [XXX] at [XXX]. The Waymo AV was traveling eastbound in the leftmost lane on [XXX] and proceeding straight at a green light at the intersection with [XXX]. As the Waymo AV began to enter the intersection, a bus traveling southbound in the leftmost lane on [XXX] proceeded to enter the intersection against a red light, entering the Waymo AV's lane of travel. The Waymo AV braked and began to maneuver to the right as the bus continued forward, and the right side of the bus made contact with the front of the Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode, and a test driver was present in the driver's seating position. Both vehicles sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away and airbag deployment. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Entering Traffic",
+   "should_be": "Proceeding Straight",
+   "quote": "a bus traveling southbound in the leftmost lane on [XXX] proceeded to enter the intersection against a red light",
+   "why": "The bus was already travelling on the road and ran a red light, not entering from a driveway, lot or curb.",
+   "defence": "The bus was entering the intersection and the AV's lane of traffic, which a filer could loosely read as Entering Traffic, although the definition means coming from a driveway, lot or curb.",
+   "score": 87.3
+  },
+  {
+   "question": "What the other party was doing before the crash",
+   "company": "Waymo LLC",
+   "report_id": "30270-16663",
+   "submitted": "SEP-2026",
+   "story": "On September [XXX], 2026 at 1:27 AM PDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Los Angeles, California was in a collision involving a passenger car on [XXX] at [XXX]. The Waymo AV was traveling southwestbound in the rightmost lane on [XXX] and proceeding straight at a green light through the intersection with [XXX]. As the Waymo AV entered the intersection, a passenger car traveling northwestbound on [XXX] entered the intersection against a red light at [XXX] at a high rate of speed, approaching the Waymo AV from the left. The Waymo AV slowed to yield to the passenger car as the passenger car continued forward and entered the Waymo AV's lane of travel, and the right side of the passenger car made contact with the front of the Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. The passenger in the Waymo AV alleged minor injuries. Waymo became aware of the tow on September 9, 2026 after an additional review of available information. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Entering Traffic",
+   "should_be": "Proceeding Straight",
+   "quote": "a passenger car traveling northwestbound on [XXX] entered the intersection against a red light at [XXX] at a high rate of speed",
+   "why": "The car was already travelling on a road and ran a red light, not entering from a driveway, parking lot or curb.",
+   "defence": "The passenger car entered the intersection and the AV's lane just before impact, which could loosely be read as entering traffic, although it was already travelling on a road.",
+   "score": 86.4
+  },
+  {
+   "question": "What the AV hit or was hit by",
+   "company": "Waymo LLC",
+   "report_id": "30270-16493",
+   "submitted": "SEP-2026",
+   "story": "On August [XXX], 2026 at 12:09 PM PDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Los Angeles, California was in a collision involving an SUV [XXX] near [XXX]. The Waymo AV was stopped facing east in the right lane on [XXX], yielding to an SUV executing a reversing parking maneuver into the dedicated parking lane along the south curb. While the Waymo AV was stopped, a second SUV, initially stopped directly behind the Waymo AV, began changing lanes to the adjacent left lane, and the front left side of the second SUV made contact with the right side of a passenger car traveling eastbound in the left lane. The second SUV was pushed to the right towards the Waymo AV, and the front right side of the second SUV made contact with the rear left side of the stationary Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. All three vehicles sustained damage. Waymo is reporting this crash under Request No. 2 of Standing General Order 2021-01. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Passenger Car",
+   "should_be": "SUV",
+   "quote": "the front right side of the second SUV made contact with the rear left side of the stationary Waymo AV",
+   "why": "Only the second SUV touched the AV; the passenger car was hit by that SUV and never contacted the AV.",
+   "defence": "The passenger car's contact with the second SUV pushed that SUV into the AV, and an SUV can also loosely be called a passenger car, although the car itself never touched the AV.",
+   "score": 82.5
+  },
+  {
+   "question": "What the AV was doing before the crash",
+   "company": "Waymo LLC",
+   "report_id": "30270-16655",
+   "submitted": "SEP-2026",
+   "story": "On September [XXX], 2026 at 6:29 PM CDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Houston, Texas was in a collision involving raised pavement at the entrance of a parking lot on [XXX] near [XXX]. The Waymo AV was traveling northbound on [XXX] when it initiated a left turn into a parking lot on the left side of the roadway. As the Waymo AV was completing the left turn into the entrance of the parking lot, the undercarriage of the Waymo AV made contact with raised pavement at the entrance. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Proceeding Straight",
+   "should_be": "Making Left Turn",
+   "quote": "As the Waymo AV was completing the left turn into the entrance of the parking lot",
+   "why": "The AV was turning left when it hit the raised pavement.",
+   "defence": "The AV was proceeding straight northbound on the road before it began the left turn, so the answer was true at a moment before the crash.",
+   "score": 82.5
+  },
+  {
+   "question": "What the other party was doing before the crash",
+   "company": "Waymo LLC",
+   "report_id": "30270-16779",
+   "submitted": "SEP-2026",
+   "story": "On September [XXX], 2026 at 2:24 AM PDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Los Angeles, California was in a collision involving a passenger car on [XXX] at [XXX]. The Waymo AV was traveling northeastbound on [XXX] and proceeding straight as it approached a green light at the intersection with [XXX]. As the Waymo AV entered the intersection, a passenger car traveling southeastbound in the second lane from the right on [XXX], entered the intersection against a red light, approaching the Waymo AV from the left. The Waymo AV began slowing to yield to the passenger car as the passenger vehicle continued forward and began maneuvering to the right, towards the Waymo AV. As the Waymo AV came to a stop, the front of the passenger car made contact with the left side of the stationary Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. Both vehicles sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away and because of airbag deployment. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Entering Traffic",
+   "should_be": "Proceeding Straight",
+   "quote": "a passenger car traveling southeastbound in the second lane from the right on [XXX], entered the intersection against a red light",
+   "why": "The car was already traveling on the road and did not enter it from a driveway, parking lot or curb.",
+   "defence": "The car was entering the intersection against a red light, which a filer could loosely read as entering traffic, although it did not come from a driveway, lot or curb.",
+   "score": 81.0
+  },
+  {
+   "question": "Type of road the AV was on",
+   "company": "Waymo LLC",
+   "report_id": "30270-16905",
+   "submitted": "OCT-2026",
+   "story": "On September [XXX], 2026 at 10:53 AM EDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Atlanta, Georgia was in a collision involving an SUV in a parking lot driveway loop on [XXX] near [XXX]. The Waymo AV was traveling eastbound in a parking lot driveway loop on [XXX] with its left turn signal activated when it slowed to a stop at a stop sign located at the intersection with a parking lot driveway ahead. After remaining stopped momentarily, the Waymo AV began to initiate a left turn onto the parking lot driveway, and an SUV traveling eastbound approached the Waymo AV from behind, and the front right side of the SUV made contact with the rear left side of the Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. Both vehicles sustained damage. The passenger in the Waymo AV was not belted at the time of the collision as they were preparing to exit. The passenger in the Waymo AV alleged minor injury. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Street",
+   "should_be": "Parking Lot",
+   "quote": "was traveling eastbound in a parking lot driveway loop",
+   "why": "Roads inside a parking area count as Parking Lot, not Street.",
+   "defence": "The loop is described as being \"on\" a named road and had a stop-controlled junction, so a filer might treat it as part of that local street.",
+   "score": 81.0
+  },
+  {
+   "question": "Type of road the AV was on",
+   "company": "Waymo LLC",
+   "report_id": "30270-17544",
+   "submitted": "NOV-2026",
+   "story": "On October [XXX], 2026 at 11:31 PM EDT, a Waymo Autonomous Vehicle a (\"Waymo AV\") operating in Atlanta, Georgia was in a collision involving a passenger car in a parking lot driveway on [XXX] near [XXX]. The Waymo AV was traveling northbound, in a parking lot driveway on [XXX], when it slowed to a stop, in-lane, to yield to a passenger car traveling southbound, in the parking lot driveway, and maneuvering into the Waymo AV's lane of travel. As the passenger car proceeded along the west curb of the parking lot driveway, the passenger car began passing the stationary Waymo AV on the left, and the Waymo AV nudged forward momentarily then stopped. The passenger car continued to pass the Waymo AV to the left, and the left side of the passenger car made contact with the rear left side of the stationary Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. Both vehicles sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Street",
+   "should_be": "Parking Lot",
+   "quote": "The Waymo AV was traveling northbound, in a parking lot driveway on [XXX]",
+   "why": "The AV was on a road inside a parking area, which the definitions classify as Parking Lot.",
+   "defence": "A driveway that carries two-way traffic and has a curb could be read as a local road, although the narrative calls it a parking lot driveway and Parking Lot covers roads inside a parking area.",
+   "score": 81.0
+  },
+  {
+   "question": "What the AV hit or was hit by",
+   "company": "Waymo LLC",
+   "report_id": "30270-16918",
+   "submitted": "OCT-2026",
+   "story": "On September [XXX], 2026 at 4:22 PM MDT a Waymo Autonomous Vehicle a (\"Waymo AV\") operating in Denver, Colorado was in a collision involving an SUV on [XXX] near [XXX]. The Waymo AV was stopped on [XXX], between the left most lanes, to yield to a queue of traffic at the red traffic light intersection with [XXX]. While the Waymo AV was stopped, an SUV, initially stopped facing north in the queue of traffic behind the Waymo AV, approached the Waymo AV from behind, stopped momentarily. The Waymo AV proceeded forward and continued to change lanes to the right, and the front right side of the SUV made contact with the rear left side of the Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. Both vehicles sustained damage. Waymo is reporting this crash under Request No. 2 of Standing General Order 2021-01. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Passenger Car",
+   "should_be": "SUV",
+   "quote": "was in a collision involving an SUV",
+   "why": "The narrative identifies the crash partner as an SUV, not a passenger car.",
+   "defence": "An SUV can loosely be called a passenger car, although the form offers a more specific SUV choice and the narrative identifies the only vehicle contacted as an SUV.",
+   "score": 77.9
+  },
+  {
+   "question": "Type of road the AV was on",
+   "company": "Waymo LLC",
+   "report_id": "30270-16650",
+   "submitted": "SEP-2026",
+   "story": "On September [XXX], 2026 at 12:45 PM PDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in San Francisco, California was in a collision involving a motorcycle on [XXX] at [XXX]. The Waymo AV was traveling southwestbound in the rightmost lane on [XXX] and proceeding straight at a green traffic light at the T-intersection with [XXX]. As the Waymo AV approached the exit of the T-intersection, it began to slow. While the Waymo AV was slowing, a law enforcement motorcyclist, initially stopped facing southeast on [XXX] at a red light at the intersection, initiated a right turn onto [XXX], behind the Waymo AV. The Waymo AV came to a stop, partially in the intersection and partially in the crosswalk across [XXX], and the law enforcement motorcyclist continued turning right onto [XXX], and the front of the motorcycle made contact with the rear right side of the stationary Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "arguable",
+   "filed": "Street",
+   "should_be": "Intersection",
+   "quote": "The Waymo AV came to a stop, partially in the intersection and partially in the crosswalk across [XXX]",
+   "why": "The AV was partly inside the intersection when the motorcycle hit it, and Street excludes intersections.",
+   "defence": "The AV was travelling on a city street, had nearly cleared the T-intersection and was stopped only partly in it, with contact at its rear.",
+   "score": 76.5
+  },
+  {
+   "question": "What the AV was doing before the crash",
+   "company": "Waymo LLC",
+   "report_id": "30270-16342",
+   "submitted": "AUG-2026",
+   "story": "On August [XXX], 2026 at 10:26 AM CDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Houston, Texas was in a collision involving a raised section of pavement in a parking lot on [XXX]. The Waymo AV was traveling westbound on [XXX] in the second lane from the right. With its left turn signal activated, the Waymo AV initiated a left turn into a parking lot on [XXX]. As the Waymo AV entered the parking lot, the Waymo AV drove over a raised section of pavement, and the undercarriage of the Waymo AV made contact with the raised section of pavement. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Proceeding Straight",
+   "should_be": "Making Left Turn",
+   "quote": "With its left turn signal activated, the Waymo AV initiated a left turn into a parking lot on [XXX].",
+   "why": "The AV was turning left into the lot when it struck the raised pavement.",
+   "defence": "The AV was travelling westbound in its lane immediately before it initiated the left turn, so Proceeding Straight was true moments before the crash.",
+   "score": 76.3
+  },
+  {
+   "question": "What the AV hit or was hit by",
+   "company": "Waymo LLC",
+   "report_id": "30270-17578",
+   "submitted": "NOV-2026",
+   "story": "On November [XXX], 2026 at 2:10 PM PST, a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Redwood City, California was in a collision involving an SUV on northwestbound [XXX] near the [XXX] onramp. The Waymo AV was traveling northwestbound in the third lane from the right on [XXX], when an SUV traveling northwestbound in the second lane from the right, and partially in the rightmost lane, approached the Waymo AV from behind. As the SUV began to pass the Waymo AV to the right, the SUV began to maneuver to the left, entering the Waymo AV's lane of travel, and the left side of the SUV made contact with the front right side of the Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. Both vehicles sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Passenger Car",
+   "should_be": "SUV",
+   "quote": "the left side of the SUV made contact with the front right side of the Waymo AV",
+   "why": "The narrative identifies the crash partner as an SUV, not a passenger car.",
+   "defence": "An SUV can loosely be called a passenger car, although the form offers a more specific SUV choice and the narrative names no other party.",
+   "score": 74.4
+  },
+  {
+   "question": "What the AV hit or was hit by",
+   "company": "Waymo LLC",
+   "report_id": "30270-17640",
+   "submitted": "NOV-2026",
+   "story": "On November [XXX], 2026 at 10:37 AM CST, a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Austin, Texas was in a collision involving an SUV on [XXX] at [XXX]. The Waymo AV was traveling northeastbound on [XXX] and began slowing as it approached a stop sign at the T-intersection with [XXX], with its left turn signal activated in preparation to turn left onto [XXX]. As the Waymo AV came to a stop at the stop sign, an SUV traveling eastbound on [XXX] initiated a right turn at the intersection with [XXX] and approached the Waymo AV from the front, and the front left side of the SUV made contact with the front left side of the stationary Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. Both vehicles sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Passenger Car",
+   "should_be": "SUV",
+   "quote": "the front left side of the SUV made contact with the front left side of the stationary Waymo AV",
+   "why": "The narrative identifies the crash partner as an SUV, not a passenger car.",
+   "defence": "In everyday usage an SUV is a passenger vehicle and could loosely be filed as a passenger car, although the form offers a more specific SUV choice.",
+   "score": 74.4
+  },
+  {
+   "question": "What the AV hit or was hit by",
+   "company": "Zoox, Inc.",
+   "report_id": "30610-16696",
+   "submitted": "SEP-2026",
+   "story": "A Zoox vehicle operating in autonomous mode was stopped in traffic on northbound [XXX] past [XXX] in San Francisco when an approaching SUV (Vehicle 2) failed to stop and rear ended it. The Zoox vehicle operator then disengaged from autonomy. No injuries were reported at that time and police were not notified. The Zoox vehicle sustained moderate damage to its rear end, and its operator later reported \"lower back stiffness\".",
+   "second_reading": "ruled_out",
+   "filed": "Passenger Car",
+   "should_be": "SUV",
+   "quote": "an approaching SUV (Vehicle 2) failed to stop and rear ended it",
+   "why": "The narrative identifies the striking vehicle as an SUV, not a passenger car.",
+   "defence": "An SUV is a passenger vehicle in everyday usage, so 'Passenger Car' can be read as covering it, although the narrative specifically says SUV.",
+   "score": 74.4
+  },
+  {
+   "question": "What the other party was doing before the crash",
+   "company": "Waymo LLC",
+   "report_id": "30270-16793",
+   "submitted": "SEP-2026",
+   "story": "On September [XXX], 2026 at 1:32 PM CDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Austin, Texas was in a collision involving a passenger car on [XXX] at [XXX]. The Waymo AV was traveling northeastbound in the rightmost lane on [XXX] and proceeding straight as it approached the T-intersection with [XXX]. A passenger car traveling westbound on [XXX], against the proper direction of traffic, entered the intersection with [XXX], entering the Waymo's lane of travel. The Waymo AV braked and maneuvered to the left and the left side of the passenger car made contact with the front right side of the Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. Both vehicles sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Entering Traffic",
+   "should_be": "Traveling Wrong Way / Proceeding Straight",
+   "quote": "A passenger car traveling westbound on [XXX], against the proper direction of traffic, entered the intersection",
+   "why": "The car was already traveling on a road the wrong way, not entering traffic from a driveway, parking lot or curb.",
+   "defence": "The narrative says the wrong-way car entered the intersection and the AV's lane, which a filer could loosely read as entering traffic.",
+   "score": 74.0
+  },
+  {
+   "question": "What the AV was doing before the crash",
+   "company": "Tesla, Inc.",
+   "report_id": "13781-17789",
+   "submitted": "NOV-2026",
+   "story": "Summary: The ADS was stopped at a red light at an intersection. A semi-truck stopped in the adjacent left lane with its right turn signal active began to steer toward the ADS. In response, the ADS increased vehicle speed to as fast as 2MPH and steered to the right, and the front right of the semi-truck collided with the rear left of the ADS. The ADS had no passengers in the vehicle.",
+   "second_reading": "arguable",
+   "filed": "Proceeding Straight",
+   "should_be": "Stopped",
+   "quote": "The ADS was stopped at a red light at an intersection.",
+   "why": "The AV was stopped and then crept while steering right to avoid the truck, so it was never simply proceeding straight.",
+   "defence": "The AV was moving and no longer stopped just before impact, although its rightward steering and earlier stop at the red light undercut \"Proceeding Straight\".",
+   "score": 72.2
+  },
+  {
+   "question": "Type of road the AV was on",
+   "company": "Waymo LLC",
+   "report_id": "30270-16458",
+   "submitted": "SEP-2026",
+   "story": "On August [XXX], 2026 at 9:01 AM PDT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Mountain View, California was in a collision involving a heavy truck in a parking lot driveway off of [XXX] near [XXX]. The Waymo AV was traveling southbound in a parking lot driveway off of [XXX] when it began slowing to yield for a queue of traffic stopped at a red light at the intersection with [XXX]. A heavy truck, facing northwest in the adjacent left lane of opposing traffic, was stopped partially in the southbound lane of the parking lot driveway. As the Waymo AV was slowing, the heavy truck proceeded forward, and the Waymo AV maneuvered to the right and slowed to a stop near the south curb to yield.. As the heavy truck was passing the Waymo AV, the heavy truck initiated a right turn to continue into the parking lot, and the rear left side of the heavy truck made contact with the front left side of the stationary Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Street",
+   "should_be": "Parking Lot",
+   "quote": "The Waymo AV was traveling southbound in a parking lot driveway off of [XXX]",
+   "why": "The AV was in a parking lot driveway, not on a street.",
+   "defence": "The driveway runs off a street and the AV was queuing for a red light at the street intersection, so a filer could treat it as part of the local street, although the narrative places it in a parking lot driveway.",
+   "score": 72.2
+  },
+  {
+   "question": "What the other party was doing before the crash",
+   "company": "Waymo LLC",
+   "report_id": "30270-17704",
+   "submitted": "NOV-2026",
+   "story": "On November [XXX], 2026 at 9:29 PM MST, a Waymo Autonomous Vehicle a (\"Waymo AV\") operating in Lakewood, Colorado was in a collision involving an SUV on [XXX] at [XXX]. The Waymo AV was traveling northbound, in autonomous mode, in the rightmost lane on [XXX] and proceeding straight as it approached the intersection with [XXX]. As the Waymo AV was entering the intersection, an SUV traveling westbound on[XXX] proceeded forward and entered the intersection with [XXX], without stopping at the stop sign on [XXX], approaching the Waymo AV's lane of travel. The Waymo AV began slowing to yield, and the test driver transitioned the Waymo AV into manual mode and continued to slow as the SUV entered the Waymo AV's lane of travel, and the front of the Waymo AV made contact with the left side of the SUV. At the time of the impact, the Waymo AV's Level 4 ADS was not engaged in autonomous mode, and a test driver was operating the Waymo AV in manual mode. Both vehicles sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Entering Traffic",
+   "should_be": "Proceeding Straight",
+   "quote": "proceeded forward and entered the intersection with [XXX], without stopping at the stop sign on [XXX]",
+   "why": "The SUV drove forward from a cross street through a stop sign, not from a driveway, parking lot or curb.",
+   "defence": "The SUV moved from a stop-controlled approach into the cross street's traffic, which a lay filer could call entering traffic, although the dictionary limits that term to driveways, parking lots and curbs.",
+   "score": 71.3
+  },
+  {
+   "question": "Type of road the AV was on",
+   "company": "Waymo LLC",
+   "report_id": "30270-17258",
+   "submitted": "OCT-2026",
+   "story": "On October [XXX], 2026, at 1:25 AM MST, a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Phoenix, Arizona was in a collision involving a passenger car on [XXX] at the [XXX] exit [XXX] offramp. The Waymo AV was traveling northeastbound on [XXX] and began slowing as it approached a stop sign at the merge intersection with the [XXX] exit [XXX] offramp. While the Waymo AV was slowing, a passenger car traveling northeastbound on [XXX] approached the slowing Waymo AV from behind, and the front of the passenger car made contact with the rear of the Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. Both vehicles sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away and because of airbag deployment. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "arguable",
+   "filed": "Highway / Freeway",
+   "should_be": "Intersection (or Street)",
+   "quote": "began slowing as it approached a stop sign at the merge intersection with the [XXX] exit [XXX] offramp",
+   "why": "A road where the AV must stop at a sign at an intersection does not have the full access control that defines a freeway.",
+   "defence": "The AV was at a freeway exit offramp, so the filer could have treated the location as part of the highway, although a stop sign and merge intersection point against full access control.",
+   "score": 66.3
+  },
+  {
+   "question": "What the AV was doing before the crash",
+   "company": "Zoox, Inc.",
+   "report_id": "30610-17187",
+   "submitted": "OCT-2026",
+   "story": "An occupied Zoox autonomous vehicle was approaching a hotel pick-up/drop-off area in Las Vegas when an SUV (Vehicle 2) traveling directly behind passed on the left side and swiped the left rear fender. The driver of Vehicle 2 did not stop to exchange information. The Zoox vehicle sustained minor damage. No injuries were reported and police were not notified.",
+   "second_reading": "arguable",
+   "filed": "Stopped",
+   "should_be": "Proceeding Straight",
+   "quote": "An occupied Zoox autonomous vehicle was approaching a hotel pick-up/drop-off area",
+   "why": "The AV was moving toward the pickup area, and nothing says it had stopped.",
+   "defence": "The narrative only says the AV was approaching the pick-up area when the SUV behind passed it, leaving open that it had paused just before the SUV went around.",
+   "score": 63.8
+  },
+  {
+   "question": "Type of road the AV was on",
+   "company": "Waymo LLC",
+   "report_id": "30270-16203",
+   "submitted": "AUG-2026",
+   "story": "On August [XXX], 2026 at 8:12 AM PDT a Waymo Autonomous Vehicle (Waymo AV) operating in San Francisco, California was in a collision involving raised pavement on [XXX] near [XXX]. The Waymo AV was traveling northwest bound in the rightmost lane on [XXX]. As the Waymo AV proceeded through the intersection with [XXX], the undercarriage of the Waymo AV made contact with a metal sheet covering placed on the roadway. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "ruled_out",
+   "filed": "Street",
+   "should_be": "Intersection",
+   "quote": "As the Waymo AV proceeded through the intersection with [XXX], the undercarriage of the Waymo AV made contact with a metal sheet covering",
+   "why": "The contact happened while the AV was going through an intersection, which the Street definition excludes.",
+   "defence": "The AV was travelling on a city street and the report locates the crash on that street near the cross street, so a filer could see Street as the road it was on, although contact is described as occurring while passing through the intersection.",
+   "score": 61.5
+  },
+  {
+   "question": "Type of road the AV was on",
+   "company": "Waymo LLC",
+   "report_id": "30270-17422",
+   "submitted": "NOV-2026",
+   "story": "On October [XXX], 2026 at 12:50 PM CDT, a Waymo Autonomous Vehicle a (\"Waymo AV\") operating in Austin, Texas was in a collision involving a bus at a parking lot exit on [XXX] near [XXX]. The Waymo AV was stopped facing east at a parking lot exit on the west side of [XXX] with its right turn signal activated in preparation to turn right onto [XXX]. As southbound traffic on [XXX] cleared, the Waymo AV proceeded forward momentarily, then slowed to a stop prior to entering the roadway to yield to a bus traveling southbound on [XXX] in the rightmost lane. As the bus passed in front of the Waymo AV, the right side of the bus made contact with the front of the stationary Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. Waymo is reporting this crash under Request No. 2 of Standing General Order 2021-01. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "arguable",
+   "filed": "Street",
+   "should_be": "Parking Lot",
+   "quote": "then slowed to a stop prior to entering the roadway to yield to a bus",
+   "why": "The AV was still in the parking lot exit and had not entered the street when contact occurred.",
+   "defence": "The AV was at the lot's exit onto the street and was struck by a bus travelling in the street's rightmost lane, so its front was arguably at or in the street, though the narrative says it stopped before entering the roadway.",
+   "score": 60.0
+  },
+  {
+   "question": "Type of road the AV was on",
+   "company": "MOIA America LLC",
+   "report_id": "35021-16401",
+   "submitted": "AUG-2026",
+   "story": "Other than a correction to the model year field, the content of this report remains unchanged from the initial report submitted on August [XXX], 2026 [Report ID 35021-16401-1]. On April [XXX], 2026, in Orlando, Florida, a MOIA America autonomous test vehicle (\"MOIA AV\") made contact with a curb while completing a left turn. The MOIA AV was operating on a curved section of roadway within the Lake Nona medical campus during validation testing of a new map release. While following the curve through the left turn, the rear driver-side wheel made contact with the adjacent curb. At the time of contact, the MOIA AV's automated driving system was engaged. The MOIA AV sustained abrasion to the outer rim lip and the spoke faces of the rear driver-side wheel, consistent with curb contact. No other vehicle, pedestrian, cyclist, or other road user was involved. No damage to third-party property was identified and no injuries were reported. MOIA America is reporting this crash under Request No. 2 of Standing General Order 2021-01. MOIA America may supplement or correct this report with additional information as it becomes available. This curb contact event initially was not identified as a property damage crash requiring SGO reporting. However, during a recent internal review of past incidents, this incident was escalated for further analysis of its reportability. On August [XXX], 2026, MOIA America spoke with NHTSA to seek clarification about this incident. NHTSA indicated its opinion that the incident should be reported, so MOIA America is submitting this report in accordance with that guidance.",
+   "second_reading": "arguable",
+   "filed": "Parking Lot",
+   "should_be": "Street",
+   "quote": "The MOIA AV was operating on a curved section of roadway within the Lake Nona medical campus",
+   "why": "The AV was on a campus roadway, and nothing places it in a parking lot or parking area.",
+   "defence": "The narrative only says a curved roadway within a medical campus, which leaves open that it was an internal road running through a parking area.",
+   "score": 59.5
+  },
+  {
+   "question": "What the other party was doing before the crash",
+   "company": "Zoox, Inc.",
+   "report_id": "30610-16714",
+   "submitted": "SEP-2026",
+   "story": "An occupied Zoox autonomous vehicle was traveling east on [XXX] and attempting a right turn onto [XXX] in San Francisco when it slowed to a stop to properly yield to pedestrians entering the crosswalk. An SUV (Vehicle 2) traveling directly behind failed to slow down and rear ended the Zoox vehicle. Following the collision, both vehicles pulled over to the curb. The driver of Vehicle 2 briefly exited to inspect both vehicles before leaving the scene without exchanging information. No injuries were reported, and police were not called to the scene. The Zoox vehicle was towed for further evaluation and was found to have sustained minor fender damage.",
+   "second_reading": "arguable",
+   "filed": "Making Right Turn",
+   "should_be": "Proceeding Straight",
+   "quote": "An SUV (Vehicle 2) traveling directly behind failed to slow down and rear ended the Zoox vehicle.",
+   "why": "The SUV was travelling behind the AV and nothing says it was turning.",
+   "defence": "The SUV was directly behind the AV on its approach to a right turn, and the narrative does not rule out that the SUV was also turning right.",
+   "score": 48.8
+  },
+  {
+   "question": "What the other party was doing before the crash",
+   "company": "Waymo LLC",
+   "report_id": "30270-16895",
+   "submitted": "SEP-2026",
+   "story": "On September [XXX], 2026 at 1:40 PM MT a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Phoenix, Arizona was in a collision involving a heavy truck on [XXX] near [XXX]. The Waymo AV was traveling eastbound on [XXX] when it slowed to a stop on the south side of a cul-de-sac to yield to a garbage truck, initially stopped facing east along the southeast curb of the cul-de-sac, as the garbage truck began to proceed forward and to the left along the curb. While the Waymo AV was stopped, the garbage truck then initiated a multi-point turn and came to a stop facing north along the east curb of the sul-de-sac. While the garbage truck was stopped, the Waymo AV proceeded forward and to the left to exit the cul-de-sac, and began passing the garbage truck to the left. While the Waymo AV was passing, the garbage truck proceeded forward and to the left, entering the Waymo AV's path of travel, and the left side of the garbage truck made contact with the front right side of the Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. Both vehicles sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "second_reading": "arguable",
+   "filed": "Proceeding Straight",
+   "should_be": "Turning, from a stop",
+   "quote": "the garbage truck proceeded forward and to the left, entering the Waymo AV's path of travel",
+   "why": "The truck was stopped during a multi-point turn and then moved forward and left, not straight.",
+   "defence": "The truck pulled forward from a stop just before contact, and Proceeding Straight can loosely describe that forward movement, although it was also heading left.",
+   "score": 47.5
+  },
+  {
+   "question": "Type of road the AV was on",
+   "company": "Tesla, Inc.",
+   "report_id": "13781-16679",
+   "submitted": "SEP-2026",
+   "story": "Summary: The remote support operator was in control of the vehicle and the vehicle was proceeding straight through an alley, with a utility pole on the right and a dumpster on the left, and made contact with the dumpster at approximately 1MPH. No passengers were present in the vehicle.",
+   "second_reading": "arguable",
+   "filed": "Parking Lot",
+   "should_be": "Street (alley)",
+   "quote": "the vehicle was proceeding straight through an alley",
+   "why": "An alley is a through road rather than a parking area, and the narrative mentions no parking lot.",
+   "defence": "The narrative does not say where the alley is, and an alley with a dumpster could be a service lane inside a parking area.",
+   "score": 46.8
+  }
+ ],
+ "examples": [
+  {
+   "report_id": "30610-17773",
+   "company": "Zoox, Inc.",
+   "submitted": "NOV-2026",
+   "story": "An unoccupied Zoox autonomous vehicle slowed to a stop for a stop sign on eastbound [XXX], preparing to turn right onto [XXX] in Miami. The Zoox vehicle moved forward and then slowed to a stop to yield to cross traffic on southbound [XXX]. Just as the Zoox vehicle started to move, an SUV (Vehicle 2), traveling directly behind. and also attempting a right turn onto [XXX], rear ended it. The driver of Vehicle 2 then reversed, and shortly after went around the stopped Zoox vehicle, without exchanging information. The Zoox vehicle was found to have sustained minor damage. No injuries were reported and police were not notified.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "SUV",
+     "expected": "SUV",
+     "sure": 0.99,
+     "read": "SUV",
+     "quote": "an SUV (Vehicle 2), traveling directly behind"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Intersection",
+     "expected": "Street",
+     "sure": 0.64,
+     "read": "Intersection",
+     "quote": "slowed to a stop for a stop sign on eastbound"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Making Right Turn",
+     "expected": "Making Right Turn",
+     "sure": 0.95,
+     "read": "Making Right Turn",
+     "quote": "attempting a right turn onto"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.98,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "No injuries were reported"
+    }
+   ]
+  },
+  {
+   "report_id": "30270-17792",
+   "company": "Waymo LLC",
+   "submitted": "NOV-2026",
+   "story": "On November [XXX], 2026 at 1:50 AM CST, a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Dallas, Texas was in a collision involving a cat on [XXX] near [XXX]. The Waymo AV was traveling westbound on [XXX] when a cat ran into the roadway from the left side and entered the Waymo AV's lane of travel. The Waymo AV began slowing to yield as the cat continued into the Waymo AV's lane of travel, and the front left side of the Waymo AV made contact with the cat. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The cat sustained injuries. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Animal",
+     "expected": "Animal",
+     "sure": 0.9,
+     "read": "Animal",
+     "quote": "a cat ran into the roadway from the left side"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Street",
+     "expected": "Street",
+     "sure": 0.95,
+     "read": "Unknown",
+     "quote": ""
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Other, see Narrative",
+     "expected": "Other, see Narrative",
+     "sure": 0.54,
+     "read": "NM Crossing Roadway",
+     "quote": "ran into the roadway from the left side"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.61,
+     "read": "Unknown",
+     "quote": "The cat sustained injuries."
+    }
+   ]
+  },
+  {
+   "report_id": "13781-17789",
+   "company": "Tesla, Inc.",
+   "submitted": "NOV-2026",
+   "story": "Summary: The ADS was stopped at a red light at an intersection. A semi-truck stopped in the adjacent left lane with its right turn signal active began to steer toward the ADS. In response, the ADS increased vehicle speed to as fast as 2MPH and steered to the right, and the front right of the semi-truck collided with the rear left of the ADS. The ADS had no passengers in the vehicle.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Heavy Truck",
+     "expected": "Heavy Truck",
+     "sure": 0.96,
+     "read": "Heavy Truck",
+     "quote": "A semi-truck stopped in the adjacent left lane"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Intersection",
+     "expected": "Street",
+     "sure": 0.79,
+     "read": "Intersection",
+     "quote": "stopped at a red light at an intersection"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Changing Lanes",
+     "expected": "Changing Lanes",
+     "sure": 0.5,
+     "read": "Changing Lanes",
+     "quote": "began to steer toward the ADS"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.95,
+     "read": "Unknown",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "report_id": "30530-17748",
+   "company": "Aurora Operations, Inc.",
+   "submitted": "NOV-2026",
+   "story": "At 9:36 pm CST on October [XXX], 2026 in Midland, Texas, an Aurora vehicle was traveling westbound at approximately 54 mph on [XXX] near [XXX] during a driverless mission. The Aurora vehicle was in autonomy. The Aurora vehicle was traveling straight in the rightmost lane. A tractor-trailer was passing in the adjacent left lane. As the tractor-trailer was passing the Aurora vehicle, the Aurora vehicle began slowing and then proceeded to merge into the left lane. The front left of the Aurora vehicle made contact with the rear side of the other vehicle's trailer. The Aurora vehicle was traveling at approximately 40 mph at the time of the contact. Following the collision, the Aurora vehicle came to a stop and was later recovered from the scene. The other vehicle did not pull over following the contact and drove away from the scene. No injuries were reported. The Aurora vehicle sustained damage. Aurora will supplement or modify its reporting should additional relevant information become available.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Other, see Narrative",
+     "expected": "Heavy Truck",
+     "sure": 0.98,
+     "read": "Heavy Truck",
+     "quote": "A tractor-trailer was passing in the adjacent left lane."
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Highway / Freeway",
+     "expected": "Highway / Freeway",
+     "sure": 0.8,
+     "read": "Highway / Freeway",
+     "quote": "traveling westbound at approximately 54 mph"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Proceeding Straight",
+     "expected": "Proceeding Straight",
+     "sure": 0.84,
+     "read": "Passing",
+     "quote": "A tractor-trailer was passing in the adjacent left lane."
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.99,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "The Aurora vehicle sustained damage."
+    }
+   ]
+  },
+  {
+   "report_id": "35021-16694",
+   "company": "MOIA America LLC",
+   "submitted": "SEP-2026",
+   "story": "On August [XXX], 2026, at approximately 1:05 PM PDT, a MOIA autonomous vehicle (MOIA AV) was operating in autonomous mode in Beverly Hills, California, with a safety driver seated in the driver’s seat. The MOIA AV was traveling eastbound on [XXX] and initiated a right turn onto southbound [XXX]. During the turn, the rear passenger-side wheel of the MOIA AV made contact with the curb. At the time of contact, the automated driving system was engaged. Following the contact, the safety driver assumed manual control, pulled over, and assessed the vehicle. No injuries were reported. No other vehicles, pedestrians, or other road users were involved. No airbags deployed. The MOIA AV sustained a small scratch to the rear passenger-side wheel. The vehicle was not towed and remained drivable. Law enforcement was not contacted. MOIA is reporting this crash under Request No. 2 of Standing General Order 2021-01. MOIA is reviewing the vehicle data and may supplement or correct this report as additional information becomes available.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Other Fixed Object",
+     "expected": "Other, see Narrative",
+     "sure": 0.55,
+     "read": "Other Fixed Object",
+     "quote": "made contact with the curb"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Intersection",
+     "expected": "Intersection",
+     "sure": 0.82,
+     "read": "Intersection",
+     "quote": "initiated a right turn onto southbound"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "No other party",
+     "expected": "Other, see Narrative",
+     "sure": 0.57,
+     "read": "No other party",
+     "quote": "No other vehicles, pedestrians, or other road users were involved."
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.88,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "No injuries were reported."
+    }
+   ]
+  },
+  {
+   "report_id": "30410-16824",
+   "company": "Motional",
+   "submitted": "OCT-2026",
+   "story": "On September [XXX], 2026, at approximately 8:30 AM PT, a Motional IONIQ 5 Robotaxi (VIN [XXX]) was operating in autonomous mode in Las Vegas, Nevada, with a Safety Driver in the driver’s seat. The Motional vehicle was traveling within the [XXX] Hotel & Casino pick-up and drop-off [XXX] area in lane three from the curb. The Motional vehicle came to a stop at the designated drop-off point. After dropping passengers and departing a designated drop-off point in lane three with its right-turn signal activated, the Motional vehicle turned right and made contact at 5 MPH with a movable, narrow sign indicating a pick-up lane. Following the contact, the vehicle’s onboard Collision Detection system triggered. The Safety Driver disengaged autonomous mode and brought the vehicle to a stop. The Safety Driver then maneuvered the Motional vehicle out of the [XXX] lane to a location that did not impede traffic. No injuries were reported, no airbags deployed, and the Motional vehicle sustained minor cosmetic damage",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Other Fixed Object",
+     "expected": "Other, see Narrative",
+     "sure": 0.93,
+     "read": "Other, see Narrative",
+     "quote": "made contact at 5 MPH with a movable, narrow sign"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Parking Lot",
+     "expected": "Street",
+     "sure": 0.97,
+     "read": "Street",
+     "quote": "pick-up and drop-off [XXX] area in lane three from the curb"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "No other party",
+     "expected": "Other, see Narrative",
+     "sure": 0.84,
+     "read": "No other party",
+     "quote": "made contact at 5 MPH with a movable, narrow sign"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.81,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "No injuries were reported, no airbags deployed, and the Motional vehicle sustained minor cosmetic damage"
+    }
+   ]
+  },
+  {
+   "report_id": "33504-17749",
+   "company": "Waabi",
+   "submitted": "NOV-2026",
+   "story": "On October [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION], 2026 at approximately [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION], a Waabi autonomous truck (the “Waabi AV”) was driving on [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION] with the ADS engaged. The Waabi AV was traveling in the middle lane of a three lane highway at approximately 62 mph. A box truck traveling in the left lane attempted to overtake the Waabi AV at a substantially higher speed. Part way through the overtaking maneuver, the box truck entered the Waabi AV’s lane of travel, striking components of the Waabi tractor. The Waabi AV sustained minor damage to the sensor pod and mirror. No injuries were reported.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Heavy Truck",
+     "expected": "Heavy Truck",
+     "sure": 0.96,
+     "read": "Heavy Truck",
+     "quote": "A box truck traveling in the left lane attempted to overtake"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Highway / Freeway",
+     "expected": "Highway / Freeway",
+     "sure": 0.94,
+     "read": "Highway / Freeway",
+     "quote": "three lane highway"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Passing",
+     "expected": "Passing",
+     "sure": 0.44,
+     "read": "Passing",
+     "quote": "attempted to overtake the Waabi AV at a substantially higher speed"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.98,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "No injuries were reported."
+    }
+   ]
+  },
+  {
+   "report_id": "30330-16576",
+   "company": "TORC Robotics, Inc.",
+   "submitted": "SEP-2026",
+   "story": "On August [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION] 2026, a Torc autonomous vehicle (\"Torc AV\") operating in the Fort Worth area was travelling eastbound on the single lane [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION] Texas U-turn with the ADS engaged. The Torc AV stopped at the stop sign to take a left [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]. Once traffic cleared, the Torc AV began to proceed forward, taking a wide left turn to accommodate the standard 53-foot dry van trailer. During this turn, a gray Chevrolet Malibu behind the Torc AV attempted to illegally pass the Torc AV by undercutting it on the left by departing the marked travel lane into the striped shoulder. The Malibu slowed past the stop bar before the Torc AV trailer had completed the turn. As the trailer turned, the driver's side skirt of the trailer impacted the passenger side of the Malibu, followed shortly by the tandem wheels. The ADS remained engaged through initial contact. The safety driver quickly disengaged ADS [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION] after the tandem wheels contacted the Malibu, assumed manual control, and then pulled the truck to a stop in the right-hand lane [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]. Shortly thereafter, the Malibu completed its left turn and parked behind the Torc AV. The Torc trailer had superficial damage to the side skirt, and the Malibu suffered body damage to the front and rear passenger side doors. No airbag deployment occurred in either vehicle. Both vehicles were driven from the point of impact to the roadside under their own power. Fort Worth Police arrived and released the Torc AV from the scene. No injuries were reported at the scene. Data Availability: Other - ADS related data",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Passenger Car",
+     "expected": "Passenger Car",
+     "sure": 0.99,
+     "read": "Passenger Car",
+     "quote": "a gray Chevrolet Malibu behind the Torc AV"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Intersection",
+     "expected": "Intersection",
+     "sure": 0.79,
+     "read": "Intersection",
+     "quote": "stopped at the stop sign to take a left"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Making Left Turn",
+     "expected": "Proceeding Straight",
+     "sure": 0.39,
+     "read": "Passing",
+     "quote": "attempted to illegally pass the Torc AV by undercutting it on the left"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.98,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "No injuries were reported at the scene."
+    }
+   ]
+  },
+  {
+   "report_id": "30451-17156",
+   "company": "Gatik AI Inc.",
+   "submitted": "OCT-2026",
+   "story": "On September [XXX], 2026, a minor property damage only incident occurred at approximately 9:20 PM Mountain Time, when a Gatik truck operating with its Level 4 ADS system was engaged in autonomous mode while travelling eastbound on [XXX] at its intersection with [XXX] in Peoria, Arizona. At the time of the incident, the Gatik truck was in the leftmost through-lane of a 3-lane eastbound roadway when the left (drivers) side aspect of the Gatik AV made light contact with the front right corner panel of a passenger vehicle stopped in the dedicated left turn lane at the intersection of [XXX] and [XXX]. The event only resulted in minor damage to the front right aspect of the passenger vehicle's bumper cover. No other structural body contact/damage occurred on either vehicle, and no injuries were reported.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Passenger Car",
+     "expected": "Passenger Car",
+     "sure": 0.99,
+     "read": "Passenger Car",
+     "quote": "a passenger vehicle stopped in the dedicated left turn lane"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Street",
+     "expected": "Intersection",
+     "sure": 0.92,
+     "read": "Intersection",
+     "quote": "travelling eastbound on [XXX] at its intersection with [XXX]"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Stopped",
+     "expected": "Stopped",
+     "sure": 0.59,
+     "read": "Stopped",
+     "quote": "a passenger vehicle stopped in the dedicated left turn lane"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.98,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "no injuries were reported."
+    }
+   ]
+  },
+  {
+   "report_id": "30413-17716",
+   "company": "May Mobility",
+   "submitted": "NOV-2026",
+   "story": "On October [XXX], 2026, at 11:53 a.m. CT, a May Mobility autonomous vehicle (AV) was driving westbound in autonomous mode in the right lane of a roadway in Arlington, Texas, approaching an intersection on a curved section of roadway with a curb along the right side of the lane. A passenger vehicle passed the May AV in the adjacent left lane. The passing vehicle appeared to begin a lane change toward the May AV by crossing slightly into the May AV's lane before returning to its own lane. The AV moved to the right within its lane in response, traveled onto a depressed storm drain, and made contact with the curb, causing damage to the front and rear passenger-side tires and rims. There was no body damage and no contact with another vehicle or road user. No injuries were reported, no towing was needed, and no airbags were deployed. May Mobility is reporting this event under Request No. 2 of Standing General Order 2021-01. May Mobility may supplement or correct its reporting with additional information as it becomes available.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Other Fixed Object",
+     "expected": "Other Fixed Object",
+     "sure": 0.68,
+     "read": "Other Fixed Object",
+     "quote": "made contact with the curb"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Street",
+     "expected": "Street",
+     "sure": 0.86,
+     "read": "Street",
+     "quote": "approaching an intersection on a curved section of roadway"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "No other party",
+     "expected": "No other party",
+     "sure": 0.62,
+     "read": "No other party",
+     "quote": "no contact with another vehicle or road user"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "No Injured Reported",
+     "expected": "No Injured Reported",
+     "sure": 0.54,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "causing damage to the front and rear passenger-side tires and rims"
+    }
+   ]
+  },
+  {
+   "report_id": "30634-16662",
+   "company": "PlusAI Inc",
+   "submitted": "SEP-2026",
+   "story": "The subject vehicle (V1) was traveling southbound on the [XXX] connector ramp approaching Interstate [XXX] South. V1 was traveling at approximately 55 mph and proceeding within its lane as the roadway narrowed from two lanes to one. A white tractor-trailer (V2) traveling on the driver's side of V1 moved across the lane boundary, attempting to merge into the lane V1 was occupying before fully clearing the subject vehicle. During this movement, V2 made minor contact with V1's driver-side exterior mirror. V1's safety driver took control of the subject vehicle and maneuvered it to the shoulder, where it came to a complete stop. V2 did not stop and continued driving southbound on Interstate [XXX].",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Other, see Narrative",
+     "expected": "Heavy Truck",
+     "sure": 0.95,
+     "read": "Heavy Truck",
+     "quote": "A white tractor-trailer (V2) traveling on the driver's side of V1"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Highway / Freeway",
+     "expected": "Highway / Freeway",
+     "sure": 0.97,
+     "read": "Highway / Freeway",
+     "quote": "connector ramp approaching Interstate [XXX] South"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Merging",
+     "expected": "Changing Lanes",
+     "sure": 0.24,
+     "read": "Merging",
+     "quote": "attempting to merge into the lane V1 was occupying"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.9,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "made minor contact with V1's driver-side exterior mirror"
+    }
+   ]
+  },
+  {
+   "report_id": "31101-17535",
+   "company": "Avride Inc.",
+   "submitted": "NOV-2026",
+   "story": "On October [XXX], 2026 at 12:24 PM, an AVRIDE autonomous vehicle (the \"AVRIDE AV\") was involved in a collision in Austin, TX at the intersection of [XXX] and [XXX]. The AVRIDE AV was traveling southeastbound on [XXX] in autonomous mode as it approached the intersection with [XXX]. The AVRIDE AV came to a complete stop to wait for traffic to clear before making a turn onto [XXX]. An SUV approaching from behind failed to come to a stop. This resulted in the front of the SUV making contact with the rear of the AVRIDE AV. The SUV sustained damage. No injuries were reported.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "SUV",
+     "expected": "SUV",
+     "sure": 0.99,
+     "read": "SUV",
+     "quote": "An SUV approaching from behind failed to come to a stop."
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Intersection",
+     "expected": "Intersection",
+     "sure": 0.52,
+     "read": "Intersection",
+     "quote": "at the intersection of [XXX] and [XXX]"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Proceeding Straight",
+     "expected": "Proceeding Straight",
+     "sure": 0.92,
+     "read": "Proceeding Straight",
+     "quote": "An SUV approaching from behind failed to come to a stop."
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.89,
+     "read": "No Injured Reported",
+     "quote": "No injuries were reported."
+    }
+   ]
+  },
+  {
+   "report_id": "34952-16883",
+   "company": "Stack AV",
+   "submitted": "SEP-2026",
+   "story": "On September [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION], 2026, a Stack AV tractor was traveling westbound on [REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION] in autonomous mode in the right-most lane. Another tractor-trailer merged from the left-most lane into the Stack AV tractor's lane, resulting in the other trailer making contact with the left front side of the Stack tractor. The driver of the Stack AV tractor disengaged the Stack AV tractors ADS just before the other vehicles trailer made contact with the Stack AV tractor. No injuries were reported. The Stack AV tractor came to a stop at the scene, and necessary information was exchanged. Law enforcement were contacted and responded to the scene. The Stack AV tractor was subsequently towed.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Heavy Truck",
+     "expected": "Heavy Truck",
+     "sure": 0.98,
+     "read": "Heavy Truck",
+     "quote": "Another tractor-trailer merged from the left-most lane"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Highway / Freeway",
+     "expected": "Street",
+     "sure": 0.72,
+     "read": "Unknown",
+     "quote": ""
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Changing Lanes",
+     "expected": "Merging",
+     "sure": 0.53,
+     "read": "Merging",
+     "quote": "Another tractor-trailer merged from the left-most lane into the Stack AV tractor's lane"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.75,
+     "read": "No Injured Reported",
+     "quote": "No injuries were reported."
+    }
+   ]
+  },
+  {
+   "report_id": "30291-17388",
+   "company": "Nuro",
+   "submitted": "OCT-2026",
+   "story": "On the afternoon of October [XXX], 2026, in a parking lot in Sunnyvale, CA, a Nuro Gravity performed a maneuver in autonomous mode under the supervision of an autonomous vehicle operator (AVO). As part of this maneuver, the vehicle came to a stop and shifted into reverse, preparing a multipoint turn. While it was still stopped, the AVO disengaged the ADS. In so doing, the AVO selected the accelerator pedal instead of the brake, causing the vehicle to accelerate in reverse under manual control. The vehicle traveled in reverse, and appears to have made contact with a pedestrian's hand at ~12 mph. After reaching a speed of ~17 mph, the AVO applied the brakes and collided with one vehicle at ~16.6 mph, followed by collisions with two parked vehicles at lower speeds. The ADS was disengaged and the vehicle was in manual control during both the possible pedestrian contact and the subsequent vehicle collisions. The Sunnyvale police department was called to the scene, and made a report. The pedestrian reported to police that they suffered a minor injury. In addition, the AVO sought medical treatment at a hospital later that day. Nuro is not aware of any other injuries related to this incident, and EMS was not called to the scene. The Nuro vehicle was towed away as a precaution. All three other vehicles sustained damage, but no tow truck was required. No airbags were deployed in any of the vehicles involved.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Other, see Narrative",
+     "expected": "Non-Motorist: Pedestrian",
+     "sure": 0.31,
+     "read": "Non-Motorist: Pedestrian",
+     "quote": "appears to have made contact with a pedestrian's hand at ~12 mph"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Parking Lot",
+     "expected": "Parking Lot",
+     "sure": 0.88,
+     "read": "Parking Lot",
+     "quote": "in a parking lot in Sunnyvale, CA"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Other, see Narrative",
+     "expected": "No other party",
+     "sure": 0.57,
+     "read": "Unknown",
+     "quote": ""
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Minor W/ Hospitalization",
+     "expected": "Minor W/ Hospitalization",
+     "sure": 0.81,
+     "read": "Minor W/ Hospitalization",
+     "quote": "the AVO sought medical treatment at a hospital later that day"
+    }
+   ]
+  },
+  {
+   "report_id": "34966-17064",
+   "company": "Bot Auto",
+   "submitted": "OCT-2026",
+   "story": "When subject vehicle was traveling on [XXX] SB near [XXX] in Houston, TX at 61 mph in the rightmost lane a plastic chair fell off another vehicle, crossed from leftward lanes into path, and struck the left front fascia of the subject vehicle. Fascia damage to subject vehicle at left front corner, front face of the fascia creating hole (approx. 2\" x 3\") through fascia. Subject vehicle had autonomy system engaged at the time of chair contact, driver took control disengaging autonomy system following the chair contact to pullover to emergency lane and inspect damage.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Other, see Narrative",
+     "expected": "Other, see Narrative",
+     "sure": 0.97,
+     "read": "Other, see Narrative",
+     "quote": "a plastic chair fell off another vehicle"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Highway / Freeway",
+     "expected": "Highway / Freeway",
+     "sure": 0.94,
+     "read": "Highway / Freeway",
+     "quote": "pullover to emergency lane"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Other, see Narrative",
+     "expected": "Other, see Narrative",
+     "sure": 0.87,
+     "read": "Other, see Narrative",
+     "quote": "crossed from leftward lanes into path"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.96,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "Fascia damage to subject vehicle at left front corner"
+    }
+   ]
+  },
+  {
+   "report_id": "30270-17708",
+   "company": "Waymo LLC",
+   "submitted": "NOV-2026",
+   "story": "On November [XXX], 2026 at 2:22 PM PST, a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Los Angeles, California was in a collision involving an SUV on [XXX] at the eastbound [XXX] offramp, near [XXX]. The Waymo AV was traveling northwestbound in the leftmost lane on [XXX] and slowing as it approached a red light at the intersection with [XXX]. While the Waymo AV was slowing, an SUV traveling northwestbound in the rightmost lane, the eastbound [XXX] merge offramp onto [XXX], changed lanes to the adjacent middle lane, crossing the solid white lane line, and continued to change lanes entering the Waymo AV's lane of travel, and the front left side of the SUV made contact with the front right side of the Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. Both vehicles sustained damage. The passenger in the Waymo AV alleged minor injuries. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "SUV",
+     "expected": "SUV",
+     "sure": 0.98,
+     "read": "SUV",
+     "quote": "an SUV traveling northwestbound in the rightmost lane"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Street",
+     "expected": "Street",
+     "sure": 0.98,
+     "read": "Street",
+     "quote": "slowing as it approached a red light at the intersection"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Changing Lanes",
+     "expected": "Changing Lanes",
+     "sure": 0.86,
+     "read": "Changing Lanes",
+     "quote": "changed lanes to the adjacent middle lane"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Minor W/O Hospitalization",
+     "expected": "Minor W/O Hospitalization",
+     "sure": 0.97,
+     "read": "Minor W/O Hospitalization",
+     "quote": "The passenger in the Waymo AV alleged minor injuries."
+    }
+   ]
+  },
+  {
+   "report_id": "30270-17707",
+   "company": "Waymo LLC",
+   "submitted": "NOV-2026",
+   "story": "On November [XXX], 2026 at 6:18 PM EST, a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Orlando, Florida was in a collision involving a passenger car on [XXX] near [XXX]. The Waymo AV was traveling northbound in the second from right lane on [XXX] and slowing in a queue of traffic. As the Waymo AV came to a stop, a passenger car, initially traveling southbound in the designated left turn lane on [XXX] initiated a U-turn onto northbound [XXX], behind the Waymo AV, and began to enter the rightmost lane of [XXX]. A pickup truck traveling northbound in the rightmost lane approached the passenger car from behind and maneuvered to the right, mounting the east curb, and the front left side of the pickup truck made contact with the right side of the passenger car. The passenger car was pushed to the left towards the Waymo AV, and the front left side of the passenger car made contact with the rear right side of the stationary Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The passenger car and the pickup truck sustained damage. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Passenger Car",
+     "expected": "Passenger Car",
+     "sure": 0.99,
+     "read": "Passenger Car",
+     "quote": "a collision involving a passenger car on"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Street",
+     "expected": "Street",
+     "sure": 0.99,
+     "read": "Street",
+     "quote": "slowing in a queue of traffic"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Other, see Narrative",
+     "expected": "Making U-Turn",
+     "sure": 0.32,
+     "read": "Making U-Turn",
+     "quote": "initiated a U-turn onto northbound"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.99,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "The passenger car and the pickup truck sustained damage."
+    }
+   ]
+  },
+  {
+   "report_id": "30270-17799",
+   "company": "Waymo LLC",
+   "submitted": "NOV-2026",
+   "story": "On November [XXX], 2026 at 1:00 PM MST, a Waymo Autonomous Vehicle (\"Waymo AV\") operating in Phoenix, Arizona was in a collision involving a heavy truck on [XXX] near [XXX]. The Waymo AV was parked facing north, in the parking lane, along the east curb on [XXX], when a heavy truck traveling northbound on [XXX] began passing the Waymo AV to the left. As the heavy truck passed, it maneuvered right towards the east curb, and the rear right side of the heavy truck's trailer made contact with the front left side of the parked Waymo AV. At the time of the impact, the Waymo AV's Level 4 ADS was engaged in autonomous mode. The Waymo AV sustained damage. Waymo became aware of the tow on November 16, 2026 after an additional review of available information. Waymo is reporting this crash under Request No. 1 of Standing General Order 2021-01 because a vehicle involved was towed away. Waymo may supplement or correct its reporting with additional information as it may become available.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Heavy Truck",
+     "expected": "Heavy Truck",
+     "sure": 0.99,
+     "read": "Heavy Truck",
+     "quote": "a heavy truck traveling northbound on"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Street",
+     "expected": "Street",
+     "sure": 0.98,
+     "read": "Parking Lot",
+     "quote": "in the parking lane, along the east curb"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Passing",
+     "expected": "Proceeding Straight",
+     "sure": 0.5,
+     "read": "Passing",
+     "quote": "began passing the Waymo AV to the left"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.99,
+     "read": "Property Damage. No Injured Reported",
+     "quote": "The Waymo AV sustained damage."
+    }
+   ]
+  },
+  {
+   "report_id": "13781-17788",
+   "company": "Tesla, Inc.",
+   "submitted": "NOV-2026",
+   "story": "Summary: The ADS was slowing down to yield for crossing traffic at a left turn when it was rear-ended by a passenger car. The ADS had two passengers in the vehicle.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Passenger Car",
+     "expected": "Passenger Car",
+     "sure": 0.99,
+     "read": "Passenger Car",
+     "quote": "rear-ended by a passenger car"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Street",
+     "expected": "Intersection",
+     "sure": 0.63,
+     "read": "Intersection",
+     "quote": "slowing down to yield for crossing traffic at a left turn"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Proceeding Straight",
+     "expected": "Proceeding Straight",
+     "sure": 0.85,
+     "read": "Proceeding Straight",
+     "quote": "rear-ended by a passenger car"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.94,
+     "read": "Unknown",
+     "quote": ""
+    }
+   ]
+  },
+  {
+   "report_id": "13781-17787",
+   "company": "Tesla, Inc.",
+   "submitted": "NOV-2026",
+   "story": "Summary: The ADS was stopped in traffic on a city street. A pickup truck that was stopped behind the ADS proceeded forward and rear-ended the ADS. The ADS had two passengers in the vehicle.",
+   "fields": [
+    {
+     "question": "What the AV hit or was hit by",
+     "filed": "Pickup Truck",
+     "expected": "Pickup Truck",
+     "sure": 0.99,
+     "read": "Pickup Truck",
+     "quote": "A pickup truck that was stopped behind the ADS"
+    },
+    {
+     "question": "Type of road the AV was on",
+     "filed": "Street",
+     "expected": "Street",
+     "sure": 0.98,
+     "read": "Street",
+     "quote": "stopped in traffic on a city street"
+    },
+    {
+     "question": "What the other party was doing before the crash",
+     "filed": "Proceeding Straight",
+     "expected": "Proceeding Straight",
+     "sure": 0.95,
+     "read": "Proceeding Straight",
+     "quote": "proceeded forward and rear-ended the ADS"
+    },
+    {
+     "question": "Highest injury confirmed or alleged",
+     "filed": "Property Damage. No Injured Reported",
+     "expected": "Property Damage. No Injured Reported",
+     "sure": 0.92,
+     "read": "Unknown",
+     "quote": ""
+    }
+   ]
+  }
+ ]
+}

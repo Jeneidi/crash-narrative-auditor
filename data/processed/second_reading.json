@@ -1,0 +1,1026 @@
+{
+ "reader": "Claude Opus 5.6, blind to the source and the tool's answer. No person has checked these labels.",
+ "claims": [
+  {
+   "key": "30410-16557v1",
+   "field": "crash_partner",
+   "filed": "Non-Motorist: Cyclist",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-17258v1",
+   "field": "roadway_type",
+   "filed": "Highway / Freeway",
+   "sources": [
+    "new flag"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16551v1",
+   "field": "other_party_movement",
+   "filed": "Traveling Wrong Way",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-17578v1",
+   "field": "crash_partner",
+   "filed": "Passenger Car",
+   "sources": [
+    "new flag",
+    "first version list"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16260v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30451-16657v1",
+   "field": "injury_severity",
+   "filed": "Property Damage. No Injured Reported",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16203v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-17313v1",
+   "field": "other_party_movement",
+   "filed": "Other, see Narrative",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16830v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-17540v1",
+   "field": "other_party_movement",
+   "filed": "Passing",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "13781-17789v1",
+   "field": "av_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "new flag"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30610-17778v1",
+   "field": "injury_severity",
+   "filed": "Property Damage. No Injured Reported",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16779v1",
+   "field": "other_party_movement",
+   "filed": "Entering Traffic",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16644v1",
+   "field": "av_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "13781-17779v1",
+   "field": "other_party_movement",
+   "filed": "Making Right Turn",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-17524v1",
+   "field": "other_party_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "13781-17781v1",
+   "field": "other_party_movement",
+   "filed": "Making Left Turn",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16918v1",
+   "field": "crash_partner",
+   "filed": "Passenger Car",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16818v1",
+   "field": "av_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-17486v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16493v1",
+   "field": "crash_partner",
+   "filed": "Passenger Car",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16650v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "new flag"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16814v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "13781-16679v1",
+   "field": "roadway_type",
+   "filed": "Parking Lot",
+   "sources": [
+    "new flag"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16404v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-17130v1",
+   "field": "other_party_movement",
+   "filed": "Traveling Wrong Way",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16490v1",
+   "field": "other_party_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-17640v1",
+   "field": "crash_partner",
+   "filed": "Passenger Car",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16948v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-17041v1",
+   "field": "other_party_movement",
+   "filed": "Traveling Wrong Way",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16889v1",
+   "field": "av_movement",
+   "filed": "Parked",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-17389v1",
+   "field": "av_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30410-16824v1",
+   "field": "roadway_type",
+   "filed": "Parking Lot",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-17483v1",
+   "field": "engagement",
+   "filed": "Not engaged",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16905v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16396v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-17389v1",
+   "field": "other_party_movement",
+   "filed": "Entering Traffic",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30291-17388v1",
+   "field": "injury_severity",
+   "filed": "Minor W/ Hospitalization",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16491v1",
+   "field": "other_party_movement",
+   "filed": "Traveling Wrong Way",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16899v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30610-16714v1",
+   "field": "other_party_movement",
+   "filed": "Making Right Turn",
+   "sources": [
+    "new flag"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16736v1",
+   "field": "av_movement",
+   "filed": "Stopped",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30610-16265v1",
+   "field": "injury_severity",
+   "filed": "Property Damage. No Injured Reported",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "34952-16883v1",
+   "field": "engagement",
+   "filed": "Not engaged",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30610-17762v1",
+   "field": "injury_severity",
+   "filed": "Property Damage. No Injured Reported",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30610-17762v1",
+   "field": "av_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16655v1",
+   "field": "av_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-17200v1",
+   "field": "other_party_movement",
+   "filed": "Making Left Turn",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-17032v1",
+   "field": "roadway_type",
+   "filed": "Intersection",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16912v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16779v1",
+   "field": "av_movement",
+   "filed": "Stopped",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-17288v1",
+   "field": "other_party_movement",
+   "filed": "Lane / Road Departure",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-17260v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-17348v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16654v1",
+   "field": "av_movement",
+   "filed": "Stopped",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-17544v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "35021-16402v1",
+   "field": "injury_severity",
+   "filed": "Property Damage. No Injured Reported",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-17432v1",
+   "field": "av_movement",
+   "filed": "Making Left Turn",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16259v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "13781-17554v1",
+   "field": "other_party_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16895v1",
+   "field": "other_party_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "new flag"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "13781-17779v1",
+   "field": "injury_severity",
+   "filed": "Property Damage. No Injured Reported",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16911v1",
+   "field": "other_party_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16374v1",
+   "field": "other_party_movement",
+   "filed": "Passing",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "35021-16694v1",
+   "field": "injury_severity",
+   "filed": "Property Damage. No Injured Reported",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30291-17388v1",
+   "field": "crash_partner",
+   "filed": "Other, see Narrative",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30413-16664v1",
+   "field": "crash_partner",
+   "filed": "SUV",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30330-16576v1",
+   "field": "other_party_movement",
+   "filed": "Making Left Turn",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16579v1",
+   "field": "engagement",
+   "filed": "Not engaged",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16375v1",
+   "field": "other_party_movement",
+   "filed": "Other, see Narrative",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30610-17190v1",
+   "field": "other_party_movement",
+   "filed": "Backing",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16836v1",
+   "field": "other_party_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-17486v1",
+   "field": "other_party_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16202v1",
+   "field": "av_movement",
+   "filed": "Stopped",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-17558v1",
+   "field": "av_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-17050v1",
+   "field": "other_party_movement",
+   "filed": "Other, see Narrative",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30610-16885v1",
+   "field": "other_party_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16277v1",
+   "field": "other_party_movement",
+   "filed": "Entering Traffic",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-17422v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "new flag"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30610-17187v1",
+   "field": "av_movement",
+   "filed": "Stopped",
+   "sources": [
+    "new flag"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16552v1",
+   "field": "av_movement",
+   "filed": "Lane / Road Departure",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30530-17748v1",
+   "field": "crash_partner",
+   "filed": "Other, see Narrative",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16342v1",
+   "field": "av_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-17138v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16813v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16816v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16663v1",
+   "field": "other_party_movement",
+   "filed": "Entering Traffic",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "13781-17301v1",
+   "field": "roadway_type",
+   "filed": "Parking Lot",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16458v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "new flag",
+    "first version list"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-17153v1",
+   "field": "other_party_movement",
+   "filed": "Other, see Narrative",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16300v1",
+   "field": "other_party_movement",
+   "filed": "Other, see Narrative",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16793v1",
+   "field": "other_party_movement",
+   "filed": "Entering Traffic",
+   "sources": [
+    "new flag",
+    "first version list"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16736v1",
+   "field": "roadway_type",
+   "filed": "Street",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-16896v1",
+   "field": "other_party_movement",
+   "filed": "Other, see Narrative",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "35021-16401v2",
+   "field": "roadway_type",
+   "filed": "Parking Lot",
+   "sources": [
+    "new flag"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30291-17388v1",
+   "field": "engagement",
+   "filed": "Not engaged",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-17432v1",
+   "field": "other_party_movement",
+   "filed": "Making Left Turn",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30610-16696v1",
+   "field": "crash_partner",
+   "filed": "Passenger Car",
+   "sources": [
+    "new flag",
+    "first version list"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16905v1",
+   "field": "other_party_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "13781-17303v1",
+   "field": "other_party_movement",
+   "filed": "Making Left Turn",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30270-17524v1",
+   "field": "roadway_type",
+   "filed": "Intersection",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-16915v1",
+   "field": "crash_partner",
+   "filed": "SUV",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16644v1",
+   "field": "crash_partner",
+   "filed": "Other Fixed Object",
+   "sources": [
+    "first version list"
+   ],
+   "label": "arguable"
+  },
+  {
+   "key": "30610-17762v1",
+   "field": "other_party_movement",
+   "filed": "Making Left Turn",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30610-17182v1",
+   "field": "other_party_movement",
+   "filed": "Backing",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30610-17187v1",
+   "field": "injury_severity",
+   "filed": "Property Damage. No Injured Reported",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30610-16700v1",
+   "field": "injury_severity",
+   "filed": "Property Damage. No Injured Reported",
+   "sources": [
+    "first version list"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30291-17071v1",
+   "field": "engagement",
+   "filed": "Not engaged",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-16647v1",
+   "field": "other_party_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30610-16714v1",
+   "field": "av_movement",
+   "filed": "Making Right Turn",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "fits"
+  },
+  {
+   "key": "30270-17704v1",
+   "field": "other_party_movement",
+   "filed": "Entering Traffic",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-17432v1",
+   "field": "crash_partner",
+   "filed": "Heavy Truck",
+   "sources": [
+    "new flag"
+   ],
+   "label": "ruled_out"
+  },
+  {
+   "key": "30270-17164v1",
+   "field": "av_movement",
+   "filed": "Proceeding Straight",
+   "sources": [
+    "not flagged"
+   ],
+   "label": "arguable"
+  }
+ ]
+}

@@ -44,3 +44,6 @@ Planted errors: in 150 random new reports one filed answer is swapped for anothe
 
 ## Spend
 Cap $20 at list price. $6.70 used before the final test.
+
+## After the test
+Added after the run. Both wins were met. Gain over the first version 31.8 points (29.7 to 33.9), over the most common answer 35.9 (33.7 to 38.2), over the words-only model 6.0 (4.4 to 7.7). 28 of 37 flags were ruled out (75.7%), 67.7 points more than the first version's list (51.8 to 81.9). No method, prompt or threshold changed after the plan was committed. Total model spend about $10.60 at list price.

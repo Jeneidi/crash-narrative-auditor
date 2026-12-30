@@ -1,3 +1,4 @@
+"""Turn the saved results into the one file the site reads."""
 from __future__ import annotations
 
 import json
@@ -6,122 +7,34 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.core import FIELD_NAMES
-from scripts.evaluate import checked_results
+from src.data import CORE, read_rows
+from src.judge import QUESTION
+from src.predict import fit_predict
 
-
-FIELD_LABELS = {
-    "crash_partner": "Crash partner",
-    "roadway_type": "Roadway type",
-    "other_party_movement": "Other party movement",
-    "injury_severity": "Injury severity",
-}
+DATA = ROOT / "data/processed"
 
 
 def main() -> None:
-    processed = ROOT / "data/processed"
-    site_data = ROOT / "site/data"
-    site_data.mkdir(parents=True, exist_ok=True)
-    rows = json.loads((processed / "eval_rows.json").read_text())
-    model = checked_results(processed, rows)
-    metrics = json.loads((processed / "metrics.json").read_text())
-    demo_rows = json.loads((processed / "demo_rows.json").read_text())
-    runs = []
-    disagreements = []
-    disagreement_pairs = {}
-    for row in rows:
-        result = model[row["id"]]
-        answered_mismatches = []
-        for field in FIELD_NAMES:
-            filed = row[field]
-            predicted = result["prediction"][field]
-            if predicted == filed:
-                continue
-            if predicted == "not stated":
-                continue
-            answered_mismatches.append(field)
-            pair_key = (field, filed, predicted)
-            pair = disagreement_pairs.setdefault(
-                pair_key,
-                {
-                    "field": field,
-                    "label": FIELD_LABELS[field],
-                    "filed": filed,
-                    "model": predicted,
-                    "count": 0,
-                    "example": {
-                        "id": row["id"],
-                        "report_id": row["report_id"],
-                        "narrative": row["narrative"],
-                        "evidence": result["prediction"].get(f"{field}_evidence", ""),
-                    },
-                },
-            )
-            pair["count"] += 1
-        if answered_mismatches and len(disagreements) < 50:
-            disagreements.append(
-                {
-                    "id": row["id"],
-                    "report_id": row["report_id"],
-                    "narrative": row["narrative"],
-                    "mismatches": answered_mismatches,
-                    "filed": {field: row[field] for field in FIELD_NAMES},
-                    "model": {field: result["prediction"][field] for field in FIELD_NAMES},
-                }
-            )
-    top_pairs = sorted(disagreement_pairs.values(), key=lambda item: (-item["count"], item["label"], item["filed"], item["model"]))[:8]
-    for row in demo_rows:
-        result = model[row["id"]]
-        runs.append(
-            {
-                "id": row["id"],
-                "report_id": row["report_id"],
-                "reporting_entity": row["reporting_entity"],
-                "submission_date": row["submission_date"],
-                "narrative": row["narrative"],
-                "valid": result["valid"],
-                "fields": [
-                    {
-                        "key": field,
-                        "label": FIELD_LABELS[field],
-                        "predicted": result["prediction"][field],
-                        "filed": row[field],
-                        "evidence": result["prediction"].get(f"{field}_evidence", ""),
-                        "agree": result["prediction"][field] != "not stated" and result["prediction"][field] == row[field],
-                    }
-                    for field in FIELD_NAMES
-                ],
-            }
-        )
-    labels = json.loads((processed / "labels.json").read_text())
-    site_metrics = {
-        **metrics,
-        "recorded_with": "Claude Haiku 5.5 via Claude Code, 2026-10-12",
-        "split": "Newest 30% by report submission month plus every report from the smallest reporting entity",
-        "smallest_entity": labels["smallest_entity"],
-    }
-    (site_data / "demo.json").write_text(json.dumps({"recorded_with": site_metrics["recorded_with"], "runs": runs}, indent=2, ensure_ascii=False) + "\n")
-    (site_data / "metrics.json").write_text(json.dumps(site_metrics, indent=2) + "\n")
-    (site_data / "disagreements.json").write_text(
-        json.dumps(
-            {
-                "count_listed": len(disagreements),
-                "pair_count": len(disagreement_pairs),
-                "disagreement_slots": sum(pair["count"] for pair in disagreement_pairs.values()),
-                "note": "Only accepted answers can disagree. The first 50 rows with disagreements are queued for review. No hand check was performed.",
-                "top_pairs": top_pairs,
-                "items": disagreements,
-            },
-            indent=2,
-            ensure_ascii=False,
-        )
-        + "\n"
-    )
-    print(f"site_runs={len(runs)}")
-    print(f"disagreements_listed={len(disagreements)}")
-    print(f"disagreement_pairs={len(disagreement_pairs)}")
-    for pair in top_pairs:
-        print(f"disagreement_pair={pair['label']} | {pair['filed']} -> {pair['model']} | count={pair['count']}")
+    reading = {x["key"]: x["reading"] for name in ("past", "new") for x in read_rows(DATA / f"readings_{name}.jsonl.gz")}
+    rows = [{**row, "reading": reading[row["key"]]} for row in read_rows(DATA / "reports.jsonl.gz")]
+    past, new = ([row for row in rows if row["split"] == name] for name in ("past", "new"))
+    source = {row["key"]: row for row in new}
+    label = {(x["key"], x["field"]): x["label"] for x in json.loads((DATA / "second_reading.json").read_text())["claims"]}
+    flags = [{"question": QUESTION[f["field"]], "company": source[f["key"]]["entity"], "report_id": source[f["key"]]["report_id"],
+              "submitted": source[f["key"]]["submitted"], "story": source[f["key"]]["narrative"], "second_reading": label[f["key"], f["field"]],
+              **{k: f[k] for k in ("filed", "should_be", "quote", "why", "defence", "score")}}
+             for f in json.loads((DATA / "audit_new.json").read_text()) if f["verdict"] == "contradicted"]
+    # One report per company, then more in file order.
+    first = list({row["entity"]: row for row in reversed(new)}.values())
+    shown = (first + [row for row in new if row not in first])[:20]
+    expected = {field: fit_predict(past, shown, field) for field in CORE}
+    examples = [{"report_id": row["report_id"], "company": row["entity"], "submitted": row["submitted"], "story": row["narrative"],
+                 "fields": [{"question": QUESTION[f], "filed": row["filed"][f], "expected": expected[f][0][i], "sure": round(expected[f][1][i], 2),
+                             "read": row["reading"][f]["answer"], "quote": row["reading"][f]["quote"]} for f in CORE]}
+                for i, row in enumerate(shown)]
+    metrics = json.loads((DATA / "metrics.json").read_text())
+    (ROOT / "site/data/site.json").write_text(json.dumps({"metrics": metrics, "flags": flags, "examples": examples}, indent=1, ensure_ascii=False) + "\n")
+    print(f"flags={len(flags)} examples={len(examples)}")
 
 
 if __name__ == "__main__":

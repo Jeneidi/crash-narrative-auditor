@@ -21,7 +21,7 @@ mark { background: var(--field); color: var(--ink); }
 .metric-table-wrap { margin-top: 2rem; overflow-x: auto; }
 .metric-table { min-width: 48rem; }
 .metric-table td:first-child { font-weight: 650; }
-.metric-table td:nth-child(3) { font-weight: 800; }
+.metric-table td:nth-child(2) { font-weight: 800; }
 
 .review-list { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .review-item { display: grid; gap: 1rem clamp(1.5rem, 3vw, 2.5rem); padding-block: 1.5rem; border-top: 5px solid var(--ink); }
@@ -32,6 +32,9 @@ mark { background: var(--field); color: var(--ink); }
 .review-pair small { display: block; margin-bottom: 0.4rem; font-size: 0.9375rem; font-weight: 550; font-stretch: 100%; text-transform: none; }
 .review-pair .ticked::before { top: 1.35rem; }
 .review-item details { margin-block: 1rem 0.5rem; }
+.review-item .flag-why { margin-top: 1rem; }
+.review-item .flag-why + p { margin-top: 0.5rem; }
+#show-all { margin-top: 2rem; }
 .review-item summary { cursor: pointer; font-weight: 650; }
 .review-item details p { max-width: 46rem; margin-top: 0.75rem; }
 
@@ -48,15 +51,7 @@ mark { background: var(--field); color: var(--ink); }
 .answer .ticked, .answer .unticked { margin-top: 0.6rem; }
 .answer p + p { margin-top: 0.5rem; }
 
-.live { display: grid; gap: 1.25rem; justify-items: start; }
-.live > div { width: 100%; }
-.live-grid { display: grid; gap: 1.25rem 1rem; }
-.live textarea { min-height: 9rem; }
-.live-status { font-weight: 650; overflow-wrap: anywhere; }
-.live-status:empty { display: none; }
-
 @media (min-width: 640px) {
-  .live-grid { grid-template-columns: 11rem minmax(0, 1fr); }
   .review-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 900px) {
@@ -67,7 +62,7 @@ mark { background: var(--field); color: var(--ink); }
   .review-item { grid-template-columns: 11rem minmax(0, 1fr) auto; }
 }
 @media (max-width: 639px) {
-  .live .btn, #copy-example { width: 100%; }
+  #show-all { width: 100%; }
   .form dl div { gap: 0.75rem; }
 }
 @media (max-width: 359px) { .text-link { display: none; } .display { font-size: 15vw; } }

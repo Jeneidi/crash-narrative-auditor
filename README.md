@@ -1,60 +1,77 @@
 # Crash Narrative Auditor
 
-A crash report can describe an intersection while the filing says “street.” This tool uses Claude to extract four fields, checks each quote against the narrative and flags differences for review.
-In one recorded run, it matched **81.5%** of filed values on the **66.9%** of fields it accepted. Guessing the most common value from earlier filings matched **40.5%** on those same fields.
-Across all fields, the gap was just three matches, **968 vs 965** (54.5% vs 54.3%). Waymo filed 365 of 444 rows.
+After a self-driving crash, the company files a form and a written story with the US auto safety agency (NHTSA). Sometimes the two do not match. This tool reads the story, checks it against the form, and ranks the filed answers that the story contradicts.
 
-[Explore 20 saved examples](https://crash-narrative-auditor.mjeneidi.com)
+**On 513 newer reports it raised 37 flags. In a blind second reading 24 of the top 25 held up, and 28 of all 37 (75.7%).** The first version of this tool listed 291 differences in no order, and 4 of a random 50 held up.
 
-## What counted
+[See the flags](https://crash-narrative-auditor.mjeneidi.com)
 
-The model attempted 1,196 of 1,776 fields and left 580 as `not stated`. Six answers had no quote. Two quotes were absent from the narrative. The other 1,188 attempts (99.3%) had exact quotes and allowed labels. A matching quote can still support the wrong interpretation.
+Example, report 30270-17432. Form: the car was turning left and hit a heavy truck. Story: it was stopped and a passenger car hit it from behind.
 
-All three methods use the same 1,188 accepted fields in the first comparison. The model chooses which fields to attempt. The all-fields comparison counts abstentions and rejected answers as misses, even when the filed value is blank. The keyword rule searches for labels and synonyms.
+## Can it tell a normal answer from an odd one?
 
-| Field | Accepted | Model, accepted | Majority, accepted | Keywords, accepted | Model, all | Majority, all | Keywords, all |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Crash partner | 98.6% | 96.3% | 29.9% | 75.1% | 95.0% | 30.0% | 74.3% |
-| Roadway type | 56.1% | 65.1% | 58.6% | 39.0% | 36.5% | 73.4% | 22.3% |
-| Other party movement | 82.2% | 75.9% | 26.3% | 16.2% | 62.4% | 28.4% | 13.5% |
-| Injury severity | 30.6% | 78.7% | 79.4% | 11.8% | 24.1% | 85.6% | 4.3% |
+The test: predict what the company filed for four questions, from the story alone. 2,052 answers, 508 crashes. A skipped answer counts as wrong.
 
-The largest gain was identifying the crash partner. For injury severity, the majority guess won even on accepted fields. The [review queue](site/data/disagreements.json) lists the first 50 rows with disagreements and the most common pairs. Nobody adjudicated the 220 differences. The scores measure agreement with filings, not which account was correct.
+| Method | All four | What it hit | Road type | Other party's movement | Injury |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **This tool** | **85.0%** | 92.2% | 79.0% | 73.7% | 95.1% |
+| Text model on the story's words (best simple rival) | 79.0% | 84.4% | 72.9% | 67.3% | 91.2% |
+| AI reader alone, with NHTSA's definitions | 75.9% | 92.6% | 70.4% | 71.4% | 69.2% |
+| First version of this tool | 53.2% | 91.4% | 40.6% | 65.7% | 15.0% |
+| Always the most common answer | 49.1% | 26.7% | 58.7% | 25.9% | 85.0% |
 
-## Data and limits
+- Gain over the first version: 31.8 points (95% range 29.7 to 33.9). Gain over the text model: 6.0 points (4.4 to 7.7).
+- When the tool is at least 90% sure, which is 67.9% of answers, it is right 95.1% of the time. The first version answered 64.4% and got 78.0% of those right.
+- Taking parts out: without the AI reader it loses 6.0 points (4.4 to 7.7), without the story's words 1.9 (1.0 to 2.8). Without the reader's track record it loses 0.2 (-0.5 to 0.8), so that part shows no clear gain.
 
-- The [NHTSA ADS incident CSV](https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv) contained 1,478 rows with narratives in the October 2026 snapshot. The four reference values come directly from filed columns. The split takes the newest 30% by submission month, breaking ties by report ID, plus all rows from the smallest reporting entity. Its one row was already included.
-- The [444 evaluation rows](data/processed/eval_rows.json) span 440 report IDs and 12 reporting entities. Multiple versions count separately. Each majority guess is the most frequent value in [1,010 earlier rows](data/processed/majority.csv). Those rows exclude the cutoff month and any shared report or incident IDs.
-- The [saved answers](data/processed/model_results.json) come from one Claude Haiku 5.5 run on 2026-10-12. The prompt supplied IDs and narratives without individual filed answers. The [choice list](data/processed/labels.json) used by the model and keyword rule came from the evaluation rows. This limits what the scores say about unseen categories. New runs build choices from earlier rows.
-- [Metrics](data/processed/metrics.json) include per-field 95% bootstrap intervals for all-row model scores. They resample rows, including repeat versions. Run-to-run variation, cash cost and end-to-end latency were not measured here.
+## How it works
 
-## Replay offline
+1. Claude Haiku 5.5 reads the story without seeing the form. It answers each question with a quote. Code drops any answer whose quote is not in the story word for word.
+2. A logistic regression learns from past reports what companies file for such a story, and gives a probability.
+3. Where the reader and the form differ, Claude Sonnet 5.6 judges the filed answer against NHTSA's definitions. It covers seven questions: the four above, the car's own movement, towing, and whether the driving system was on.
+4. A second call argues for the company. Flags are ranked by the judge's confidence times the weakness of that defence.
 
-With Python 3.11 and the packages in `requirements.txt` installed, these commands use the saved data without a provider key or model call.
+Steps 1, 3 and 4 make the flags. Step 2 gives the expected answer and its probability.
+
+## Audit a new file
+
+Needs a logged-in Claude CLI. At list price the 513 reports cost $1.97.
 
 ```bash
+curl -O https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv
+python scripts/audit_file.py SGO-2021-01_Incident_Reports_ADS.csv review.csv --month NOV-2026
+```
+
+## Redo the scores offline
+
+Python 3.11. No AI account needed.
+
+```bash
+python -m pip install -r requirements.txt
 python -m pytest -q
-python scripts/run_baseline.py
 python scripts/evaluate.py
 python scripts/build_site_data.py
 python -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Open http://127.0.0.1:8000. The optional live box sends your text and tab-stored key to the selected provider. It displays unchecked output and does not affect scores.
+`scripts/run_models.py` repeats the model calls. `scripts/prepare_data.py` shows how the split was made.
 
-## Run a new extraction
+## Test rules
 
-Use a separate copy. The public CSV changes and these commands overwrite the saved data. The model step requires an authenticated Claude CLI and may incur charges. Published results above describe only the saved snapshot.
+- Training and every choice used 1,478 rows from the NHTSA file of October 2026. The test rows come from the 15 December 2026 release. No report ID or crash ID is in both.
+- [PLAN.md](PLAN.md) was committed before the test ran. The test ran once.
+- Ranges redraw whole crashes, not rows.
 
-```bash
-python scripts/download_data.py
-python scripts/prepare_data.py
-python scripts/run_baseline.py
-python scripts/run_llm_eval.py
-python scripts/evaluate.py
-python scripts/build_site_data.py
-```
+## Limits
+
+- **No person has checked the flags.** The second reader was Claude Opus 5.6. It saw 113 shuffled claims without source or tool answer. It comes from the same maker as the judge, and its labels on older reports helped shape the judge's rules. The labels are in [second_reading.json](data/processed/second_reading.json).
+- The range for all 37 flags is wide: 61.1% to 88.9%. For the top 25 it is 87.0% to 100%.
+- A flag means the form and the story disagree. The story can be the wrong one.
+- It misses errors the story is silent about. We swapped one filed answer for a wrong one in 150 reports, and it caught 96. It caught 37 of 37 wrong crash partners but 10 of 37 wrong injury levels.
+- Waymo filed 399 of the 513 rows. The match is 86.3% there and 80.3% on the other companies.
+- The first version was run again for this test. On its own old rows, a repeat matched 49.5%, not the 54.5% first published, so its score moves between runs.
+- Matching the form is not the same as being true. Companies answer the same situation in different ways, above all for road type.
 
 ## Credits
 
-NHTSA for the public data and the Project Site Kit for the static site foundation.
+Reports and definitions: [NHTSA Standing General Order 2021-01](https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting), US government public data. Site: Project Site Kit.

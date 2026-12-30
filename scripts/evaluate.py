@@ -105,7 +105,22 @@ def precision(labels: list[dict], checked: list[dict], incident: dict[str, str])
         out[f"top_{n}"] = share(ranked[:n])
     for source in ("first version list", "not flagged"):
         out[source] = share([(x["key"], x["field"]) for x in labels if source in x["sources"]])
+    out["gain_over_first_version_list"] = difference(ranked, [(x["key"], x["field"]) for x in labels if "first version list" in x["sources"]], verdict, incident)
     return out
+
+
+def difference(ours: list, theirs: list, verdict: dict, incident: dict[str, str], seed: int = 0) -> dict:
+    """Precision of our list minus theirs. Both lists are redrawn together by whole incident."""
+    names = sorted({incident[key] for key, _ in ours + theirs})
+    table = np.zeros((len(names), 4))
+    for column, items in ((0, ours), (2, theirs)):
+        for key, field in items:
+            if (key, field) in verdict:
+                table[names.index(incident[key]), column:column + 2] += (verdict[key, field] == "ruled_out", 1)
+    draws = table[np.random.default_rng(seed).integers(0, len(names), (ROUNDS, len(names)))].sum(1)
+    gap = draws[:, 0] / draws[:, 1] - draws[:, 2] / draws[:, 3]
+    total = table.sum(0)
+    return {"points": round(float(total[0] / total[1] - total[2] / total[3]), 4), "range": [round(float(x), 4) for x in np.quantile(gap, [0.025, 0.975])]}
 
 
 def main() -> None:

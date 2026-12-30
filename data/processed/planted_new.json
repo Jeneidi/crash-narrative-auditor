@@ -1,0 +1,1052 @@
+[
+ {
+  "key": "13781-16941v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": false
+ },
+ {
+  "key": "30270-17399v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "31101-16636v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Backing",
+  "caught": true
+ },
+ {
+  "key": "31101-16904v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30270-17574v1",
+  "field": "other_party_movement",
+  "filed": "Unknown",
+  "planted": "Proceeding Straight",
+  "caught": true
+ },
+ {
+  "key": "30270-17551v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "31101-16263v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-17138v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-17493v1",
+  "field": "other_party_movement",
+  "filed": "Other, see Narrative",
+  "planted": "Proceeding Straight",
+  "caught": true
+ },
+ {
+  "key": "30270-17257v1",
+  "field": "other_party_movement",
+  "filed": "No other party",
+  "planted": "Entering Traffic",
+  "caught": true
+ },
+ {
+  "key": "30270-17066v1",
+  "field": "other_party_movement",
+  "filed": "Other, see Narrative",
+  "planted": "Proceeding Straight",
+  "caught": false
+ },
+ {
+  "key": "30270-17670v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Changing Lanes",
+  "caught": false
+ },
+ {
+  "key": "30270-16490v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30270-17043v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "caught": true
+ },
+ {
+  "key": "30270-17549v1",
+  "field": "crash_partner",
+  "filed": "Other Fixed Object",
+  "planted": "Heavy Truck",
+  "caught": true
+ },
+ {
+  "key": "30270-17476v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-17443v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-17169v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Serious W/ Hospitalization",
+  "caught": true
+ },
+ {
+  "key": "30610-17187v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Heavy Truck",
+  "caught": true
+ },
+ {
+  "key": "30270-17484v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-17644v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30270-17543v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Other Fixed Object",
+  "caught": true
+ },
+ {
+  "key": "30270-17162v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30610-17182v1",
+  "field": "other_party_movement",
+  "filed": "Backing",
+  "planted": "Passing",
+  "caught": true
+ },
+ {
+  "key": "30270-17541v1",
+  "field": "other_party_movement",
+  "filed": "Backing",
+  "planted": "Proceeding Straight",
+  "caught": true
+ },
+ {
+  "key": "35021-16694v1",
+  "field": "other_party_movement",
+  "filed": "No other party",
+  "planted": "Passing",
+  "caught": true
+ },
+ {
+  "key": "30270-16764v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Serious W/ Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-17515v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Heavy Truck",
+  "caught": true
+ },
+ {
+  "key": "30270-17313v1",
+  "field": "crash_partner",
+  "filed": "Animal",
+  "planted": "SUV",
+  "caught": true
+ },
+ {
+  "key": "30270-16911v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "NM in Roadway - Other",
+  "caught": true
+ },
+ {
+  "key": "30270-16937v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Van",
+  "caught": true
+ },
+ {
+  "key": "30270-16276v1",
+  "field": "crash_partner",
+  "filed": "First Responder Vehicle",
+  "planted": "SUV",
+  "caught": true
+ },
+ {
+  "key": "30270-17669v1",
+  "field": "other_party_movement",
+  "filed": "Changing Lanes",
+  "planted": "Passing",
+  "caught": false
+ },
+ {
+  "key": "30451-17156v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "34966-17064v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "31101-17080v1",
+  "field": "injury_severity",
+  "filed": "No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "caught": true
+ },
+ {
+  "key": "30270-17766v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Pickup Truck",
+  "caught": true
+ },
+ {
+  "key": "30270-17481v1",
+  "field": "towed",
+  "filed": "Unknown",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-17664v1",
+  "field": "towed",
+  "filed": "Unknown",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-16813v1",
+  "field": "injury_severity",
+  "filed": "Minor W/O Hospitalization",
+  "planted": "Property Damage. No Injured Reported",
+  "caught": true
+ },
+ {
+  "key": "30270-16663v1",
+  "field": "other_party_movement",
+  "filed": "Entering Traffic",
+  "planted": "Making U-Turn",
+  "caught": true
+ },
+ {
+  "key": "30270-17520v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-17440v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-16286v1",
+  "field": "other_party_movement",
+  "filed": "No other party",
+  "planted": "Entering Traffic",
+  "caught": true
+ },
+ {
+  "key": "30270-17425v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Pickup Truck",
+  "caught": true
+ },
+ {
+  "key": "30270-16889v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Moderate W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-17582v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Other Fixed Object",
+  "caught": true
+ },
+ {
+  "key": "30270-16943v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-17395v1",
+  "field": "crash_partner",
+  "filed": "Heavy Truck",
+  "planted": "Passenger Car",
+  "caught": true
+ },
+ {
+  "key": "30270-16812v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-16493v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-16783v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-17260v1",
+  "field": "other_party_movement",
+  "filed": "Backing",
+  "planted": "Proceeding Straight",
+  "caught": true
+ },
+ {
+  "key": "30270-17436v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-17134v1",
+  "field": "other_party_movement",
+  "filed": "Unknown",
+  "planted": "Proceeding Straight",
+  "caught": true
+ },
+ {
+  "key": "30270-16278v1",
+  "field": "other_party_movement",
+  "filed": "Passing",
+  "planted": "Proceeding Straight",
+  "caught": false
+ },
+ {
+  "key": "30610-16953v1",
+  "field": "towed",
+  "filed": "Both",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30270-17674v1",
+  "field": "other_party_movement",
+  "filed": "Other, see Narrative",
+  "planted": "Proceeding Straight",
+  "caught": false
+ },
+ {
+  "key": "30270-17164v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30270-17438v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Other Fixed Object",
+  "caught": true
+ },
+ {
+  "key": "30270-17130v1",
+  "field": "injury_severity",
+  "filed": "Minor W/O Hospitalization",
+  "planted": "Property Damage. No Injured Reported",
+  "caught": true
+ },
+ {
+  "key": "30610-16714v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": true
+ },
+ {
+  "key": "30270-17483v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Serious W/ Hospitalization",
+  "caught": true
+ },
+ {
+  "key": "30270-16703v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "35021-16400v1",
+  "field": "crash_partner",
+  "filed": "Other Fixed Object",
+  "planted": "SUV",
+  "caught": true
+ },
+ {
+  "key": "30270-16913v1",
+  "field": "crash_partner",
+  "filed": "Pickup Truck",
+  "planted": "SUV",
+  "caught": true
+ },
+ {
+  "key": "30270-17527v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": false
+ },
+ {
+  "key": "30270-16983v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-16761v1",
+  "field": "towed",
+  "filed": "Both",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-17137v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "SUV",
+  "caught": true
+ },
+ {
+  "key": "13781-17193v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-16348v1",
+  "field": "crash_partner",
+  "filed": "Other, see Narrative",
+  "planted": "Heavy Truck",
+  "caught": true
+ },
+ {
+  "key": "13781-17421v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Pickup Truck",
+  "caught": true
+ },
+ {
+  "key": "30270-16945v1",
+  "field": "other_party_movement",
+  "filed": "Passing",
+  "planted": "Backing",
+  "caught": true
+ },
+ {
+  "key": "30610-16450v1",
+  "field": "other_party_movement",
+  "filed": "Changing Lanes",
+  "planted": "Proceeding Straight",
+  "caught": false
+ },
+ {
+  "key": "30270-17133v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "13781-17300v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-17428v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30270-17665v1",
+  "field": "other_party_movement",
+  "filed": "Passing",
+  "planted": "Proceeding Straight",
+  "caught": false
+ },
+ {
+  "key": "30610-16698v1",
+  "field": "other_party_movement",
+  "filed": "No other party",
+  "planted": "Proceeding Straight",
+  "caught": true
+ },
+ {
+  "key": "30270-16497v1",
+  "field": "other_party_movement",
+  "filed": "Passing",
+  "planted": "Making Right Turn",
+  "caught": true
+ },
+ {
+  "key": "30270-16729v1",
+  "field": "towed",
+  "filed": "Both",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-16646v1",
+  "field": "other_party_movement",
+  "filed": "Stopped",
+  "planted": "Proceeding Straight",
+  "caught": true
+ },
+ {
+  "key": "30270-17697v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30270-17572v1",
+  "field": "other_party_movement",
+  "filed": "Changing Lanes",
+  "planted": "Entering Traffic",
+  "caught": true
+ },
+ {
+  "key": "30413-17168v1",
+  "field": "other_party_movement",
+  "filed": "Parking Maneuver",
+  "planted": "Making Right Turn",
+  "caught": true
+ },
+ {
+  "key": "13781-16675v1",
+  "field": "crash_partner",
+  "filed": "Other Fixed Object",
+  "planted": "Passenger Car",
+  "caught": true
+ },
+ {
+  "key": "30270-17167v1",
+  "field": "crash_partner",
+  "filed": "Non-Motorist: Scooter - Skateboard",
+  "planted": "Passenger Car",
+  "caught": true
+ },
+ {
+  "key": "30270-16817v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Changing Lanes",
+  "caught": true
+ },
+ {
+  "key": "30270-17259v1",
+  "field": "other_party_movement",
+  "filed": "Making U-Turn",
+  "planted": "Changing Lanes",
+  "caught": true
+ },
+ {
+  "key": "30270-16486v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Other Fixed Object",
+  "caught": true
+ },
+ {
+  "key": "13781-17179v1",
+  "field": "other_party_movement",
+  "filed": "Changing Lanes",
+  "planted": "Passing",
+  "caught": false
+ },
+ {
+  "key": "30270-17478v1",
+  "field": "other_party_movement",
+  "filed": "Passing",
+  "planted": "Proceeding Straight",
+  "caught": false
+ },
+ {
+  "key": "30270-17027v1",
+  "field": "injury_severity",
+  "filed": "Minor W/O Hospitalization",
+  "planted": "Property Damage. No Injured Reported",
+  "caught": true
+ },
+ {
+  "key": "30610-16275v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-16458v1",
+  "field": "other_party_movement",
+  "filed": "Making Right Turn",
+  "planted": "Backing",
+  "caught": true
+ },
+ {
+  "key": "30270-16818v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-16448v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30270-17581v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Making Left Turn",
+  "caught": true
+ },
+ {
+  "key": "30270-16355v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Backing",
+  "caught": true
+ },
+ {
+  "key": "35021-16401v1",
+  "field": "crash_partner",
+  "filed": "Other Fixed Object",
+  "planted": "Passenger Car",
+  "caught": true
+ },
+ {
+  "key": "30270-17492v1",
+  "field": "other_party_movement",
+  "filed": "Backing",
+  "planted": "Crossing into Opposing Lane",
+  "caught": true
+ },
+ {
+  "key": "30270-16865v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Other Fixed Object",
+  "caught": true
+ },
+ {
+  "key": "30610-17186v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Making Left Turn",
+  "caught": true
+ },
+ {
+  "key": "30270-17662v1",
+  "field": "towed",
+  "filed": "Unknown",
+  "planted": "Other party only",
+  "caught": false
+ },
+ {
+  "key": "30270-16815v1",
+  "field": "crash_partner",
+  "filed": "Pickup Truck",
+  "planted": "Passenger Car",
+  "caught": true
+ },
+ {
+  "key": "30270-17548v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Passenger Car",
+  "caught": true
+ },
+ {
+  "key": "30270-16350v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "caught": true
+ },
+ {
+  "key": "30270-16396v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Pickup Truck",
+  "caught": true
+ },
+ {
+  "key": "30270-16909v1",
+  "field": "crash_partner",
+  "filed": "Van",
+  "planted": "Pickup Truck",
+  "caught": true
+ },
+ {
+  "key": "13781-16671v1",
+  "field": "other_party_movement",
+  "filed": "No other party",
+  "planted": "Making Left Turn",
+  "caught": true
+ },
+ {
+  "key": "30270-17258v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "SUV",
+  "caught": true
+ },
+ {
+  "key": "30270-16737v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "13781-17305v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Pickup Truck",
+  "caught": true
+ },
+ {
+  "key": "30270-17033v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30451-16656v1",
+  "field": "other_party_movement",
+  "filed": "No other party",
+  "planted": "Proceeding Straight",
+  "caught": true
+ },
+ {
+  "key": "30270-17139v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Serious W/ Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-16918v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-16287v1",
+  "field": "other_party_movement",
+  "filed": "No other party",
+  "planted": "Proceeding Straight",
+  "caught": true
+ },
+ {
+  "key": "30270-17442v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-17557v1",
+  "field": "other_party_movement",
+  "filed": "Other, see Narrative",
+  "planted": "Parking Maneuver",
+  "caught": true
+ },
+ {
+  "key": "30270-16959v1",
+  "field": "other_party_movement",
+  "filed": "Changing Lanes",
+  "planted": "Making Right Turn",
+  "caught": true
+ },
+ {
+  "key": "30270-16732v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Other Fixed Object",
+  "caught": true
+ },
+ {
+  "key": "30270-16831v1",
+  "field": "towed",
+  "filed": "Both",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-17531v1",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Passenger Car",
+  "caught": true
+ },
+ {
+  "key": "35021-16401v2",
+  "field": "other_party_movement",
+  "filed": "No other party",
+  "planted": "Passing",
+  "caught": true
+ },
+ {
+  "key": "30270-16463v1",
+  "field": "crash_partner",
+  "filed": "Pickup Truck",
+  "planted": "Non-Motorist: Pedestrian",
+  "caught": true
+ },
+ {
+  "key": "30270-16670v1",
+  "field": "injury_severity",
+  "filed": "Serious W/ Hospitalization",
+  "planted": "Property Damage. No Injured Reported",
+  "caught": true
+ },
+ {
+  "key": "30270-17394v1",
+  "field": "crash_partner",
+  "filed": "Passenger Car",
+  "planted": "Other Fixed Object",
+  "caught": true
+ },
+ {
+  "key": "30610-16272v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Moderate W/O Hospitalization",
+  "caught": true
+ },
+ {
+  "key": "30270-16199v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Serious W/ Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30451-16657v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "13781-17179v2",
+  "field": "crash_partner",
+  "filed": "SUV",
+  "planted": "Heavy Truck",
+  "caught": true
+ },
+ {
+  "key": "30270-17588v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30270-16659v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Backing",
+  "caught": true
+ },
+ {
+  "key": "30270-17140v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30270-16374v1",
+  "field": "towed",
+  "filed": "Neither",
+  "planted": "AV only",
+  "caught": false
+ },
+ {
+  "key": "30270-17272v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "13781-17783v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-16921v1",
+  "field": "crash_partner",
+  "filed": "Van",
+  "planted": "SUV",
+  "caught": true
+ },
+ {
+  "key": "30270-17199v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-17321v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/O Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-17031v1",
+  "field": "towed",
+  "filed": "AV only",
+  "planted": "Neither",
+  "caught": true
+ },
+ {
+  "key": "30270-17432v1",
+  "field": "crash_partner",
+  "filed": "Heavy Truck",
+  "planted": "Van",
+  "caught": true
+ },
+ {
+  "key": "30270-16984v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-16554v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Minor W/ Hospitalization",
+  "caught": false
+ },
+ {
+  "key": "30270-17668v1",
+  "field": "crash_partner",
+  "filed": "Motorcycle",
+  "planted": "Passenger Car",
+  "caught": true
+ },
+ {
+  "key": "30270-16260v1",
+  "field": "other_party_movement",
+  "filed": "Proceeding Straight",
+  "planted": "Making Right Turn",
+  "caught": true
+ },
+ {
+  "key": "30270-17422v1",
+  "field": "crash_partner",
+  "filed": "Bus",
+  "planted": "SUV",
+  "caught": true
+ },
+ {
+  "key": "30270-17640v1",
+  "field": "injury_severity",
+  "filed": "Property Damage. No Injured Reported",
+  "planted": "Moderate W/ Hospitalization",
+  "caught": false
+ }
+]
