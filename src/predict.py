@@ -38,7 +38,7 @@ def track_record(train: list[dict], test: list[dict], field: str, classes: list[
     """How often each filed answer followed each reader answer in past reports, smoothed."""
     said = [item["reading"][field]["answer"] for item in train]
     filed = [item["filed"][field] for item in train]
-    pairs, totals, counts = Counter(zip(said, filed)), Counter(said), Counter(filed)
+    pairs, counts = Counter(zip(said, filed)), Counter(filed)
     right = sum(a == b for a, b in zip(said, filed)) / len(train)
     prior = np.array([counts[name] + 0.5 for name in classes])
     prior /= prior.sum()

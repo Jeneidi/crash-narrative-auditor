@@ -14,15 +14,15 @@ The test: predict what the company filed for four questions, from the story alon
 
 | Method | All four | What it hit | Road type | Other party's movement | Injury |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **This tool** | **85.0%** | 92.2% | 79.0% | 73.7% | 95.1% |
-| Text model on the story's words (best simple rival) | 79.0% | 84.4% | 72.9% | 67.3% | 91.2% |
-| AI reader alone, with NHTSA's definitions | 75.9% | 92.6% | 70.4% | 71.4% | 69.2% |
-| First version of this tool | 53.2% | 91.4% | 40.6% | 65.7% | 15.0% |
+| **This tool** | **85.0%** | 92.2% | 78.9% | 73.7% | 95.1% |
+| Text model on the story's words (best simple rival) | 78.9% | 84.4% | 72.9% | 67.3% | 91.2% |
+| AI reader alone, with NHTSA's definitions | 75.9% | 92.6% | 70.4% | 71.3% | 69.2% |
+| First version of this tool | 53.2% | 91.4% | 40.5% | 65.7% | 15.0% |
 | Always the most common answer | 49.1% | 26.7% | 58.7% | 25.9% | 85.0% |
 
 - Gain over the first version: 31.8 points (95% range 29.7 to 33.9). Gain over the text model: 6.0 points (4.4 to 7.7).
 - When the tool is at least 90% sure, which is 67.9% of answers, it is right 95.1% of the time. The first version answered 64.4% and got 78.0% of those right.
-- Taking parts out: without the AI reader it loses 6.0 points (4.4 to 7.7), without the story's words 1.9 (1.0 to 2.8). Without the reader's track record it loses 0.2 (-0.5 to 0.8), so that part shows no clear gain.
+- Taking parts out: without the AI reader it loses 6.0 points (4.4 to 7.7), without the story's words 1.9 (1.0 to 2.8). Without the reader's track record it loses 0.1 (-0.5 to 0.8), so that part shows no clear gain.
 
 ## How it works
 
